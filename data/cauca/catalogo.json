@@ -2,7 +2,7 @@
  "version": 1,
  "region": "cauca",
  "nombre": "Cauca",
- "actualizado": "2026-12-13T01:24:56-05:00",
+ "actualizado": "2026-12-13T02:38:17-05:00",
  "municipios": [
   {
    "id": "almaguer",
@@ -1049,7 +1049,7 @@
    "sectores": [
     {
      "id": "argelia__barrio__20_de_mayo",
-     "nombre": "20 De Mayo",
+     "nombre": "20 de Mayo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -1067,7 +1067,7 @@
     },
     {
      "id": "argelia__barrio__brisas_del_rio",
-     "nombre": "Brisas Del Río",
+     "nombre": "Brisas del Río",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -1222,7 +1222,7 @@
     },
     {
      "id": "argelia__barrio__terrazas_de_micay",
-     "nombre": "Terrazas De Micay",
+     "nombre": "Terrazas de Micay",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -1439,7 +1439,7 @@
     },
     {
      "id": "argelia__vereda__cresta_de_gallo",
-     "nombre": "Cresta De Gallo",
+     "nombre": "Cresta de Gallo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -1502,7 +1502,7 @@
     },
     {
      "id": "argelia__vereda__el_cairo_y_el_limonar",
-     "nombre": "El Cairo Y El Limonar",
+     "nombre": "El Cairo y El Limonar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -1657,7 +1657,7 @@
     },
     {
      "id": "argelia__vereda__el_ochenta_y_uno",
-     "nombre": "El Ochenta Y Uno",
+     "nombre": "El Ochenta y Uno",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -2027,7 +2027,7 @@
     },
     {
      "id": "argelia__vereda__la_florida_y_el_plan",
-     "nombre": "La Florida Y El Plan",
+     "nombre": "La Florida y El Plan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -2644,7 +2644,7 @@
     },
     {
      "id": "argelia__vereda__san_juan_de_la_florida",
-     "nombre": "San Juan De La Florida",
+     "nombre": "San Juan de La Florida",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -2653,7 +2653,7 @@
     },
     {
      "id": "argelia__vereda__san_juan_de_la_guadua",
-     "nombre": "San Juan De La Guadua",
+     "nombre": "San Juan de La Guadua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -2663,7 +2663,7 @@
     },
     {
      "id": "argelia__vereda__san_juan_del_cucho",
-     "nombre": "San Juan Del Cucho",
+     "nombre": "San Juan del Cucho",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -2672,7 +2672,7 @@
     },
     {
      "id": "argelia__vereda__san_juan_de_micay",
-     "nombre": "San Juan De Micay",
+     "nombre": "San Juan de Micay",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -2761,7 +2761,7 @@
    "sectores": [
     {
      "id": "balboa__barrio__20_de_mayo",
-     "nombre": "20 De Mayo",
+     "nombre": "20 de Mayo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -3068,7 +3068,7 @@
     },
     {
      "id": "balboa__barrio__lomas_de_comfacauca",
-     "nombre": "Lomas De Comfacauca",
+     "nombre": "Lomas de Comfacauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -3140,7 +3140,7 @@
     },
     {
      "id": "balboa__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -3248,7 +3248,7 @@
     },
     {
      "id": "balboa__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -3437,7 +3437,7 @@
     },
     {
      "id": "balboa__vereda__brisas_del_rio",
-     "nombre": "Brisas Del Río",
+     "nombre": "Brisas del Río",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -3744,7 +3744,7 @@
     },
     {
      "id": "balboa__vereda__cresta_de_gallo",
-     "nombre": "Cresta De Gallo",
+     "nombre": "Cresta de Gallo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -3834,7 +3834,7 @@
     },
     {
      "id": "balboa__vereda__el_cairo_y_el_limonar",
-     "nombre": "El Cairo Y El Limonar",
+     "nombre": "El Cairo y El Limonar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -3978,7 +3978,7 @@
     },
     {
      "id": "balboa__vereda__el_ochenta_y_uno",
-     "nombre": "El Ochenta Y Uno",
+     "nombre": "El Ochenta y Uno",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -4505,7 +4505,7 @@
     },
     {
      "id": "balboa__vereda__la_florida_y_el_plan",
-     "nombre": "La Florida Y El Plan",
+     "nombre": "La Florida y El Plan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -5065,7 +5065,7 @@
     },
     {
      "id": "balboa__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -5146,7 +5146,7 @@
     },
     {
      "id": "balboa__vereda__piedra_de_moler",
-     "nombre": "Piedra De Moler",
+     "nombre": "Piedra de Moler",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -5218,7 +5218,7 @@
     },
     {
      "id": "balboa__vereda__playa_de_san_jorge",
-     "nombre": "Playa De San Jorge",
+     "nombre": "Playa de San Jorge",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -5490,7 +5490,7 @@
     },
     {
      "id": "balboa__vereda__san_juan_de_la_florida",
-     "nombre": "San Juan De La Florida",
+     "nombre": "San Juan de La Florida",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -5499,7 +5499,7 @@
     },
     {
      "id": "balboa__vereda__san_juan_de_la_guadua",
-     "nombre": "San Juan De La Guadua",
+     "nombre": "San Juan de La Guadua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -5508,7 +5508,7 @@
     },
     {
      "id": "balboa__vereda__san_juan_del_cucho",
-     "nombre": "San Juan Del Cucho",
+     "nombre": "San Juan del Cucho",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -5723,7 +5723,7 @@
    "sectores": [
     {
      "id": "bolivar__barrio__1_de_noviembre",
-     "nombre": "1 De Noviembre",
+     "nombre": "1 de Noviembre",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -5741,7 +5741,7 @@
     },
     {
      "id": "bolivar__barrio__20_de_julio",
-     "nombre": "20 De Julio",
+     "nombre": "20 de Julio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -5931,7 +5931,7 @@
     },
     {
      "id": "bolivar__barrio__pinar_del_rio",
-     "nombre": "Pinar Del Rio",
+     "nombre": "Pinar del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -5958,7 +5958,7 @@
     },
     {
      "id": "bolivar__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -6147,7 +6147,7 @@
     },
     {
      "id": "bolivar__vereda__alto_del_mu",
-     "nombre": "Alto Del Mu",
+     "nombre": "Alto del Mu",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -6238,7 +6238,7 @@
     },
     {
      "id": "bolivar__vereda__bajo_llano_del_morro",
-     "nombre": "Bajo Llano Del Morro",
+     "nombre": "Bajo Llano del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -6668,7 +6668,7 @@
     },
     {
      "id": "bolivar__vereda__cucho_de_chalguaya",
-     "nombre": "Cucho De Chalguaya",
+     "nombre": "Cucho de Chalguaya",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -7511,7 +7511,7 @@
     },
     {
      "id": "bolivar__vereda__la_cuchilla_del_bre",
-     "nombre": "La Cuchilla Del Bre",
+     "nombre": "La Cuchilla del Bre",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -7715,7 +7715,7 @@
     },
     {
      "id": "bolivar__vereda__la_palma_de_san_juan",
-     "nombre": "La Palma De San Juan",
+     "nombre": "La Palma de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8192,7 +8192,7 @@
     },
     {
      "id": "bolivar__vereda__mata_de_puro",
-     "nombre": "Mata De Puro",
+     "nombre": "Mata de Puro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8346,7 +8346,7 @@
     },
     {
      "id": "bolivar__vereda__ojo_de_agua",
-     "nombre": "Ojo De Agua",
+     "nombre": "Ojo de Agua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8535,7 +8535,7 @@
     },
     {
      "id": "bolivar__vereda__plan_de_la_cueva",
-     "nombre": "Plan De La Cueva",
+     "nombre": "Plan de La Cueva",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8544,7 +8544,7 @@
     },
     {
      "id": "bolivar__vereda__playa_de_san_jorge",
-     "nombre": "Playa De San Jorge",
+     "nombre": "Playa de San Jorge",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8553,7 +8553,7 @@
     },
     {
      "id": "bolivar__vereda__playa_de_san_juan",
-     "nombre": "Playa De San Juan",
+     "nombre": "Playa de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8707,7 +8707,7 @@
     },
     {
      "id": "bolivar__vereda__rodeo_del_morro",
-     "nombre": "Rodeo Del Morro",
+     "nombre": "Rodeo del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8824,7 +8824,7 @@
     },
     {
      "id": "bolivar__vereda__san_antonio_del_silencio",
-     "nombre": "San Antonio Del Silencio",
+     "nombre": "San Antonio del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8833,7 +8833,7 @@
     },
     {
      "id": "bolivar__vereda__san_antonio_del_silencio_bajo",
-     "nombre": "San Antonio Del Silencio Bajo",
+     "nombre": "San Antonio del Silencio Bajo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8851,7 +8851,7 @@
     },
     {
      "id": "bolivar__vereda__san_jose_del_morro",
-     "nombre": "San Jose Del Morro",
+     "nombre": "San Jose del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -8869,7 +8869,7 @@
     },
     {
      "id": "bolivar__vereda__san_juan_de_las_vuletas",
-     "nombre": "San Juan De Las Vuletas",
+     "nombre": "San Juan de Las Vuletas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -9123,7 +9123,7 @@
     },
     {
      "id": "bolivar__vereda__valle_del_jambimbal",
-     "nombre": "Valle Del Jambimbal",
+     "nombre": "Valle del Jambimbal",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -9132,7 +9132,7 @@
     },
     {
      "id": "bolivar__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -9629,7 +9629,7 @@
     },
     {
      "id": "buenos_aires__vereda__brisas_del_silencio",
-     "nombre": "Brisas Del Silencio",
+     "nombre": "Brisas del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -10214,7 +10214,7 @@
     },
     {
      "id": "buenos_aires__vereda__la_chorrera_frente_de_la_fonda_damian",
-     "nombre": "La Chorrera Frente De La Fonda Damián",
+     "nombre": "La Chorrera Frente de La Fonda Damián",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -10422,7 +10422,7 @@
     },
     {
      "id": "buenos_aires__vereda__los_quingos_mcpio_de_morales",
-     "nombre": "Los Quingos Mcpio De Morales",
+     "nombre": "Los Quingos Mcpio de Morales",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -10746,7 +10746,7 @@
     },
     {
      "id": "buenos_aires__vereda__plan_de_zuniga",
-     "nombre": "Plan De Zuñiga",
+     "nombre": "Plan de Zuñiga",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -10755,7 +10755,7 @@
     },
     {
      "id": "buenos_aires__vereda__plan_de_zuniga_parte_alta",
-     "nombre": "Plan De Zuñiga Parte Alta",
+     "nombre": "Plan de Zuñiga Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -11134,7 +11134,7 @@
     },
     {
      "id": "buenos_aires__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -11223,7 +11223,7 @@
     },
     {
      "id": "cajibio__barrio__alpes_de_provitec",
-     "nombre": "Alpes De Provitec",
+     "nombre": "Alpes de Provitec",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -11422,7 +11422,7 @@
     },
     {
      "id": "cajibio__barrio__rincon_del_rio",
-     "nombre": "Rincon Del Rio",
+     "nombre": "Rincon del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -11485,7 +11485,7 @@
     },
     {
      "id": "cajibio__barrio__torres_del_rio",
-     "nombre": "Torres Del Rio",
+     "nombre": "Torres del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -11548,7 +11548,7 @@
     },
     {
      "id": "cajibio__vereda__alto_de_colinas",
-     "nombre": "Alto De Colinas",
+     "nombre": "Alto de Colinas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -11557,7 +11557,7 @@
     },
     {
      "id": "cajibio__vereda__alto_de_las_linas",
-     "nombre": "Alto De Las Linas",
+     "nombre": "Alto de Las Linas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -11584,7 +11584,7 @@
     },
     {
      "id": "cajibio__vereda__altos_de_colina",
-     "nombre": "Altos De Colina",
+     "nombre": "Altos de Colina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -11593,7 +11593,7 @@
     },
     {
      "id": "cajibio__vereda__altos_de_la_lina",
-     "nombre": "Altos De La Lina",
+     "nombre": "Altos de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -11602,7 +11602,7 @@
     },
     {
      "id": "cajibio__vereda__altos_de_la_lina_popayan",
-     "nombre": "Altos De La Lina Popayán",
+     "nombre": "Altos de La Lina Popayán",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -11802,7 +11802,7 @@
     },
     {
      "id": "cajibio__vereda__calibio_loma_de_luligos",
-     "nombre": "Calibío Loma De Luligos",
+     "nombre": "Calibío Loma de Luligos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -12011,7 +12011,7 @@
     },
     {
      "id": "cajibio__vereda__crucero_de_la_estrella",
-     "nombre": "Crucero De La Estrella",
+     "nombre": "Crucero de La Estrella",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -12363,7 +12363,7 @@
     },
     {
      "id": "cajibio__vereda__florencia_alto_de_la_lina",
-     "nombre": "Florencia Alto De La Lina",
+     "nombre": "Florencia Alto de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -12372,7 +12372,7 @@
     },
     {
      "id": "cajibio__vereda__florencia_altos_de_la_lina",
-     "nombre": "Florencia Altos De La Lina",
+     "nombre": "Florencia Altos de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -12689,7 +12689,7 @@
     },
     {
      "id": "cajibio__vereda__la_diana_de_ortega",
-     "nombre": "La Diana De Ortega",
+     "nombre": "La Diana de Ortega",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -13057,7 +13057,7 @@
     },
     {
      "id": "cajibio__vereda__loma_de_luligo",
-     "nombre": "Loma De Luligo",
+     "nombre": "Loma de Luligo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -13085,7 +13085,7 @@
     },
     {
      "id": "cajibio__vereda__lomas_de_luligo_popayan",
-     "nombre": "Lomas De Luligo Popayan",
+     "nombre": "Lomas de Luligo Popayan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -13841,7 +13841,7 @@
     },
     {
      "id": "caldono__barrio__bloques_de_pubenza",
-     "nombre": "Bloques De Pubenza",
+     "nombre": "Bloques de Pubenza",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -14013,7 +14013,7 @@
     },
     {
      "id": "caldono__barrio__la_corona_ii",
-     "nombre": "La Corona Ii",
+     "nombre": "La Corona II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -14203,7 +14203,7 @@
     },
     {
      "id": "caldono__barrio__santa_anita_iii",
-     "nombre": "Santa Anita Iii",
+     "nombre": "Santa Anita III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -14221,7 +14221,7 @@
     },
     {
      "id": "caldono__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -14330,7 +14330,7 @@
     },
     {
      "id": "caldono__vereda__altos_de_picacho",
-     "nombre": "Altos De Picacho",
+     "nombre": "Altos de Picacho",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -14546,7 +14546,7 @@
     },
     {
      "id": "caldono__vereda__capilla_de_santa_barbara",
-     "nombre": "Capilla De Santa Barbara",
+     "nombre": "Capilla de Santa Barbara",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -14619,7 +14619,7 @@
     },
     {
      "id": "caldono__vereda__centro_poblado_de_tunia",
-     "nombre": "Centro Poblado De Tunia",
+     "nombre": "Centro Poblado de Tunia",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -14700,7 +14700,7 @@
     },
     {
      "id": "caldono__vereda__crucero_del_picacho",
-     "nombre": "Crucero Del Picacho",
+     "nombre": "Crucero del Picacho",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -14710,7 +14710,7 @@
     },
     {
      "id": "caldono__vereda__crucero_del_rosario_parte_alta",
-     "nombre": "Crucero Del Rosario Parte Alta",
+     "nombre": "Crucero del Rosario Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -15002,7 +15002,7 @@
     },
     {
      "id": "caldono__vereda__el_pital_fi_albergue_del_pescador",
-     "nombre": "El Pital Fi Albergue Del Pescador",
+     "nombre": "El Pital Fi Albergue del Pescador",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -15745,7 +15745,7 @@
     },
     {
      "id": "caldono__vereda__loma_del_carmen",
-     "nombre": "Loma Del Carmen",
+     "nombre": "Loma del Carmen",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -16226,7 +16226,7 @@
     },
     {
      "id": "caldono__vereda__plan_de_zuniga",
-     "nombre": "Plan De Zuñiga",
+     "nombre": "Plan de Zuñiga",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -16235,7 +16235,7 @@
     },
     {
      "id": "caldono__vereda__plan_de_zuniga_el_azul",
-     "nombre": "Plan De Zuñiga El Azul",
+     "nombre": "Plan de Zuñiga El Azul",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -16245,7 +16245,7 @@
     },
     {
      "id": "caldono__vereda__plan_de_zuniga_parte_alta",
-     "nombre": "Plan De Zuñiga Parte Alta",
+     "nombre": "Plan de Zuñiga Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -16507,7 +16507,7 @@
     },
     {
      "id": "caldono__vereda__san_jose_de_los_monos",
-     "nombre": "San Jose De Los Monos",
+     "nombre": "San Jose de Los Monos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -16725,7 +16725,7 @@
     },
     {
      "id": "caldono__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -16952,7 +16952,7 @@
     },
     {
      "id": "caloto__barrio__brisas_del_rio",
-     "nombre": "Brisas Del Rio",
+     "nombre": "Brisas del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17117,7 +17117,7 @@
     },
     {
      "id": "caloto__barrio__la_corona_ii",
-     "nombre": "La Corona Ii",
+     "nombre": "La Corona II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17243,7 +17243,7 @@
     },
     {
      "id": "caloto__barrio__nino_jesus_de_praga",
-     "nombre": "Niño Jesus De Praga",
+     "nombre": "Niño Jesus de Praga",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17270,7 +17270,7 @@
     },
     {
      "id": "caloto__barrio__nuevo_despertar_etapa_i_ii_iii_i",
-     "nombre": "Nuevo Despertar Etapa I Ii Iii I",
+     "nombre": "Nuevo Despertar Etapa I II III I",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17360,7 +17360,7 @@
     },
     {
      "id": "caloto__barrio__santa_anita_ii",
-     "nombre": "Santa Anita Ii",
+     "nombre": "Santa Anita II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17369,7 +17369,7 @@
     },
     {
      "id": "caloto__barrio__santa_anita_iii",
-     "nombre": "Santa Anita Iii",
+     "nombre": "Santa Anita III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17450,7 +17450,7 @@
     },
     {
      "id": "caloto__barrio__villa_del_norte",
-     "nombre": "Villa Del Norte",
+     "nombre": "Villa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17459,7 +17459,7 @@
     },
     {
      "id": "caloto__barrio__villas_de_quilichao",
-     "nombre": "Villas De Quilichao",
+     "nombre": "Villas de Quilichao",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -17585,7 +17585,7 @@
     },
     {
      "id": "caloto__vereda__capilla_de_santa_barbara",
-     "nombre": "Capilla De Santa Barbara",
+     "nombre": "Capilla de Santa Barbara",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -17648,7 +17648,7 @@
     },
     {
      "id": "caloto__vereda__crucero_de_guali",
-     "nombre": "Crucero De Gualí",
+     "nombre": "Crucero de Gualí",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -17991,7 +17991,7 @@
     },
     {
      "id": "caloto__vereda__llano_de_taualto",
-     "nombre": "Llano De Taualto",
+     "nombre": "Llano de Taualto",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -18000,7 +18000,7 @@
     },
     {
      "id": "caloto__vereda__llano_de_taula",
-     "nombre": "Llano De Taula",
+     "nombre": "Llano de Taula",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -18072,7 +18072,7 @@
     },
     {
      "id": "caloto__vereda__nvertidora_de_papel_del_cauca_s_a",
-     "nombre": "Nvertidora De Papel Del Cauca S.a",
+     "nombre": "Nvertidora de Papel del Cauca S.a",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -18333,7 +18333,7 @@
    "sectores": [
     {
      "id": "corinto__barrio__20_de_agosto",
-     "nombre": "20 De Agosto",
+     "nombre": "20 de Agosto",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -18613,7 +18613,7 @@
     },
     {
      "id": "corinto__barrio__portal_de_santa_elena",
-     "nombre": "Portal De Santa Elena",
+     "nombre": "Portal de Santa Elena",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -18640,7 +18640,7 @@
     },
     {
      "id": "corinto__barrio__villa_del_rosario",
-     "nombre": "Villa Del Rosario",
+     "nombre": "Villa del Rosario",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -18696,7 +18696,7 @@
     },
     {
      "id": "corinto__vereda__brisas_del_descanso",
-     "nombre": "Brisas Del Descanso",
+     "nombre": "Brisas del Descanso",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -19265,7 +19265,7 @@
     },
     {
      "id": "corinto__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -19616,7 +19616,7 @@
     },
     {
      "id": "el_tambo__barrio__piedra_de_bolivar",
-     "nombre": "Piedra De Bolívar",
+     "nombre": "Piedra de Bolívar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -19679,7 +19679,7 @@
     },
     {
      "id": "el_tambo__vereda__aires_de_occidente",
-     "nombre": "Aires De Occidente",
+     "nombre": "Aires de Occidente",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -19724,7 +19724,7 @@
     },
     {
      "id": "el_tambo__vereda__alto_del_credo",
-     "nombre": "Alto Del Credo",
+     "nombre": "Alto del Credo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -19734,7 +19734,7 @@
     },
     {
      "id": "el_tambo__vereda__alto_del_rey",
-     "nombre": "Alto Del Rey",
+     "nombre": "Alto del Rey",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21007,7 +21007,7 @@
     },
     {
      "id": "el_tambo__vereda__llano_de_taula",
-     "nombre": "Llano De Taula",
+     "nombre": "Llano de Taula",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21043,7 +21043,7 @@
     },
     {
      "id": "el_tambo__vereda__loma_de_astudillos",
-     "nombre": "Loma De Astudillos",
+     "nombre": "Loma de Astudillos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21053,7 +21053,7 @@
     },
     {
      "id": "el_tambo__vereda__loma_de_paja",
-     "nombre": "Loma De Paja",
+     "nombre": "Loma de Paja",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21334,7 +21334,7 @@
     },
     {
      "id": "el_tambo__vereda__ojo_de_agua",
-     "nombre": "Ojo De Agua",
+     "nombre": "Ojo de Agua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21343,7 +21343,7 @@
     },
     {
      "id": "el_tambo__vereda__ojo_de_agua_monterredondo",
-     "nombre": "Ojo De Agua Monterredondo",
+     "nombre": "Ojo de Agua Monterredondo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21497,7 +21497,7 @@
     },
     {
      "id": "el_tambo__vereda__pinar_del_rio",
-     "nombre": "Pinar Del Rio",
+     "nombre": "Pinar del Rio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21859,7 +21859,7 @@
     },
     {
      "id": "el_tambo__vereda__san_juan_de_munchique",
-     "nombre": "San Juan De Munchique",
+     "nombre": "San Juan de Munchique",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -21931,7 +21931,7 @@
     },
     {
      "id": "el_tambo__vereda__siete_de_agosto",
-     "nombre": "Siete De Agosto",
+     "nombre": "Siete de Agosto",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -22327,7 +22327,7 @@
     },
     {
      "id": "florencia__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -22580,7 +22580,7 @@
     },
     {
      "id": "florencia__vereda__cuchilla_del_hato",
-     "nombre": "Cuchilla Del Hato",
+     "nombre": "Cuchilla del Hato",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -23068,7 +23068,7 @@
     },
     {
      "id": "florencia__vereda__san_antonio_del_silencio",
-     "nombre": "San Antonio Del Silencio",
+     "nombre": "San Antonio del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -23395,7 +23395,7 @@
     },
     {
      "id": "guachene__barrio__nino_jesus_de_praga",
-     "nombre": "Niño Jesus De Praga",
+     "nombre": "Niño Jesus de Praga",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -23539,7 +23539,7 @@
     },
     {
      "id": "guachene__barrio__villas_de_quilichao",
-     "nombre": "Villas De Quilichao",
+     "nombre": "Villas de Quilichao",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -23739,7 +23739,7 @@
     },
     {
      "id": "guachene__vereda__crucero_de_guali",
-     "nombre": "Crucero De Gualí",
+     "nombre": "Crucero de Gualí",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24078,7 +24078,7 @@
     },
     {
      "id": "guachene__vereda__llano_de_taualto",
-     "nombre": "Llano De Taualto",
+     "nombre": "Llano de Taualto",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24087,7 +24087,7 @@
     },
     {
      "id": "guachene__vereda__llano_de_taula",
-     "nombre": "Llano De Taula",
+     "nombre": "Llano de Taula",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24096,7 +24096,7 @@
     },
     {
      "id": "guachene__vereda__llano_de_taula_alto",
-     "nombre": "Llano De Taula Alto",
+     "nombre": "Llano de Taula Alto",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24474,7 +24474,7 @@
     },
     {
      "id": "inza__barrio__el_minuto_de_dios",
-     "nombre": "El Minuto De Dios",
+     "nombre": "El Minuto de Dios",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -24483,7 +24483,7 @@
     },
     {
      "id": "inza__barrio__la_mesa_de_belalcazar",
-     "nombre": "La Mesa De Belalcázar",
+     "nombre": "La Mesa de Belalcázar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -24594,7 +24594,7 @@
     },
     {
      "id": "inza__barrio__villa_del_norte",
-     "nombre": "Villa Del Norte",
+     "nombre": "Villa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -24603,7 +24603,7 @@
     },
     {
      "id": "inza__barrio__villa_del_norte_belalcazar",
-     "nombre": "Villa Del Norte Belalcázar",
+     "nombre": "Villa del Norte Belalcázar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -24630,7 +24630,7 @@
     },
     {
      "id": "inza__vereda__alto_de_la_cruz",
-     "nombre": "Alto De La Cruz",
+     "nombre": "Alto de La Cruz",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24639,7 +24639,7 @@
     },
     {
      "id": "inza__vereda__alto_de_patucue",
-     "nombre": "Alto De Patucue",
+     "nombre": "Alto de Patucue",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24648,7 +24648,7 @@
     },
     {
      "id": "inza__vereda__alto_de_topa",
-     "nombre": "Alto De Topa",
+     "nombre": "Alto de Topa",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24676,7 +24676,7 @@
     },
     {
      "id": "inza__vereda__altos_de_pasmos",
-     "nombre": "Altos De Pasmos",
+     "nombre": "Altos de Pasmos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24758,7 +24758,7 @@
     },
     {
      "id": "inza__vereda__brisas_de_los_ullus",
-     "nombre": "Brisas De Los Ullus",
+     "nombre": "Brisas de Los Ullus",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24976,7 +24976,7 @@
     },
     {
      "id": "inza__vereda__el_carmen_del_salado",
-     "nombre": "El Carmen Del Salado",
+     "nombre": "El Carmen del Salado",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -24985,7 +24985,7 @@
     },
     {
      "id": "inza__vereda__el_carmen_de_vibora",
-     "nombre": "El Carmen De Víbora",
+     "nombre": "El Carmen de Víbora",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -25390,7 +25390,7 @@
     },
     {
      "id": "inza__vereda__la_cruz_de_san_luis",
-     "nombre": "La Cruz De San Luis",
+     "nombre": "La Cruz de San Luis",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -25489,7 +25489,7 @@
     },
     {
      "id": "inza__vereda__la_mesa_de_hetando",
-     "nombre": "La Mesa De Hetando",
+     "nombre": "La Mesa de Hetando",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -25643,7 +25643,7 @@
     },
     {
      "id": "inza__vereda__meas_de_belalcazar",
-     "nombre": "Meas De Belalcázar",
+     "nombre": "Meas de Belalcázar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -25652,7 +25652,7 @@
     },
     {
      "id": "inza__vereda__mesa_de_togoima",
-     "nombre": "Mesa De Togoima",
+     "nombre": "Mesa de Togoima",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -25796,7 +25796,7 @@
     },
     {
      "id": "inza__vereda__potrero_del_barro",
-     "nombre": "Potrero Del Barro",
+     "nombre": "Potrero del Barro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -25979,7 +25979,7 @@
     },
     {
      "id": "inza__vereda__san_antonio_de_guaiquite",
-     "nombre": "San Antonio De Guaiquite",
+     "nombre": "San Antonio de Guaiquite",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -25988,7 +25988,7 @@
     },
     {
      "id": "inza__vereda__san_antonio_del_salado",
-     "nombre": "San Antonio Del Salado",
+     "nombre": "San Antonio del Salado",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -26036,7 +26036,7 @@
     },
     {
      "id": "inza__vereda__san_juan_de_villalobos",
-     "nombre": "San Juan De Villalobos",
+     "nombre": "San Juan de Villalobos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -26153,7 +26153,7 @@
     },
     {
      "id": "inza__vereda__san_vicente_de_ricaurte",
-     "nombre": "San Vicente De Ricaurte",
+     "nombre": "San Vicente de Ricaurte",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -26351,7 +26351,7 @@
    "sectores": [
     {
      "id": "jambalo__barrio__1_de_mayo",
-     "nombre": "1 De Mayo",
+     "nombre": "1 de Mayo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -26540,7 +26540,7 @@
     },
     {
      "id": "jambalo__barrio__sol_de_oriente",
-     "nombre": "Sol De Oriente",
+     "nombre": "Sol de Oriente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -26648,7 +26648,7 @@
     },
     {
      "id": "jambalo__vereda__altos_de_picacho",
-     "nombre": "Altos De Picacho",
+     "nombre": "Altos de Picacho",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -27948,7 +27948,7 @@
     },
     {
      "id": "jambalo__vereda__loma_de_paja",
-     "nombre": "Loma De Paja",
+     "nombre": "Loma de Paja",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -28416,7 +28416,7 @@
     },
     {
      "id": "jambalo__vereda__pena_del_corazon",
-     "nombre": "Pena Del Corazón",
+     "nombre": "Pena del Corazón",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -28543,7 +28543,7 @@
     },
     {
      "id": "jambalo__vereda__plan_de_zuniga",
-     "nombre": "Plan De Zuñiga",
+     "nombre": "Plan de Zuñiga",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -28552,7 +28552,7 @@
     },
     {
      "id": "jambalo__vereda__plan_de_zuniga_azul",
-     "nombre": "Plan De Zuñiga Azul",
+     "nombre": "Plan de Zuñiga Azul",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -28561,7 +28561,7 @@
     },
     {
      "id": "jambalo__vereda__plan_de_zuniga_parte_alta",
-     "nombre": "Plan De Zuñiga Parte Alta",
+     "nombre": "Plan de Zuñiga Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -28868,7 +28868,7 @@
     },
     {
      "id": "jambalo__vereda__san_jose_de_monos",
-     "nombre": "San Jose De Monos",
+     "nombre": "San Jose de Monos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -29194,7 +29194,7 @@
     },
     {
      "id": "jambalo__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -29383,7 +29383,7 @@
    "sectores": [
     {
      "id": "la_sierra__barrio__alto_de_la_cruz",
-     "nombre": "Alto De La Cruz",
+     "nombre": "Alto de La Cruz",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -29437,7 +29437,7 @@
     },
     {
      "id": "la_sierra__barrio__brisas_del_rio",
-     "nombre": "Brisas Del Río",
+     "nombre": "Brisas del Río",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -29662,7 +29662,7 @@
     },
     {
      "id": "la_sierra__barrio__lomas_de_comfacauca",
-     "nombre": "Lomas De Comfacauca",
+     "nombre": "Lomas de Comfacauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -29824,7 +29824,7 @@
     },
     {
      "id": "la_sierra__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -29833,7 +29833,7 @@
     },
     {
      "id": "la_sierra__barrio__prados_del_norte_bordo",
-     "nombre": "Prados Del Norte Bordo",
+     "nombre": "Prados del Norte Bordo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -30058,7 +30058,7 @@
     },
     {
      "id": "la_sierra__vereda__alto_de_las_hierbas",
-     "nombre": "Alto De Las Hierbas",
+     "nombre": "Alto de Las Hierbas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -31475,7 +31475,7 @@
     },
     {
      "id": "la_sierra__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -31484,7 +31484,7 @@
     },
     {
      "id": "la_sierra__vereda__pan_de_azucar_rosas",
-     "nombre": "Pan De Azúcar Rosas",
+     "nombre": "Pan de Azúcar Rosas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -31556,7 +31556,7 @@
     },
     {
      "id": "la_sierra__vereda__piedra_de_moler",
-     "nombre": "Piedra De Moler",
+     "nombre": "Piedra de Moler",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -31610,7 +31610,7 @@
     },
     {
      "id": "la_sierra__vereda__playa_de_san_jorge",
-     "nombre": "Playa De San Jorge",
+     "nombre": "Playa de San Jorge",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -31809,7 +31809,7 @@
     },
     {
      "id": "la_sierra__vereda__san_antonio_de_parraga",
-     "nombre": "San Antonio De Párraga",
+     "nombre": "San Antonio de Párraga",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -33657,7 +33657,7 @@
     },
     {
      "id": "mercaderes__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -33956,7 +33956,7 @@
     },
     {
      "id": "mercaderes__vereda__cuchilla_del_hato",
-     "nombre": "Cuchilla Del Hato",
+     "nombre": "Cuchilla del Hato",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -34538,7 +34538,7 @@
     },
     {
      "id": "mercaderes__vereda__san_antonio_del_silencio",
-     "nombre": "San Antonio Del Silencio",
+     "nombre": "San Antonio del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -34855,7 +34855,7 @@
     },
     {
      "id": "miranda__barrio__pieda_y_cielo",
-     "nombre": "Pieda Y Cielo",
+     "nombre": "Pieda y Cielo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -34919,7 +34919,7 @@
     },
     {
      "id": "miranda__barrio__villa_del_carmen",
-     "nombre": "Villa Del Carmen",
+     "nombre": "Villa del Carmen",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -35666,7 +35666,7 @@
     },
     {
      "id": "morales__vereda__crucero_de_pan_de_azucar",
-     "nombre": "Crucero De Pan De Azúcar",
+     "nombre": "Crucero de Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -36235,7 +36235,7 @@
     },
     {
      "id": "morales__vereda__loma_de_oso",
-     "nombre": "Loma De Oso",
+     "nombre": "Loma de Oso",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -36362,7 +36362,7 @@
     },
     {
      "id": "morales__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -36380,7 +36380,7 @@
     },
     {
      "id": "morales__vereda__piedra_de_oso",
-     "nombre": "Piedra De Oso",
+     "nombre": "Piedra de Oso",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -36687,7 +36687,7 @@
    "sectores": [
     {
      "id": "padilla__barrio__20_de_agosto",
-     "nombre": "20 De Agosto",
+     "nombre": "20 de Agosto",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -36849,7 +36849,7 @@
     },
     {
      "id": "padilla__barrio__portal_de_santa_elena",
-     "nombre": "Portal De Santa Elena",
+     "nombre": "Portal de Santa Elena",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -36867,7 +36867,7 @@
     },
     {
      "id": "padilla__barrio__villa_del_rosario",
-     "nombre": "Villa Del Rosario",
+     "nombre": "Villa del Rosario",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -36876,7 +36876,7 @@
     },
     {
      "id": "padilla__vereda__alto_de_miraflores",
-     "nombre": "Alto De Miraflores",
+     "nombre": "Alto de Miraflores",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37075,7 +37075,7 @@
     },
     {
      "id": "padilla__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37345,7 +37345,7 @@
     },
     {
      "id": "paez__barrio__el_minuto_de_dios",
-     "nombre": "El Minuto De Dios",
+     "nombre": "El Minuto de Dios",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -37363,7 +37363,7 @@
     },
     {
      "id": "paez__barrio__la_mesa_de_belalcazar",
-     "nombre": "La Mesa De Belalcázar",
+     "nombre": "La Mesa de Belalcázar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -37439,7 +37439,7 @@
     },
     {
      "id": "paez__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -37493,7 +37493,7 @@
     },
     {
      "id": "paez__barrio__villa_del_norte",
-     "nombre": "Villa Del Norte",
+     "nombre": "Villa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -37502,7 +37502,7 @@
     },
     {
      "id": "paez__barrio__villa_del_norte_belalcazar",
-     "nombre": "Villa Del Norte Belalcázar",
+     "nombre": "Villa del Norte Belalcázar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -37538,7 +37538,7 @@
     },
     {
      "id": "paez__vereda__alto_de_la_cruz",
-     "nombre": "Alto De La Cruz",
+     "nombre": "Alto de La Cruz",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37547,7 +37547,7 @@
     },
     {
      "id": "paez__vereda__alto_del_pasmo",
-     "nombre": "Alto Del Pasmo",
+     "nombre": "Alto del Pasmo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37556,7 +37556,7 @@
     },
     {
      "id": "paez__vereda__alto_de_patucue",
-     "nombre": "Alto De Patucue",
+     "nombre": "Alto de Patucue",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37565,7 +37565,7 @@
     },
     {
      "id": "paez__vereda__alto_de_pisimbala",
-     "nombre": "Alto De Pisimbala",
+     "nombre": "Alto de Pisimbala",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37575,7 +37575,7 @@
     },
     {
      "id": "paez__vereda__alto_de_topa",
-     "nombre": "Alto De Topa",
+     "nombre": "Alto de Topa",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37593,7 +37593,7 @@
     },
     {
      "id": "paez__vereda__altos_de_pasmos",
-     "nombre": "Altos De Pasmos",
+     "nombre": "Altos de Pasmos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37703,7 +37703,7 @@
     },
     {
      "id": "paez__vereda__brisas_de_los_ullus",
-     "nombre": "Brisas De Los Ullus",
+     "nombre": "Brisas de Los Ullus",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -37912,7 +37912,7 @@
     },
     {
      "id": "paez__vereda__crucero_de_talaga",
-     "nombre": "Crucero De Talaga",
+     "nombre": "Crucero de Talaga",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38029,7 +38029,7 @@
     },
     {
      "id": "paez__vereda__el_carmen_del_salado",
-     "nombre": "El Carmen Del Salado",
+     "nombre": "El Carmen del Salado",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38039,7 +38039,7 @@
     },
     {
      "id": "paez__vereda__el_carmen_de_vibora",
-     "nombre": "El Carmen De Vibora",
+     "nombre": "El Carmen de Vibora",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38490,7 +38490,7 @@
     },
     {
      "id": "paez__vereda__la_cruz_de_san_luis",
-     "nombre": "La Cruz De San Luis",
+     "nombre": "La Cruz de San Luis",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38616,7 +38616,7 @@
     },
     {
      "id": "paez__vereda__la_mesa_de_hetando",
-     "nombre": "La Mesa De Hetando",
+     "nombre": "La Mesa de Hetando",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38843,7 +38843,7 @@
     },
     {
      "id": "paez__vereda__meas_de_belalcazar",
-     "nombre": "Meas De Belalcázar",
+     "nombre": "Meas de Belalcázar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38852,7 +38852,7 @@
     },
     {
      "id": "paez__vereda__mesa_de_caloto",
-     "nombre": "Mesa De Caloto",
+     "nombre": "Mesa de Caloto",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38861,7 +38861,7 @@
     },
     {
      "id": "paez__vereda__mesa_de_toez",
-     "nombre": "Mesa De Toez",
+     "nombre": "Mesa de Toez",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -38870,7 +38870,7 @@
     },
     {
      "id": "paez__vereda__mesa_de_togoima",
-     "nombre": "Mesa De Togoima",
+     "nombre": "Mesa de Togoima",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -39078,7 +39078,7 @@
     },
     {
      "id": "paez__vereda__potrero_del_barro",
-     "nombre": "Potrero Del Barro",
+     "nombre": "Potrero del Barro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -39160,7 +39160,7 @@
     },
     {
      "id": "paez__vereda__resguardo_de_chinas",
-     "nombre": "Resguardo De Chinas",
+     "nombre": "Resguardo de Chinas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -39259,7 +39259,7 @@
     },
     {
      "id": "paez__vereda__san_antonio_de_guaiquite",
-     "nombre": "San Antonio De Guaiquite",
+     "nombre": "San Antonio de Guaiquite",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -39268,7 +39268,7 @@
     },
     {
      "id": "paez__vereda__san_antonio_del_salado",
-     "nombre": "San Antonio Del Salado",
+     "nombre": "San Antonio del Salado",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -39279,7 +39279,7 @@
     },
     {
      "id": "paez__vereda__san_antonio_del_salado_parte_alta",
-     "nombre": "San Antonio Del Salado Parte Alta",
+     "nombre": "San Antonio del Salado Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -39477,7 +39477,7 @@
     },
     {
      "id": "paez__vereda__san_vicente_de_ricaurte",
-     "nombre": "San Vicente De Ricaurte",
+     "nombre": "San Vicente de Ricaurte",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -39855,7 +39855,7 @@
     },
     {
      "id": "patia__barrio__brisas_del_rio",
-     "nombre": "Brisas Del Río",
+     "nombre": "Brisas del Río",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -40153,7 +40153,7 @@
     },
     {
      "id": "patia__barrio__lomas_de_comfacauca",
-     "nombre": "Lomas De Comfacauca",
+     "nombre": "Lomas de Comfacauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -40315,7 +40315,7 @@
     },
     {
      "id": "patia__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -40324,7 +40324,7 @@
     },
     {
      "id": "patia__barrio__prados_del_norte_bordo",
-     "nombre": "Prados Del Norte Bordo",
+     "nombre": "Prados del Norte Bordo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -40486,7 +40486,7 @@
     },
     {
      "id": "patia__barrio__villa_del_sol",
-     "nombre": "Villa Del Sol",
+     "nombre": "Villa del Sol",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -40495,7 +40495,7 @@
     },
     {
      "id": "patia__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -41001,7 +41001,7 @@
     },
     {
      "id": "patia__vereda__cresta_de_gallo",
-     "nombre": "Cresta De Gallo",
+     "nombre": "Cresta de Gallo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -42167,7 +42167,7 @@
     },
     {
      "id": "patia__vereda__las_perlas_y_belen",
-     "nombre": "Las Perlas Y Belén",
+     "nombre": "Las Perlas y Belén",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -42547,7 +42547,7 @@
     },
     {
      "id": "patia__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -42628,7 +42628,7 @@
     },
     {
      "id": "patia__vereda__piedra_de_moler",
-     "nombre": "Piedra De Moler",
+     "nombre": "Piedra de Moler",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -42691,7 +42691,7 @@
     },
     {
      "id": "patia__vereda__playa_de_san_jorge",
-     "nombre": "Playa De San Jorge",
+     "nombre": "Playa de San Jorge",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -43183,7 +43183,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__alpes_de_provitec",
-     "nombre": "Alpes De Provitec",
+     "nombre": "Alpes de Provitec",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43247,7 +43247,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__bloques_de_pubenza",
-     "nombre": "Bloques De Pubenza",
+     "nombre": "Bloques de Pubenza",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43464,7 +43464,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__guayacanes_del_lago",
-     "nombre": "Guayacanes Del Lago",
+     "nombre": "Guayacanes del Lago",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43501,7 +43501,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__la_corona_ii",
-     "nombre": "La Corona Ii",
+     "nombre": "La Corona II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43754,7 +43754,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43782,7 +43782,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__rincon_del_rio",
-     "nombre": "Rincon Del Rio",
+     "nombre": "Rincon del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43864,7 +43864,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__santa_anita_iii",
-     "nombre": "Santa Anita Iii",
+     "nombre": "Santa Anita III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43900,7 +43900,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__tomas_cipriano_de_mozquera",
-     "nombre": "Tomas Cipriano De Mozquera",
+     "nombre": "Tomas Cipriano de Mozquera",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43909,7 +43909,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__torres_del_rio",
-     "nombre": "Torres Del Rio",
+     "nombre": "Torres del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43927,7 +43927,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__villa_del_mar",
-     "nombre": "Villa Del Mar",
+     "nombre": "Villa del Mar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -43936,7 +43936,7 @@
     },
     {
      "id": "piendamo_tunia__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -44062,7 +44062,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__alto_de_colinas",
-     "nombre": "Alto De Colinas",
+     "nombre": "Alto de Colinas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44071,7 +44071,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__alto_de_las_linas",
-     "nombre": "Alto De Las Linas",
+     "nombre": "Alto de Las Linas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44134,7 +44134,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__altos_de_colina",
-     "nombre": "Altos De Colina",
+     "nombre": "Altos de Colina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44143,7 +44143,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__altos_de_la_lina",
-     "nombre": "Altos De La Lina",
+     "nombre": "Altos de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44152,7 +44152,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__altos_de_la_lina_popayan",
-     "nombre": "Altos De La Lina Popayan",
+     "nombre": "Altos de La Lina Popayan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44162,7 +44162,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__altos_de_picacho",
-     "nombre": "Altos De Picacho",
+     "nombre": "Altos de Picacho",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44396,7 +44396,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__calibio_loma_de_luligos",
-     "nombre": "Calibío Loma De Luligos",
+     "nombre": "Calibío Loma de Luligos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44559,7 +44559,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__capilla_de_santa_barbara",
-     "nombre": "Capilla De Santa Barbara",
+     "nombre": "Capilla de Santa Barbara",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44613,7 +44613,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__centro_poblado_de_tunia",
-     "nombre": "Centro Poblado De Tunía",
+     "nombre": "Centro Poblado de Tunía",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44721,7 +44721,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__crucero_del_picacho",
-     "nombre": "Crucero Del Picacho",
+     "nombre": "Crucero del Picacho",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44730,7 +44730,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__crucero_del_rosario_parte_alta",
-     "nombre": "Crucero Del Rosario Parte Alta",
+     "nombre": "Crucero del Rosario Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -44739,7 +44739,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__crucero_de_pan_de_azucar",
-     "nombre": "Crucero De Pan De Azúcar",
+     "nombre": "Crucero de Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -45109,7 +45109,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__el_pital_fi_albergue_del_pescador",
-     "nombre": "El Pital Fi Albergue Del Pescador",
+     "nombre": "El Pital Fi Albergue del Pescador",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -45281,7 +45281,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__florencia_alto_de_la_lina",
-     "nombre": "Florencia Alto De La Lina",
+     "nombre": "Florencia Alto de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -45290,7 +45290,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__florencia_altos_de_la_lina",
-     "nombre": "Florencia Altos De La Lina",
+     "nombre": "Florencia Altos de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46200,7 +46200,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__loma_del_carmen",
-     "nombre": "Loma Del Carmen",
+     "nombre": "Loma del Carmen",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46209,7 +46209,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__loma_de_luligo",
-     "nombre": "Loma De Luligo",
+     "nombre": "Loma de Luligo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46219,7 +46219,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__loma_de_oso",
-     "nombre": "Loma De Oso",
+     "nombre": "Loma de Oso",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46255,7 +46255,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__lomas_de_luligo_popayan",
-     "nombre": "Lomas De Luligo Popayan",
+     "nombre": "Lomas de Luligo Popayan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46282,7 +46282,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__lonos_del_chiman",
-     "nombre": "Lonos Del Chiman",
+     "nombre": "Lonos del Chiman",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46735,7 +46735,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__once_de_noviembre",
-     "nombre": "Once De Noviembre",
+     "nombre": "Once de Noviembre",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46835,7 +46835,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46917,7 +46917,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__piedra_de_oso",
-     "nombre": "Piedra De Oso",
+     "nombre": "Piedra de Oso",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46953,7 +46953,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__plan_de_zuniga",
-     "nombre": "Plan De Zuñiga",
+     "nombre": "Plan de Zuñiga",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46962,7 +46962,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__plan_de_zuniga_el_azul",
-     "nombre": "Plan De Zuñiga El Azul",
+     "nombre": "Plan de Zuñiga El Azul",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -46971,7 +46971,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__plan_de_zuniga_parte_alta",
-     "nombre": "Plan De Zuñiga Parte Alta",
+     "nombre": "Plan de Zuñiga Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -47296,7 +47296,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__san_jose_de_los_monos",
-     "nombre": "San Jose De Los Monos",
+     "nombre": "San Jose de Los Monos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -47587,7 +47587,7 @@
     },
     {
      "id": "piendamo_tunia__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -47731,7 +47731,7 @@
    "sectores": [
     {
      "id": "popayan__barrio__13_de_octubre",
-     "nombre": "13 De Octubre",
+     "nombre": "13 de Octubre",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47740,7 +47740,7 @@
     },
     {
      "id": "popayan__barrio__acuarelas_del_bosque",
-     "nombre": "Acuarelas Del Bosque",
+     "nombre": "Acuarelas del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47758,7 +47758,7 @@
     },
     {
      "id": "popayan__barrio__aires_de_occidente",
-     "nombre": "Aires De Occidente",
+     "nombre": "Aires de Occidente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47767,7 +47767,7 @@
     },
     {
      "id": "popayan__barrio__aires_de_pubenza",
-     "nombre": "Aires De Pubenza",
+     "nombre": "Aires de Pubenza",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47776,7 +47776,7 @@
     },
     {
      "id": "popayan__barrio__alamos_del_norte",
-     "nombre": "Alamos Del Norte",
+     "nombre": "Alamos del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47831,7 +47831,7 @@
     },
     {
      "id": "popayan__barrio__altos_de_antigua",
-     "nombre": "Altos De Antigua",
+     "nombre": "Altos de Antigua",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47840,7 +47840,7 @@
     },
     {
      "id": "popayan__barrio__altos_del_jardin",
-     "nombre": "Altos Del Jardín",
+     "nombre": "Altos del Jardín",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47849,7 +47849,7 @@
     },
     {
      "id": "popayan__barrio__altos_del_palmar",
-     "nombre": "Altos Del Palmar",
+     "nombre": "Altos del Palmar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47859,7 +47859,7 @@
     },
     {
      "id": "popayan__barrio__altos_del_palmar_variante_sur",
-     "nombre": "Altos Del Palmar Variante Sur",
+     "nombre": "Altos del Palmar Variante Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47868,7 +47868,7 @@
     },
     {
      "id": "popayan__barrio__altos_de_morinda",
-     "nombre": "Altos De Morinda",
+     "nombre": "Altos de Morinda",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47904,7 +47904,7 @@
     },
     {
      "id": "popayan__barrio__antigua_ii",
-     "nombre": "Antigua Ii",
+     "nombre": "Antigua II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47913,7 +47913,7 @@
     },
     {
      "id": "popayan__barrio__antigua_iii",
-     "nombre": "Antigua Iii",
+     "nombre": "Antigua III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -47959,7 +47959,7 @@
     },
     {
      "id": "popayan__barrio__arcos_de_yanaconas",
-     "nombre": "Arcos De Yanaconas",
+     "nombre": "Arcos de Yanaconas",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48031,7 +48031,7 @@
     },
     {
      "id": "popayan__barrio__atardeceres_del_cauca",
-     "nombre": "Atardeceres Del Cauca",
+     "nombre": "Atardeceres del Cauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48058,7 +48058,7 @@
     },
     {
      "id": "popayan__barrio__balcones_del_sur",
-     "nombre": "Balcones Del Sur",
+     "nombre": "Balcones del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48067,7 +48067,7 @@
     },
     {
      "id": "popayan__barrio__balcones_de_pomona",
-     "nombre": "Balcones De Pomona",
+     "nombre": "Balcones de Pomona",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48157,7 +48157,7 @@
     },
     {
      "id": "popayan__barrio__bloques_de_pubenza",
-     "nombre": "Bloques De Pubenza",
+     "nombre": "Bloques de Pubenza",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48184,7 +48184,7 @@
     },
     {
      "id": "popayan__barrio__bosques_del_pinar",
-     "nombre": "Bosques Del Pinar",
+     "nombre": "Bosques del Pinar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48193,7 +48193,7 @@
     },
     {
      "id": "popayan__barrio__bosques_de_morinda",
-     "nombre": "Bosques De Morinda",
+     "nombre": "Bosques de Morinda",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48202,7 +48202,7 @@
     },
     {
      "id": "popayan__barrio__bosques_de_pomona",
-     "nombre": "Bosques De Pomona",
+     "nombre": "Bosques de Pomona",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48220,7 +48220,7 @@
     },
     {
      "id": "popayan__barrio__brisas_del_bosque",
-     "nombre": "Brisas Del Bosque",
+     "nombre": "Brisas del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48346,7 +48346,7 @@
     },
     {
      "id": "popayan__barrio__canal_de_brujas",
-     "nombre": "Canal De Brujas",
+     "nombre": "Canal de Brujas",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48410,7 +48410,7 @@
     },
     {
      "id": "popayan__barrio__casas_de_moscopan_trsv",
-     "nombre": "Casas De Moscopan Trsv",
+     "nombre": "Casas de Moscopan Trsv",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48446,7 +48446,7 @@
     },
     {
      "id": "popayan__barrio__cerritos_de_la_paz",
-     "nombre": "Cerritos De La Paz",
+     "nombre": "Cerritos de La Paz",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48518,7 +48518,7 @@
     },
     {
      "id": "popayan__barrio__cinco_de_abril",
-     "nombre": "Cinco De Abril",
+     "nombre": "Cinco de Abril",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48565,7 +48565,7 @@
     },
     {
      "id": "popayan__barrio__ciudadela_llanos_de_calibio",
-     "nombre": "Ciudadela Llanos De Calibio",
+     "nombre": "Ciudadela Llanos de Calibio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48593,7 +48593,7 @@
     },
     {
      "id": "popayan__barrio__ciudadela_san_eduardo_ii_etapa",
-     "nombre": "Ciudadela San Eduardo Ii Etapa",
+     "nombre": "Ciudadela San Eduardo II Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48602,7 +48602,7 @@
     },
     {
      "id": "popayan__barrio__ciudadela_san_eduardo_iii_etapa",
-     "nombre": "Ciudadela San Eduardo Iii Etapa",
+     "nombre": "Ciudadela San Eduardo III Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48611,7 +48611,7 @@
     },
     {
      "id": "popayan__barrio__ciudadela_san_eduardo_iv_etapa",
-     "nombre": "Ciudadela San Eduardo Iv Etapa",
+     "nombre": "Ciudadela San Eduardo IV Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48667,7 +48667,7 @@
     },
     {
      "id": "popayan__barrio__colinas_de_pomona",
-     "nombre": "Colinas De Pomona",
+     "nombre": "Colinas de Pomona",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -48775,7 +48775,7 @@
     },
     {
      "id": "popayan__barrio__coralia_ii",
-     "nombre": "Coralia Ii",
+     "nombre": "Coralia II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49147,7 +49147,7 @@
     },
     {
      "id": "popayan__barrio__el_poblado_de_san_esteban",
-     "nombre": "El Poblado De San Esteban",
+     "nombre": "El Poblado de San Esteban",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49165,7 +49165,7 @@
     },
     {
      "id": "popayan__barrio__el_portal_del_sur",
-     "nombre": "El Portal Del Sur",
+     "nombre": "El Portal del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49175,7 +49175,7 @@
     },
     {
      "id": "popayan__barrio__el_porton_de_la_hacienda",
-     "nombre": "El Portón De La Hacienda",
+     "nombre": "El Portón de La Hacienda",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49349,7 +49349,7 @@
     },
     {
      "id": "popayan__barrio__florida_ii",
-     "nombre": "Florida Ii",
+     "nombre": "Florida II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49448,7 +49448,7 @@
     },
     {
      "id": "popayan__barrio__guaduales_de_la_hacienda",
-     "nombre": "Guaduales De La Hacienda",
+     "nombre": "Guaduales de La Hacienda",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49457,7 +49457,7 @@
     },
     {
      "id": "popayan__barrio__guayacanes_del_rio",
-     "nombre": "Guayacanes Del Rio",
+     "nombre": "Guayacanes del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49475,7 +49475,7 @@
     },
     {
      "id": "popayan__barrio__historico_de_popayancr_3_554",
-     "nombre": "Historico De Popayancr 3 554",
+     "nombre": "Historico de Popayancr 3 554",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49511,7 +49511,7 @@
     },
     {
      "id": "popayan__barrio__isla_de_pandiguando",
-     "nombre": "Isla De Pandiguando",
+     "nombre": "Isla de Pandiguando",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49697,7 +49697,7 @@
     },
     {
      "id": "popayan__barrio__la_corona_ii",
-     "nombre": "La Corona Ii",
+     "nombre": "La Corona II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49824,7 +49824,7 @@
     },
     {
      "id": "popayan__barrio__la_isla_de_camilo_torres",
-     "nombre": "La Isla De Camilo Torres",
+     "nombre": "La Isla de Camilo Torres",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -49988,7 +49988,7 @@
     },
     {
      "id": "popayan__barrio__la_reserva_del_bosque",
-     "nombre": "La Reserva Del Bosque",
+     "nombre": "La Reserva del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50053,7 +50053,7 @@
     },
     {
      "id": "popayan__barrio__las_palmas_ii",
-     "nombre": "Las Palmas Ii",
+     "nombre": "Las Palmas II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50099,7 +50099,7 @@
     },
     {
      "id": "popayan__barrio__la_union_de_occidente",
-     "nombre": "La Unión De Occidente",
+     "nombre": "La Unión de Occidente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50135,7 +50135,7 @@
     },
     {
      "id": "popayan__barrio__llanos_de_calibio",
-     "nombre": "Llanos De Calibio",
+     "nombre": "Llanos de Calibio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50144,7 +50144,7 @@
     },
     {
      "id": "popayan__barrio__loma_de_cartagena",
-     "nombre": "Loma De Cartagena",
+     "nombre": "Loma de Cartagena",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50153,7 +50153,7 @@
     },
     {
      "id": "popayan__barrio__loma_de_la_virgen",
-     "nombre": "Loma De La Virgen",
+     "nombre": "Loma de La Virgen",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50172,7 +50172,7 @@
     },
     {
      "id": "popayan__barrio__lomas_de_comfacauca",
-     "nombre": "Lomas De Comfacauca",
+     "nombre": "Lomas de Comfacauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50181,7 +50181,7 @@
     },
     {
      "id": "popayan__barrio__lomas_de_granada",
-     "nombre": "Lomas De Granada",
+     "nombre": "Lomas de Granada",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50190,7 +50190,7 @@
     },
     {
      "id": "popayan__barrio__lomas_de_granada_etapa_dos",
-     "nombre": "Lomas De Granada Etapa Dos",
+     "nombre": "Lomas de Granada Etapa Dos",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50199,7 +50199,7 @@
     },
     {
      "id": "popayan__barrio__lomas_de_granada_i_etapa",
-     "nombre": "Lomas De Granada I Etapa",
+     "nombre": "Lomas de Granada I Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50208,7 +50208,7 @@
     },
     {
      "id": "popayan__barrio__lomas_de_granada_ii",
-     "nombre": "Lomas De Granada Ii",
+     "nombre": "Lomas de Granada II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50217,7 +50217,7 @@
     },
     {
      "id": "popayan__barrio__lomas_de_granada_ii_etapa",
-     "nombre": "Lomas De Granada Ii Etapa",
+     "nombre": "Lomas de Granada II Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50235,7 +50235,7 @@
     },
     {
      "id": "popayan__barrio__los_alamos_de_occidente",
-     "nombre": "Los Álamos De Occidente",
+     "nombre": "Los Álamos de Occidente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50380,7 +50380,7 @@
     },
     {
      "id": "popayan__barrio__los_robles_del_cauca",
-     "nombre": "Los Robles Del Cauca",
+     "nombre": "Los Robles del Cauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50507,7 +50507,7 @@
     },
     {
      "id": "popayan__barrio__mirador_de_las_garzas",
-     "nombre": "Mirador De Las Garzas",
+     "nombre": "Mirador de Las Garzas",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50607,7 +50607,7 @@
     },
     {
      "id": "popayan__barrio__nino_jesus_de_praga",
-     "nombre": "Niño Jesus De Praga",
+     "nombre": "Niño Jesus de Praga",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50743,7 +50743,7 @@
     },
     {
      "id": "popayan__barrio__olivares_del_norte",
-     "nombre": "Olivares Del Norte",
+     "nombre": "Olivares del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50779,7 +50779,7 @@
     },
     {
      "id": "popayan__barrio__palmares_del_sur",
-     "nombre": "Palmares Del Sur",
+     "nombre": "Palmares del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50824,7 +50824,7 @@
     },
     {
      "id": "popayan__barrio__parque_de_las_garzas",
-     "nombre": "Parque De Las Garzas",
+     "nombre": "Parque de Las Garzas",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50833,7 +50833,7 @@
     },
     {
      "id": "popayan__barrio__parque_de_los_periodistas",
-     "nombre": "Parque De Los Periodistas",
+     "nombre": "Parque de Los Periodistas",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50851,7 +50851,7 @@
     },
     {
      "id": "popayan__barrio__pinar_de_la_vega",
-     "nombre": "Pinar De La Vega",
+     "nombre": "Pinar de La Vega",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50923,7 +50923,7 @@
     },
     {
      "id": "popayan__barrio__plazuela_de_la_hacienda",
-     "nombre": "Plazuela De La Hacienda",
+     "nombre": "Plazuela de La Hacienda",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50978,7 +50978,7 @@
     },
     {
      "id": "popayan__barrio__portal_de_campo_bello",
-     "nombre": "Portal De Campo Bello",
+     "nombre": "Portal de Campo Bello",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50987,7 +50987,7 @@
     },
     {
      "id": "popayan__barrio__portal_de_campo_bello_norte",
-     "nombre": "Portal De Campo Bello Norte",
+     "nombre": "Portal de Campo Bello Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -50996,7 +50996,7 @@
     },
     {
      "id": "popayan__barrio__portal_de_las_ferias",
-     "nombre": "Portal De Las Ferias",
+     "nombre": "Portal de Las Ferias",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51005,7 +51005,7 @@
     },
     {
      "id": "popayan__barrio__portal_de_la_vega",
-     "nombre": "Portal De La Vega",
+     "nombre": "Portal de La Vega",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51014,7 +51014,7 @@
     },
     {
      "id": "popayan__barrio__portal_de_los_pinos",
-     "nombre": "Portal De Los Pinos",
+     "nombre": "Portal de Los Pinos",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51023,7 +51023,7 @@
     },
     {
      "id": "popayan__barrio__portal_de_santa_elena",
-     "nombre": "Portal De Santa Elena",
+     "nombre": "Portal de Santa Elena",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51032,7 +51032,7 @@
     },
     {
      "id": "popayan__barrio__portales_del_norte",
-     "nombre": "Portales Del Norte",
+     "nombre": "Portales del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51041,7 +51041,7 @@
     },
     {
      "id": "popayan__barrio__portales_del_rio",
-     "nombre": "Portales Del Rio",
+     "nombre": "Portales del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51059,7 +51059,7 @@
     },
     {
      "id": "popayan__barrio__porton_de_palace",
-     "nombre": "Portón De Palace",
+     "nombre": "Portón de Palace",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51068,7 +51068,7 @@
     },
     {
      "id": "popayan__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51077,7 +51077,7 @@
     },
     {
      "id": "popayan__barrio__primero_de_mayo",
-     "nombre": "Primero De Mayo",
+     "nombre": "Primero de Mayo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51140,7 +51140,7 @@
     },
     {
      "id": "popayan__barrio__quintas_de_jose_miguel",
-     "nombre": "Quintas De Jose Miguel",
+     "nombre": "Quintas de Jose Miguel",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51149,7 +51149,7 @@
     },
     {
      "id": "popayan__barrio__quintas_del_bosque",
-     "nombre": "Quintas Del Bosque",
+     "nombre": "Quintas del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51176,7 +51176,7 @@
     },
     {
      "id": "popayan__barrio__real_pomona_ii_etapa",
-     "nombre": "Real Pomona Ii Etapa",
+     "nombre": "Real Pomona II Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51185,7 +51185,7 @@
     },
     {
      "id": "popayan__barrio__recodo_del_rio",
-     "nombre": "Recodo Del Rio",
+     "nombre": "Recodo del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51230,7 +51230,7 @@
     },
     {
      "id": "popayan__barrio__rinco_de_la_jimena",
-     "nombre": "Rinco De La Jimena",
+     "nombre": "Rinco de La Jimena",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51258,7 +51258,7 @@
     },
     {
      "id": "popayan__barrio__rincon_del_bosque",
-     "nombre": "Rincon Del Bosque",
+     "nombre": "Rincon del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51268,7 +51268,7 @@
     },
     {
      "id": "popayan__barrio__rincon_del_rio",
-     "nombre": "Rincon Del Rio",
+     "nombre": "Rincon del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51277,7 +51277,7 @@
     },
     {
      "id": "popayan__barrio__rincon_del_uvo",
-     "nombre": "Rincon Del Uvo",
+     "nombre": "Rincon del Uvo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51304,7 +51304,7 @@
     },
     {
      "id": "popayan__barrio__riveras_del_rio",
-     "nombre": "Riveras Del Rio",
+     "nombre": "Riveras del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51340,7 +51340,7 @@
     },
     {
      "id": "popayan__barrio__san_antonio_de_padua",
-     "nombre": "San Antonio De Padua",
+     "nombre": "San Antonio de Padua",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51431,7 +51431,7 @@
     },
     {
      "id": "popayan__barrio__san_jose_de_los_tejares",
-     "nombre": "San Jose De Los Tejares",
+     "nombre": "San Jose de Los Tejares",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51595,7 +51595,7 @@
     },
     {
      "id": "popayan__barrio__santiago_de_cali",
-     "nombre": "Santiago De Cali",
+     "nombre": "Santiago de Cali",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51651,7 +51651,7 @@
     },
     {
      "id": "popayan__barrio__sindical_etapa_ii",
-     "nombre": "Sindical Etapa Ii",
+     "nombre": "Sindical Etapa II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51660,7 +51660,7 @@
     },
     {
      "id": "popayan__barrio__sindical_ii_etapa",
-     "nombre": "Sindical Ii Etapa",
+     "nombre": "Sindical II Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51697,7 +51697,7 @@
     },
     {
      "id": "popayan__barrio__tejares_de_oton",
-     "nombre": "Tejares De Oton",
+     "nombre": "Tejares de Oton",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51715,7 +51715,7 @@
     },
     {
      "id": "popayan__barrio__terrazas_del_bosque",
-     "nombre": "Terrazas Del Bosque",
+     "nombre": "Terrazas del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51742,7 +51742,7 @@
     },
     {
      "id": "popayan__barrio__tomas_cipriano_de_mozquera",
-     "nombre": "Tomas Cipriano De Mozquera",
+     "nombre": "Tomas Cipriano de Mozquera",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51751,7 +51751,7 @@
     },
     {
      "id": "popayan__barrio__torres_de_la_colina",
-     "nombre": "Torres De La Colina",
+     "nombre": "Torres de La Colina",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51760,7 +51760,7 @@
     },
     {
      "id": "popayan__barrio__torres_del_bosque",
-     "nombre": "Torres Del Bosque",
+     "nombre": "Torres del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51769,7 +51769,7 @@
     },
     {
      "id": "popayan__barrio__torres_del_parque",
-     "nombre": "Torres Del Parque",
+     "nombre": "Torres del Parque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51778,7 +51778,7 @@
     },
     {
      "id": "popayan__barrio__torres_del_rio",
-     "nombre": "Torres Del Rio",
+     "nombre": "Torres del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51787,7 +51787,7 @@
     },
     {
      "id": "popayan__barrio__tulipanes_de_la_hacienda",
-     "nombre": "Tulipanes De La Hacienda",
+     "nombre": "Tulipanes de La Hacienda",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51814,7 +51814,7 @@
     },
     {
      "id": "popayan__barrio__valles_de_ortigal",
-     "nombre": "Valles De Ortigal",
+     "nombre": "Valles de Ortigal",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51851,7 +51851,7 @@
     },
     {
      "id": "popayan__barrio__vegas_del_cauca",
-     "nombre": "Vegas Del Cauca",
+     "nombre": "Vegas del Cauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -51860,7 +51860,7 @@
     },
     {
      "id": "popayan__barrio__vegas_de_prieto",
-     "nombre": "Vegas De Prieto",
+     "nombre": "Vegas de Prieto",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52016,7 +52016,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_bosque",
-     "nombre": "Villa Del Bosque",
+     "nombre": "Villa del Bosque",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52025,7 +52025,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_carmen",
-     "nombre": "Villa Del Carmen",
+     "nombre": "Villa del Carmen",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52034,7 +52034,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_norte",
-     "nombre": "Villa Del Norte",
+     "nombre": "Villa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52043,7 +52043,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_norte_la_paz",
-     "nombre": "Villa Del Norte La Paz",
+     "nombre": "Villa del Norte La Paz",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52053,7 +52053,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_norte_piso_1",
-     "nombre": "Villa Del Norte Piso 1",
+     "nombre": "Villa del Norte Piso 1",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52062,7 +52062,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_prado",
-     "nombre": "Villa Del Prado",
+     "nombre": "Villa del Prado",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52071,7 +52071,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52080,7 +52080,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_viento",
-     "nombre": "Villa Del Viento",
+     "nombre": "Villa del Viento",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52090,7 +52090,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_viento_3_et",
-     "nombre": "Villa Del Viento 3 Et",
+     "nombre": "Villa del Viento 3 Et",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52100,7 +52100,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_viento_4_etapa",
-     "nombre": "Villa Del Viento 4 Etapa",
+     "nombre": "Villa del Viento 4 Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52109,7 +52109,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_viento_etapa",
-     "nombre": "Villa Del Viento Etapa",
+     "nombre": "Villa del Viento Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52118,7 +52118,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_viento_etapa_2",
-     "nombre": "Villa Del Viento Etapa 2",
+     "nombre": "Villa del Viento Etapa 2",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52127,7 +52127,7 @@
     },
     {
      "id": "popayan__barrio__villa_del_viento_etapa_iii",
-     "nombre": "Villa Del Viento Etapa Iii",
+     "nombre": "Villa del Viento Etapa III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52163,7 +52163,7 @@
     },
     {
      "id": "popayan__barrio__villa_hermosa_del_norte",
-     "nombre": "Villa Hermosa Del Norte",
+     "nombre": "Villa Hermosa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -52325,7 +52325,7 @@
     },
     {
      "id": "popayan__vereda__altos_de_cantaclaro",
-     "nombre": "Altos De Cantaclaro",
+     "nombre": "Altos de Cantaclaro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -52725,7 +52725,7 @@
     },
     {
      "id": "popayan__vereda__crucero_de_puelenje",
-     "nombre": "Crucero De Puelenje",
+     "nombre": "Crucero de Puelenje",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -53647,7 +53647,7 @@
     },
     {
      "id": "popayan__vereda__la_caleraparte_de_abajo",
-     "nombre": "La Caleraparte De Abajo",
+     "nombre": "La Caleraparte de Abajo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54171,7 +54171,7 @@
     },
     {
      "id": "popayan__vereda__llano_de_taula",
-     "nombre": "Llano De Taula",
+     "nombre": "Llano de Taula",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54180,7 +54180,7 @@
     },
     {
      "id": "popayan__vereda__loma_de_paja",
-     "nombre": "Loma De Paja",
+     "nombre": "Loma de Paja",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54327,7 +54327,7 @@
     },
     {
      "id": "popayan__vereda__njunto_altos_de_antigua",
-     "nombre": "Njunto Altos De Antigua",
+     "nombre": "Njunto Altos de Antigua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54390,7 +54390,7 @@
     },
     {
      "id": "popayan__vereda__ojo_de_agua",
-     "nombre": "Ojo De Agua",
+     "nombre": "Ojo de Agua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54624,7 +54624,7 @@
     },
     {
      "id": "popayan__vereda__puelenje_altos_del_palmar",
-     "nombre": "Puelenje Altos Del Palmar",
+     "nombre": "Puelenje Altos del Palmar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54715,7 +54715,7 @@
     },
     {
      "id": "popayan__vereda__rio_blan_parcelacion_el_tablon_ii",
-     "nombre": "Rio Blan Parcelacion El Tablon Ii",
+     "nombre": "Rio Blan Parcelacion El Tablon II",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54931,7 +54931,7 @@
     },
     {
      "id": "popayan__vereda__san_juan_de_la_florida",
-     "nombre": "San Juan De La Florida",
+     "nombre": "San Juan de La Florida",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54940,7 +54940,7 @@
     },
     {
      "id": "popayan__vereda__san_juan_de_munchique",
-     "nombre": "San Juan De Munchique",
+     "nombre": "San Juan de Munchique",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -54995,7 +54995,7 @@
     },
     {
      "id": "popayan__vereda__santa_ana_ii",
-     "nombre": "Santa Ana Ii",
+     "nombre": "Santa Ana II",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -55004,7 +55004,7 @@
     },
     {
      "id": "popayan__vereda__santa_ana_ii_cajete",
-     "nombre": "Santa Ana Ii Cajete",
+     "nombre": "Santa Ana II Cajete",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -55231,7 +55231,7 @@
     },
     {
      "id": "popayan__vereda__valle_de_pubenza",
-     "nombre": "Valle De Pubenza",
+     "nombre": "Valle de Pubenza",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -55330,7 +55330,7 @@
    "sectores": [
     {
      "id": "puerto_tejada__barrio__20_de_agosto",
-     "nombre": "20 De Agosto",
+     "nombre": "20 de Agosto",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55339,7 +55339,7 @@
     },
     {
      "id": "puerto_tejada__barrio__3_de_marzo",
-     "nombre": "3 De Marzo",
+     "nombre": "3 de Marzo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55368,7 +55368,7 @@
     },
     {
      "id": "puerto_tejada__barrio__alto_de_paris",
-     "nombre": "Alto De Paris",
+     "nombre": "Alto de Paris",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55377,7 +55377,7 @@
     },
     {
      "id": "puerto_tejada__barrio__altos_de_paris",
-     "nombre": "Altos De Paris",
+     "nombre": "Altos de Paris",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55386,7 +55386,7 @@
     },
     {
      "id": "puerto_tejada__barrio__altos_de_paris_1",
-     "nombre": "Altos De Paris 1",
+     "nombre": "Altos de Paris 1",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55395,7 +55395,7 @@
     },
     {
      "id": "puerto_tejada__barrio__altos_de_paris_2",
-     "nombre": "Altos De Paris 2",
+     "nombre": "Altos de Paris 2",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55404,7 +55404,7 @@
     },
     {
      "id": "puerto_tejada__barrio__altos_de_paris_3",
-     "nombre": "Altos De Paris 3",
+     "nombre": "Altos de Paris 3",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55449,7 +55449,7 @@
     },
     {
      "id": "puerto_tejada__barrio__bosques_del_limonar",
-     "nombre": "Bosques Del Limonar",
+     "nombre": "Bosques del Limonar",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55503,7 +55503,7 @@
     },
     {
      "id": "puerto_tejada__barrio__colinas_de_pomona",
-     "nombre": "Colinas De Pomona",
+     "nombre": "Colinas de Pomona",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55656,7 +55656,7 @@
     },
     {
      "id": "puerto_tejada__barrio__lagos_de_sion",
-     "nombre": "Lagos De Sion",
+     "nombre": "Lagos de Sion",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55836,7 +55836,7 @@
     },
     {
      "id": "puerto_tejada__barrio__portal_de_las_ceibas_iii",
-     "nombre": "Portal De Las Ceibas Iii",
+     "nombre": "Portal de Las Ceibas III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55845,7 +55845,7 @@
     },
     {
      "id": "puerto_tejada__barrio__portal_de_las_ceibas_tres",
-     "nombre": "Portal De Las Ceibas Tres",
+     "nombre": "Portal de Las Ceibas Tres",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55854,7 +55854,7 @@
     },
     {
      "id": "puerto_tejada__barrio__portal_de_santa_elena",
-     "nombre": "Portal De Santa Elena",
+     "nombre": "Portal de Santa Elena",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55881,7 +55881,7 @@
     },
     {
      "id": "puerto_tejada__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55908,7 +55908,7 @@
     },
     {
      "id": "puerto_tejada__barrio__refugios_del_sol",
-     "nombre": "Refugios Del Sol",
+     "nombre": "Refugios del Sol",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55962,7 +55962,7 @@
     },
     {
      "id": "puerto_tejada__barrio__santa_anita_ii",
-     "nombre": "Santa Anita Ii",
+     "nombre": "Santa Anita II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -55971,7 +55971,7 @@
     },
     {
      "id": "puerto_tejada__barrio__santa_anita_iii",
-     "nombre": "Santa Anita Iii",
+     "nombre": "Santa Anita III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -56043,7 +56043,7 @@
     },
     {
      "id": "puerto_tejada__barrio__valentin_ramos_etapa_ii",
-     "nombre": "Valentín Ramos Etapa Ii",
+     "nombre": "Valentín Ramos Etapa II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -56089,7 +56089,7 @@
     },
     {
      "id": "puerto_tejada__barrio__villa_del_rosario",
-     "nombre": "Villa Del Rosario",
+     "nombre": "Villa del Rosario",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -56098,7 +56098,7 @@
     },
     {
      "id": "puerto_tejada__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -56107,7 +56107,7 @@
     },
     {
      "id": "puerto_tejada__barrio__villa_del_sur_pto_tejada",
-     "nombre": "Villa Del Sur Pto Tejada",
+     "nombre": "Villa del Sur Pto Tejada",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -56116,7 +56116,7 @@
     },
     {
      "id": "puerto_tejada__barrio__villa_del_sur_puerta_tejada",
-     "nombre": "Villa Del Sur Puerta Tejada",
+     "nombre": "Villa del Sur Puerta Tejada",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -56134,7 +56134,7 @@
     },
     {
      "id": "puerto_tejada__barrio__villas_de_quilichao",
-     "nombre": "Villas De Quilichao",
+     "nombre": "Villas de Quilichao",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -56279,7 +56279,7 @@
     },
     {
      "id": "puerto_tejada__vereda__crucero_de_guali",
-     "nombre": "Crucero De Guali",
+     "nombre": "Crucero de Guali",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -57324,7 +57324,7 @@
     },
     {
      "id": "rosas__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -57368,7 +57368,7 @@
    "sectores": [
     {
      "id": "san_sebastian__barrio__1_de_noviembre",
-     "nombre": "1 De Noviembre",
+     "nombre": "1 de Noviembre",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -57386,7 +57386,7 @@
     },
     {
      "id": "san_sebastian__barrio__20_de_julio",
-     "nombre": "20 De Julio",
+     "nombre": "20 de Julio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -57549,7 +57549,7 @@
     },
     {
      "id": "san_sebastian__barrio__pinar_del_rio",
-     "nombre": "Pinar Del Rio",
+     "nombre": "Pinar del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -57567,7 +57567,7 @@
     },
     {
      "id": "san_sebastian__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -57684,7 +57684,7 @@
     },
     {
      "id": "san_sebastian__vereda__alto_del_mu",
-     "nombre": "Alto Del Mu",
+     "nombre": "Alto del Mu",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -57775,7 +57775,7 @@
     },
     {
      "id": "san_sebastian__vereda__bajo_llano_del_morro",
-     "nombre": "Bajo Llano Del Morro",
+     "nombre": "Bajo Llano del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -58073,7 +58073,7 @@
     },
     {
      "id": "san_sebastian__vereda__cucho_de_chalguaya",
-     "nombre": "Cucho De Chalguaya",
+     "nombre": "Cucho de Chalguaya",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -58689,7 +58689,7 @@
     },
     {
      "id": "san_sebastian__vereda__la_cuchilla_del_bre",
-     "nombre": "La Cuchilla Del Bre",
+     "nombre": "La Cuchilla del Bre",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -58845,7 +58845,7 @@
     },
     {
      "id": "san_sebastian__vereda__la_palma_de_san_juan",
-     "nombre": "La Palma De San Juan",
+     "nombre": "La Palma de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59135,7 +59135,7 @@
     },
     {
      "id": "san_sebastian__vereda__mata_de_puro",
-     "nombre": "Mata De Puro",
+     "nombre": "Mata de Puro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59225,7 +59225,7 @@
     },
     {
      "id": "san_sebastian__vereda__ojo_de_agua",
-     "nombre": "Ojo De Agua",
+     "nombre": "Ojo de Agua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59378,7 +59378,7 @@
     },
     {
      "id": "san_sebastian__vereda__plan_de_la_cueva",
-     "nombre": "Plan De La Cueva",
+     "nombre": "Plan de La Cueva",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59387,7 +59387,7 @@
     },
     {
      "id": "san_sebastian__vereda__playa_de_san_juan",
-     "nombre": "Playa De San Juan",
+     "nombre": "Playa de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59522,7 +59522,7 @@
     },
     {
      "id": "san_sebastian__vereda__rodeo_del_morro",
-     "nombre": "Rodeo Del Morro",
+     "nombre": "Rodeo del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59585,7 +59585,7 @@
     },
     {
      "id": "san_sebastian__vereda__san_antonio_del_silencio",
-     "nombre": "San Antonio Del Silencio",
+     "nombre": "San Antonio del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59594,7 +59594,7 @@
     },
     {
      "id": "san_sebastian__vereda__san_antonio_del_silencio_bajo",
-     "nombre": "San Antonio Del Silencio Bajo",
+     "nombre": "San Antonio del Silencio Bajo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59612,7 +59612,7 @@
     },
     {
      "id": "san_sebastian__vereda__san_jose_del_morro",
-     "nombre": "San Jose Del Morro",
+     "nombre": "San Jose del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59837,7 +59837,7 @@
     },
     {
      "id": "san_sebastian__vereda__valle_del_jambimbal",
-     "nombre": "Valle Del Jambimbal",
+     "nombre": "Valle del Jambimbal",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -59846,7 +59846,7 @@
     },
     {
      "id": "san_sebastian__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -60341,7 +60341,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__la_corona_ii",
-     "nombre": "La Corona Ii",
+     "nombre": "La Corona II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60578,7 +60578,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__nino_jesus_de_praga",
-     "nombre": "Niño Jesus De Praga",
+     "nombre": "Niño Jesus de Praga",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60660,7 +60660,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__porvenir_ii",
-     "nombre": "Porvenir Ii",
+     "nombre": "Porvenir II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60669,7 +60669,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__porvenir_iii",
-     "nombre": "Porvenir Iii",
+     "nombre": "Porvenir III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60786,7 +60786,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__santa_anita_ii",
-     "nombre": "Santa Anita Ii",
+     "nombre": "Santa Anita II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60795,7 +60795,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__santa_anita_iii",
-     "nombre": "Santa Anita Iii",
+     "nombre": "Santa Anita III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60921,7 +60921,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__villa_del_norte",
-     "nombre": "Villa Del Norte",
+     "nombre": "Villa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60930,7 +60930,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__villa_del_rosario",
-     "nombre": "Villa Del Rosario",
+     "nombre": "Villa del Rosario",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60939,7 +60939,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -60957,7 +60957,7 @@
     },
     {
      "id": "santander_de_quilichao__barrio__villas_de_quilichao",
-     "nombre": "Villas De Quilichao",
+     "nombre": "Villas de Quilichao",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -61239,7 +61239,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__cabecera_de_dominguillo",
-     "nombre": "Cabecera De Dominguillo",
+     "nombre": "Cabecera de Dominguillo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -61248,7 +61248,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__cabecera_de_santana",
-     "nombre": "Cabecera De Santana",
+     "nombre": "Cabecera de Santana",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -61374,7 +61374,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__capilla_de_santa_barbara",
-     "nombre": "Capilla De Santa Barbara",
+     "nombre": "Capilla de Santa Barbara",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -61537,7 +61537,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__crucero_de_guali",
-     "nombre": "Crucero De Gualí",
+     "nombre": "Crucero de Gualí",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -62471,7 +62471,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__llano_de_alegrias",
-     "nombre": "Llano De Alegrías",
+     "nombre": "Llano de Alegrías",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -62480,7 +62480,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__llano_de_taula",
-     "nombre": "Llano De Taula",
+     "nombre": "Llano de Taula",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -62498,7 +62498,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__loma_del_medio",
-     "nombre": "Loma Del Medio",
+     "nombre": "Loma del Medio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -62979,7 +62979,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__plan_de_zuniga",
-     "nombre": "Plan De Zuñiga",
+     "nombre": "Plan de Zuñiga",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -62988,7 +62988,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__plan_de_zuniga_parte_alta",
-     "nombre": "Plan De Zuñiga Parte Alta",
+     "nombre": "Plan de Zuñiga Parte Alta",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -63169,7 +63169,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__san_miguel_alto_del_indio",
-     "nombre": "San Miguel Alto Del Indio",
+     "nombre": "San Miguel Alto del Indio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -63439,7 +63439,7 @@
     },
     {
      "id": "santander_de_quilichao__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -63510,7 +63510,7 @@
    "sectores": [
     {
      "id": "santa_rosa__barrio__1_de_noviembre",
-     "nombre": "1 De Noviembre",
+     "nombre": "1 de Noviembre",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -63528,7 +63528,7 @@
     },
     {
      "id": "santa_rosa__barrio__20_de_julio",
-     "nombre": "20 De Julio",
+     "nombre": "20 de Julio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -63682,7 +63682,7 @@
     },
     {
      "id": "santa_rosa__barrio__pinar_del_rio",
-     "nombre": "Pinar Del Rio",
+     "nombre": "Pinar del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -63700,7 +63700,7 @@
     },
     {
      "id": "santa_rosa__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -63808,7 +63808,7 @@
     },
     {
      "id": "santa_rosa__vereda__alto_del_mu",
-     "nombre": "Alto Del Mu",
+     "nombre": "Alto del Mu",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -63908,7 +63908,7 @@
     },
     {
      "id": "santa_rosa__vereda__bajo_llano_del_morro",
-     "nombre": "Bajo Llano Del Morro",
+     "nombre": "Bajo Llano del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -64224,7 +64224,7 @@
     },
     {
      "id": "santa_rosa__vereda__cucho_de_chalguaya",
-     "nombre": "Cucho De Chalguaya",
+     "nombre": "Cucho de Chalguaya",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -64896,7 +64896,7 @@
     },
     {
      "id": "santa_rosa__vereda__la_cuchilla_del_bre",
-     "nombre": "La Cuchilla Del Bre",
+     "nombre": "La Cuchilla del Bre",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65070,7 +65070,7 @@
     },
     {
      "id": "santa_rosa__vereda__la_palma_de_san_juan",
-     "nombre": "La Palma De San Juan",
+     "nombre": "La Palma de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65387,7 +65387,7 @@
     },
     {
      "id": "santa_rosa__vereda__mata_de_puro",
-     "nombre": "Mata De Puro",
+     "nombre": "Mata de Puro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65486,7 +65486,7 @@
     },
     {
      "id": "santa_rosa__vereda__ojo_de_agua",
-     "nombre": "Ojo De Agua",
+     "nombre": "Ojo de Agua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65639,7 +65639,7 @@
     },
     {
      "id": "santa_rosa__vereda__plan_de_la_cueva",
-     "nombre": "Plan De La Cueva",
+     "nombre": "Plan de La Cueva",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65648,7 +65648,7 @@
     },
     {
      "id": "santa_rosa__vereda__playa_de_san_juan",
-     "nombre": "Playa De San Juan",
+     "nombre": "Playa de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65783,7 +65783,7 @@
     },
     {
      "id": "santa_rosa__vereda__rodeo_del_morro",
-     "nombre": "Rodeo Del Morro",
+     "nombre": "Rodeo del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65856,7 +65856,7 @@
     },
     {
      "id": "santa_rosa__vereda__san_antonio_del_silencio",
-     "nombre": "San Antonio Del Silencio",
+     "nombre": "San Antonio del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65865,7 +65865,7 @@
     },
     {
      "id": "santa_rosa__vereda__san_antonio_del_silencio_bajo",
-     "nombre": "San Antonio Del Silencio Bajo",
+     "nombre": "San Antonio del Silencio Bajo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65928,7 +65928,7 @@
     },
     {
      "id": "santa_rosa__vereda__san_jose_del_morro",
-     "nombre": "San Jose Del Morro",
+     "nombre": "San Jose del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65937,7 +65937,7 @@
     },
     {
      "id": "santa_rosa__vereda__san_jose_de_los_azules",
-     "nombre": "San Jose De Los Azules",
+     "nombre": "San Jose de Los Azules",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -65955,7 +65955,7 @@
     },
     {
      "id": "santa_rosa__vereda__san_juan_de_villalobos",
-     "nombre": "San Juan De Villalobos",
+     "nombre": "San Juan de Villalobos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -66225,7 +66225,7 @@
     },
     {
      "id": "santa_rosa__vereda__valle_del_jambimbal",
-     "nombre": "Valle Del Jambimbal",
+     "nombre": "Valle del Jambimbal",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -66234,7 +66234,7 @@
     },
     {
      "id": "santa_rosa__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -66485,7 +66485,7 @@
     },
     {
      "id": "silvia__barrio__sol_de_oriente",
-     "nombre": "Sol De Oriente",
+     "nombre": "Sol de Oriente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -66503,7 +66503,7 @@
     },
     {
      "id": "silvia__barrio__villa_del_lago",
-     "nombre": "Villa Del Lago",
+     "nombre": "Villa del Lago",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -66548,7 +66548,7 @@
     },
     {
      "id": "silvia__vereda__altamira_resguardo_de_quichaya",
-     "nombre": "Altamira Resguardo De Quichaya",
+     "nombre": "Altamira Resguardo de Quichaya",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -67134,7 +67134,7 @@
     },
     {
      "id": "silvia__vereda__la_ovejera_ii",
-     "nombre": "La Ovejera Ii",
+     "nombre": "La Ovejera II",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -67260,7 +67260,7 @@
     },
     {
      "id": "silvia__vereda__lonos_del_chiman",
-     "nombre": "Lonos Del Chiman",
+     "nombre": "Lonos del Chiman",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -67441,7 +67441,7 @@
     },
     {
      "id": "silvia__vereda__pena_del_razon",
-     "nombre": "Peña Del Razon",
+     "nombre": "Peña del Razon",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -67819,7 +67819,7 @@
     },
     {
      "id": "sotara__barrio__brisas_de_belen",
-     "nombre": "Brisas De Belen",
+     "nombre": "Brisas de Belen",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -67945,7 +67945,7 @@
     },
     {
      "id": "sotara__barrio__francisco_jose_de_caldas",
-     "nombre": "Francisco Jose De Caldas",
+     "nombre": "Francisco Jose de Caldas",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -67972,7 +67972,7 @@
     },
     {
      "id": "sotara__barrio__lomas_de_granada_i_etapa",
-     "nombre": "Lomas De Granada I Etapa",
+     "nombre": "Lomas de Granada I Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -67981,7 +67981,7 @@
     },
     {
      "id": "sotara__barrio__los_alamos_de_occidente",
-     "nombre": "Los Alamos De Occidente",
+     "nombre": "Los Alamos de Occidente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -68126,7 +68126,7 @@
     },
     {
      "id": "sotara__barrio__villa_del_norte",
-     "nombre": "Villa Del Norte",
+     "nombre": "Villa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -68153,7 +68153,7 @@
     },
     {
      "id": "sotara__vereda__alto_de_san_jose",
-     "nombre": "Alto De San Jose",
+     "nombre": "Alto de San Jose",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -69105,7 +69105,7 @@
     },
     {
      "id": "sotara__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -69132,7 +69132,7 @@
     },
     {
      "id": "sotara__vereda__piedra_de_leon",
-     "nombre": "Piedra De León",
+     "nombre": "Piedra de León",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -69269,7 +69269,7 @@
     },
     {
      "id": "sotara__vereda__sambony_i_y_dos",
-     "nombre": "Sambony I Y Dos",
+     "nombre": "Sambony I y Dos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -69368,7 +69368,7 @@
     },
     {
      "id": "sotara__vereda__siete_de_agosto",
-     "nombre": "Siete De Agosto",
+     "nombre": "Siete de Agosto",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -69855,7 +69855,7 @@
     },
     {
      "id": "suarez__vereda__brisas_del_silencio",
-     "nombre": "Brisas Del Silencio",
+     "nombre": "Brisas del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -70279,7 +70279,7 @@
     },
     {
      "id": "suarez__vereda__la_chorrera_frente_de_la_fonda_damian",
-     "nombre": "La Chorrera Frente De La Fonda Damián",
+     "nombre": "La Chorrera Frente de La Fonda Damián",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -70470,7 +70470,7 @@
     },
     {
      "id": "suarez__vereda__los_quingos_mcpio_de_morales",
-     "nombre": "Los Quingos Mcpio De Morales",
+     "nombre": "Los Quingos Mcpio de Morales",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -70865,7 +70865,7 @@
    "sectores": [
     {
      "id": "sucre__barrio__1_de_noviembre",
-     "nombre": "1 De Noviembre",
+     "nombre": "1 de Noviembre",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -70884,7 +70884,7 @@
     },
     {
      "id": "sucre__barrio__20_de_julio",
-     "nombre": "20 De Julio",
+     "nombre": "20 de Julio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -71237,7 +71237,7 @@
     },
     {
      "id": "sucre__barrio__lomas_de_comfacauca",
-     "nombre": "Lomas De Comfacauca",
+     "nombre": "Lomas de Comfacauca",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -71345,7 +71345,7 @@
     },
     {
      "id": "sucre__barrio__pinar_del_rio",
-     "nombre": "Pinar Del Rio",
+     "nombre": "Pinar del Rio",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -71399,7 +71399,7 @@
     },
     {
      "id": "sucre__barrio__prados_del_norte",
-     "nombre": "Prados Del Norte",
+     "nombre": "Prados del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -71408,7 +71408,7 @@
     },
     {
      "id": "sucre__barrio__prados_del_norte_bordo",
-     "nombre": "Prados Del Norte Bordo",
+     "nombre": "Prados del Norte Bordo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -71723,7 +71723,7 @@
     },
     {
      "id": "sucre__vereda__alto_del_mu",
-     "nombre": "Alto Del Mu",
+     "nombre": "Alto del Mu",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -71841,7 +71841,7 @@
     },
     {
      "id": "sucre__vereda__bajo_llano_del_morro",
-     "nombre": "Bajo Llano Del Morro",
+     "nombre": "Bajo Llano del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -72393,7 +72393,7 @@
     },
     {
      "id": "sucre__vereda__cucho_de_chalguaya",
-     "nombre": "Cucho De Chalguaya",
+     "nombre": "Cucho de Chalguaya",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -73442,7 +73442,7 @@
     },
     {
      "id": "sucre__vereda__la_cuchilla_del_bre",
-     "nombre": "La Cuchilla Del Bre",
+     "nombre": "La Cuchilla del Bre",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -73715,7 +73715,7 @@
     },
     {
      "id": "sucre__vereda__la_palma_de_san_juan",
-     "nombre": "La Palma De San Juan",
+     "nombre": "La Palma de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74215,7 +74215,7 @@
     },
     {
      "id": "sucre__vereda__mata_de_puro",
-     "nombre": "Mata De Puro",
+     "nombre": "Mata de Puro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74386,7 +74386,7 @@
     },
     {
      "id": "sucre__vereda__ojo_de_agua",
-     "nombre": "Ojo De Agua",
+     "nombre": "Ojo de Agua",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74467,7 +74467,7 @@
     },
     {
      "id": "sucre__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74567,7 +74567,7 @@
     },
     {
      "id": "sucre__vereda__piedra_de_moler",
-     "nombre": "Piedra De Moler",
+     "nombre": "Piedra de Moler",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74639,7 +74639,7 @@
     },
     {
      "id": "sucre__vereda__plan_de_la_cueva",
-     "nombre": "Plan De La Cueva",
+     "nombre": "Plan de La Cueva",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74648,7 +74648,7 @@
     },
     {
      "id": "sucre__vereda__playa_de_san_jorge",
-     "nombre": "Playa De San Jorge",
+     "nombre": "Playa de San Jorge",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74657,7 +74657,7 @@
     },
     {
      "id": "sucre__vereda__playa_de_san_juan",
-     "nombre": "Playa De San Juan",
+     "nombre": "Playa de San Juan",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74873,7 +74873,7 @@
     },
     {
      "id": "sucre__vereda__rodeo_del_morro",
-     "nombre": "Rodeo Del Morro",
+     "nombre": "Rodeo del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -74999,7 +74999,7 @@
     },
     {
      "id": "sucre__vereda__san_antonio_del_silencio",
-     "nombre": "San Antonio Del Silencio",
+     "nombre": "San Antonio del Silencio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -75008,7 +75008,7 @@
     },
     {
      "id": "sucre__vereda__san_antonio_del_silencio_bajo",
-     "nombre": "San Antonio Del Silencio Bajo",
+     "nombre": "San Antonio del Silencio Bajo",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -75035,7 +75035,7 @@
     },
     {
      "id": "sucre__vereda__san_jose_del_morro",
-     "nombre": "San Jose Del Morro",
+     "nombre": "San Jose del Morro",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -75341,7 +75341,7 @@
     },
     {
      "id": "sucre__vereda__valle_del_jambimbal",
-     "nombre": "Valle Del Jambimbal",
+     "nombre": "Valle del Jambimbal",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -75350,7 +75350,7 @@
     },
     {
      "id": "sucre__vereda__veinte_de_julio",
-     "nombre": "Veinte De Julio",
+     "nombre": "Veinte de Julio",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -75502,7 +75502,7 @@
     },
     {
      "id": "timbio__barrio__brisas_de_belen",
-     "nombre": "Brisas De Belen",
+     "nombre": "Brisas de Belen",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -75655,7 +75655,7 @@
     },
     {
      "id": "timbio__barrio__francisco_jose_de_caldas",
-     "nombre": "Francisco Jose De Caldas",
+     "nombre": "Francisco Jose de Caldas",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -75700,7 +75700,7 @@
     },
     {
      "id": "timbio__barrio__lomas_de_granada_i_etapa",
-     "nombre": "Lomas De Granada I Etapa",
+     "nombre": "Lomas de Granada I Etapa",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -75709,7 +75709,7 @@
     },
     {
      "id": "timbio__barrio__los_alamos_de_occidente",
-     "nombre": "Los Alamos De Occidente",
+     "nombre": "Los Alamos de Occidente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -75891,7 +75891,7 @@
     },
     {
      "id": "timbio__barrio__susana_lopez_de_valencia",
-     "nombre": "Susana Lopez De Valencia",
+     "nombre": "Susana Lopez de Valencia",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -75919,7 +75919,7 @@
     },
     {
      "id": "timbio__barrio__villa_del_norte",
-     "nombre": "Villa Del Norte",
+     "nombre": "Villa del Norte",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -75947,7 +75947,7 @@
     },
     {
      "id": "timbio__vereda__alto_de_san_jose",
-     "nombre": "Alto De San Jose",
+     "nombre": "Alto de San Jose",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -76374,7 +76374,7 @@
     },
     {
      "id": "timbio__vereda__el_ramal_de_los_baos",
-     "nombre": "El Ramal De Los Baos",
+     "nombre": "El Ramal de Los Baos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -76746,7 +76746,7 @@
     },
     {
      "id": "timbio__vereda__las_cruces_ii",
-     "nombre": "Las Cruces Ii",
+     "nombre": "Las Cruces II",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -77064,7 +77064,7 @@
     },
     {
      "id": "timbio__vereda__pan_de_azucar",
-     "nombre": "Pan De Azúcar",
+     "nombre": "Pan de Azúcar",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -77091,7 +77091,7 @@
     },
     {
      "id": "timbio__vereda__piedra_de_leon",
-     "nombre": "Piedra De León",
+     "nombre": "Piedra de León",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -77256,7 +77256,7 @@
     },
     {
      "id": "timbio__vereda__sambony_i_y_dos",
-     "nombre": "Sambony I Y Dos",
+     "nombre": "Sambony I y Dos",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -77265,7 +77265,7 @@
     },
     {
      "id": "timbio__vereda__sambony_i_y_ii",
-     "nombre": "Sambony I Y Ii",
+     "nombre": "Sambony I y II",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -77364,7 +77364,7 @@
     },
     {
      "id": "timbio__vereda__siete_de_agosto",
-     "nombre": "Siete De Agosto",
+     "nombre": "Siete de Agosto",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -77516,7 +77516,7 @@
    "sectores": [
     {
      "id": "toribio__barrio__1_de_mayo",
-     "nombre": "1 De Mayo",
+     "nombre": "1 de Mayo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -77678,7 +77678,7 @@
     },
     {
      "id": "toribio__barrio__sol_de_oriente",
-     "nombre": "Sol De Oriente",
+     "nombre": "Sol de Oriente",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -78545,7 +78545,7 @@
     },
     {
      "id": "toribio__vereda__loma_de_paja",
-     "nombre": "Loma De Paja",
+     "nombre": "Loma de Paja",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -78806,7 +78806,7 @@
     },
     {
      "id": "toribio__vereda__pena_del_corazon",
-     "nombre": "Pena Del Corazón",
+     "nombre": "Pena del Corazón",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -79257,7 +79257,7 @@
    "sectores": [
     {
      "id": "totoro__barrio__alpes_de_provitec",
-     "nombre": "Alpes De Provitec",
+     "nombre": "Alpes de Provitec",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -79411,7 +79411,7 @@
     },
     {
      "id": "totoro__vereda__alto_de_colinas",
-     "nombre": "Alto De Colinas",
+     "nombre": "Alto de Colinas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -79420,7 +79420,7 @@
     },
     {
      "id": "totoro__vereda__alto_de_las_linas",
-     "nombre": "Alto De Las Linas",
+     "nombre": "Alto de Las Linas",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -79466,7 +79466,7 @@
     },
     {
      "id": "totoro__vereda__altos_de_colina",
-     "nombre": "Altos De Colina",
+     "nombre": "Altos de Colina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -79475,7 +79475,7 @@
     },
     {
      "id": "totoro__vereda__altos_de_la_lina",
-     "nombre": "Altos De La Lina",
+     "nombre": "Altos de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -79485,7 +79485,7 @@
     },
     {
      "id": "totoro__vereda__altos_de_la_lina_popayan",
-     "nombre": "Altos De La Lina Popayán",
+     "nombre": "Altos de La Lina Popayán",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -79668,7 +79668,7 @@
     },
     {
      "id": "totoro__vereda__florencia_altos_de_la_lina",
-     "nombre": "Florencia Altos De La Lina",
+     "nombre": "Florencia Altos de La Lina",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -80078,7 +80078,7 @@
     },
     {
      "id": "totoro__vereda__san_pedro_del_bosque",
-     "nombre": "San Pedro Del Bosque",
+     "nombre": "San Pedro del Bosque",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -80176,7 +80176,7 @@
    "sectores": [
     {
      "id": "villa_rica__barrio__20_de_agosto",
-     "nombre": "20 De Agosto",
+     "nombre": "20 de Agosto",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80185,7 +80185,7 @@
     },
     {
      "id": "villa_rica__barrio__3_de_marzo",
-     "nombre": "3 De Marzo",
+     "nombre": "3 de Marzo",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80214,7 +80214,7 @@
     },
     {
      "id": "villa_rica__barrio__alto_de_paris",
-     "nombre": "Alto De Paris",
+     "nombre": "Alto de Paris",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80223,7 +80223,7 @@
     },
     {
      "id": "villa_rica__barrio__altos_de_paris",
-     "nombre": "Altos De Paris",
+     "nombre": "Altos de Paris",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80232,7 +80232,7 @@
     },
     {
      "id": "villa_rica__barrio__altos_de_paris_1",
-     "nombre": "Altos De Paris 1",
+     "nombre": "Altos de Paris 1",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80241,7 +80241,7 @@
     },
     {
      "id": "villa_rica__barrio__altos_de_paris_2",
-     "nombre": "Altos De Paris 2",
+     "nombre": "Altos de Paris 2",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80250,7 +80250,7 @@
     },
     {
      "id": "villa_rica__barrio__altos_de_paris_3",
-     "nombre": "Altos De Paris 3",
+     "nombre": "Altos de Paris 3",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80322,7 +80322,7 @@
     },
     {
      "id": "villa_rica__barrio__colinas_de_pomona",
-     "nombre": "Colinas De Pomona",
+     "nombre": "Colinas de Pomona",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80413,7 +80413,7 @@
     },
     {
      "id": "villa_rica__barrio__lagos_de_sion",
-     "nombre": "Lagos De Sion",
+     "nombre": "Lagos de Sion",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80530,7 +80530,7 @@
     },
     {
      "id": "villa_rica__barrio__portal_de_santa_elena",
-     "nombre": "Portal De Santa Elena",
+     "nombre": "Portal de Santa Elena",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80620,7 +80620,7 @@
     },
     {
      "id": "villa_rica__barrio__santa_anita_iii",
-     "nombre": "Santa Anita Iii",
+     "nombre": "Santa Anita III",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80701,7 +80701,7 @@
     },
     {
      "id": "villa_rica__barrio__valentin_ramos_etapa_ii",
-     "nombre": "Valentín Ramos Etapa Ii",
+     "nombre": "Valentín Ramos Etapa II",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80729,7 +80729,7 @@
     },
     {
      "id": "villa_rica__barrio__villa_del_rosario",
-     "nombre": "Villa Del Rosario",
+     "nombre": "Villa del Rosario",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80738,7 +80738,7 @@
     },
     {
      "id": "villa_rica__barrio__villa_del_sur",
-     "nombre": "Villa Del Sur",
+     "nombre": "Villa del Sur",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80747,7 +80747,7 @@
     },
     {
      "id": "villa_rica__barrio__villas_de_quilichao",
-     "nombre": "Villas De Quilichao",
+     "nombre": "Villas de Quilichao",
      "tipo": "barrio",
      "activo": true,
      "alias": [
@@ -80873,7 +80873,7 @@
     },
     {
      "id": "villa_rica__vereda__crucero_de_guali",
-     "nombre": "Crucero De Gualí",
+     "nombre": "Crucero de Gualí",
      "tipo": "vereda",
      "activo": true,
      "alias": [
@@ -81271,5 +81271,6 @@
     }
    ]
   }
- ]
+ ],
+ "nombresVersion": 2
 }
