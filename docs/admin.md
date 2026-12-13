@@ -104,6 +104,7 @@ La clave de Firebase está en el secreto `FIREBASE_CUENTA` del repositorio. No s
 
 1. En `mobile/app.json`, sube `version` (por ejemplo `1.0.1`) y `android.versionCode` en 1. Si no subes el `versionCode`, Android no deja actualizar.
 2. Haz commit en `main` y crea la etiqueta `app-v1.0.1`. GitHub Actions arma el APK, lo firma y lo publica en **Releases**.
-3. Para una prueba que no se reparte, usa una etiqueta con `prueba`, por ejemplo `app-v1.0.1-prueba1`. Sale como versión previa.
+3. El QR para compartir apunta a `https://github.com/andresmrz/Sin-Luz/releases/latest/download/SinLuz.apk`, que siempre descarga la versión pública más nueva. No hace falta cambiarlo al publicar.
+4. Para una prueba que no se reparte, usa una etiqueta con `prueba`, por ejemplo `app-v1.0.1-prueba1`. Sale como versión previa.
 
 La clave de firma está en los secretos `FIRMA_ALMACEN` y `FIRMA_CLAVE` del repositorio, con una copia que guarda el dueño fuera del repositorio. Sin esa misma clave no se pueden publicar actualizaciones: los teléfonos rechazan una versión firmada con otra.
