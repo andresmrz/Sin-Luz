@@ -18,12 +18,14 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "co.sinluz.app",
+      "versionCode": 1,
       "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "./plugins/firma-android",
       "expo-router",
       "expo-font",
       "expo-web-browser",
