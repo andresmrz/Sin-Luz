@@ -1,0 +1,124 @@
+/* Same palette as the app (mobile/src/theme/tokens.ts). Amber is only the Publicar button. */
+:root {
+  --surface: #F5F6F3;
+  --surface-alt: #E6E8E3;
+  --text: #16181B;
+  --muted: #585E66;
+  --hairline: #D5D8D2;
+  --accent: #F2B705;
+  --on-accent: #16181B;
+  --danger: #B4321F;
+  --ok: #2F6B3A;
+  --radio: 6px;
+  color-scheme: light;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #121416; --surface-alt: #1C1F22; --text: #EDEEEB; --muted: #A3A9B0;
+    --hairline: #2C3135; --accent: #E0A800; --danger: #F0705C; --ok: #7CC48A;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+h2 { font-size: 17px; font-weight: 600; margin: 28px 0 6px; }
+p { line-height: 1.5; margin: 0 0 14px; max-width: 75ch; }
+.tenue { color: var(--muted); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Top bar */
+.barra {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--hairline);
+}
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+nav { display: flex; gap: 2px; flex: 1; }
+nav button {
+  background: none; border: 0; padding: 10px 12px; font: inherit; color: var(--muted);
+  border-bottom: 2px solid transparent; cursor: pointer;
+}
+nav button.activo { color: var(--text); border-bottom-color: var(--text); }
+nav button:hover { color: var(--text); }
+.contador { font-variant-numeric: tabular-nums; }
+.publicar { display: flex; align-items: center; gap: 12px; }
+
+main { padding: 24px; max-width: 1280px; }
+
+/* Buttons */
+button { font: inherit; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.principal { background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radio); padding: 9px 18px; font-weight: 600; }
+.secundario { background: var(--text); color: var(--surface); border: 0; border-radius: var(--radio); padding: 8px 14px; font-weight: 500; }
+.texto { background: none; border: 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; padding: 6px 4px; }
+.peligro { color: var(--danger); }
+.chip { background: var(--surface-alt); color: var(--text); border: 1px solid var(--hairline); border-radius: 999px; padding: 3px 10px; margin: 2px 4px 2px 0; font-size: 13px; }
+.chip:hover { border-color: var(--text); }
+
+/* Inputs */
+input, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radio); padding: 7px 10px; }
+input[type="number"] { width: 64px; }
+.check { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+.filtros, .masivo, .fila-acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+.masivo { padding: 10px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.derecha { justify-content: flex-end; }
+.formulario { display: grid; gap: 14px; max-width: 520px; }
+.formulario label { display: grid; gap: 6px; font-weight: 500; }
+.ayuda { color: var(--muted); font-size: 13px; font-weight: 400; }
+
+/* Drop zone */
+.zona {
+  display: grid; place-items: center; gap: 4px; padding: 40px; margin-top: 8px;
+  border: 1.5px dashed var(--hairline); border-radius: var(--radio); cursor: pointer; text-align: center;
+}
+.zona.encima { border-color: var(--text); background: var(--surface-alt); }
+.progreso { height: 4px; background: var(--surface-alt); margin: 12px 0; }
+.progreso div { height: 100%; width: 0; background: var(--text); transition: width .2s; }
+.resumen { margin-top: 18px; }
+.resumen p { max-width: none; }
+
+/* Tables */
+.tabla { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.tabla th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; padding: 8px; border-bottom: 1px solid var(--hairline); }
+.tabla td { padding: 8px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.tabla tr.clic { cursor: pointer; }
+.tabla tr.clic:hover td { background: var(--surface-alt); }
+.tabla td.nw, .tabla th.nw { white-space: nowrap; }
+.tabla td .variantes { color: var(--muted); font-size: 13px; }
+.tabla td input.nombre { width: 100%; min-width: 180px; }
+.estado-cancelado { color: var(--danger); }
+.estado-modificado { font-weight: 600; }
+.inactivo { color: var(--muted); }
+
+/* Two columns */
+.dos-columnas { display: grid; grid-template-columns: 280px 1fr; gap: 28px; }
+.lista { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - 220px); overflow: auto; }
+.lista li button {
+  width: 100%; text-align: left; background: none; border: 0; padding: 8px 10px; border-radius: var(--radio);
+  display: flex; justify-content: space-between; gap: 8px; color: var(--text);
+}
+.lista li button:hover { background: var(--surface-alt); }
+.lista li button.activo { background: var(--surface-alt); font-weight: 600; }
+.lista li button .tenue { font-variant-numeric: tabular-nums; }
+
+/* Dialog */
+dialog { border: 1px solid var(--hairline); border-radius: var(--radio); padding: 20px; min-width: 420px; max-width: 640px; background: var(--surface); color: var(--text); }
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+dialog h2 { margin-top: 0; }
+dialog label { display: grid; gap: 6px; margin-bottom: 12px; font-weight: 500; }
+.alias { list-style: none; padding: 0; margin: 0 0 12px; max-height: 200px; overflow: auto; }
+.alias li { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--hairline); }
+
+/* Toast */
+.aviso {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--text); color: var(--surface); padding: 10px 16px; border-radius: var(--radio);
+  max-width: 640px; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+}
+.aviso.error { background: var(--danger); color: #fff; }

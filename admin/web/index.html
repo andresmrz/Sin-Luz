@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SinLuz · Administración</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <svg viewBox="0 0 48 8" width="48" height="8" aria-hidden="true"><rect width="48" height="8" fill="var(--hairline)"/><rect x="14" width="16" height="8" fill="var(--text)"/></svg>
+    <span>SinLuz</span><span class="tenue" id="region">Cauca</span>
+  </div>
+  <nav aria-label="Secciones">
+    <button data-vista="sincronizar" class="activo">Sincronizar</button>
+    <button data-vista="revisar">Por revisar <span class="contador" id="nPendientes"></span></button>
+    <button data-vista="lugares">Lugares</button>
+    <button data-vista="cortes">Cortes</button>
+    <button data-vista="ajustes">Ajustes</button>
+  </nav>
+  <div class="publicar">
+    <span id="estadoPublicacion" class="tenue"></span>
+    <button id="btnPublicar" class="principal">Publicar</button>
+  </div>
+</header>
+
+<main>
+  <!-- Sincronizar -->
+  <section id="vista-sincronizar" class="vista">
+    <h1>Sincronizar datos</h1>
+    <p class="tenue">Descarga los Excel de mantenimientos desde la página de la empresa y arrástralos aquí. Puedes soltar varios a la vez o una carpeta completa.</p>
+    <label class="zona" id="zona">
+      <input type="file" id="archivos" accept=".xlsx" multiple hidden>
+      <strong>Suelta los Excel aquí</strong>
+      <span class="tenue">o haz clic para elegirlos</span>
+    </label>
+    <p><button id="btnCarpeta" class="texto">Elegir una carpeta completa</button>
+      <input type="file" id="carpeta" webkitdirectory hidden></p>
+    <div id="progreso" class="progreso" hidden><div></div></div>
+    <table id="tablaImport" class="tabla" hidden>
+      <thead><tr><th>Archivo</th><th class="num">Cortes</th><th class="num">Nuevos</th><th class="num">Cambiados</th><th class="num">Iguales</th><th>Avisos</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="resumen" class="resumen"></div>
+  </section>
+
+  <!-- Por revisar -->
+  <section id="vista-revisar" class="vista" hidden>
+    <h1>Lugares por revisar</h1>
+    <p class="tenue">Nombres que aparecen en los cortes y todavía no están en el catálogo. Créalos, júntalos con uno que ya existe si es el mismo lugar escrito distinto, o ignóralos.</p>
+    <div class="filtros">
+      <select id="revMunicipio" aria-label="Municipio"><option value="">Todos los municipios</option></select>
+      <input id="revBuscar" type="search" placeholder="Buscar nombre" aria-label="Buscar nombre">
+      <label class="check"><input type="checkbox" id="revTodos"> Incluir todo el historial</label>
+    </div>
+    <div class="masivo">
+      <span>Crear automáticamente los nombres que aparecen</span>
+      <input id="revMin" type="number" min="1" value="3" aria-label="Veces mínimas"> <span>veces o más</span>
+      <button id="btnCrearTodos" class="secundario">Crear</button>
+      <span class="tenue">Los parecidos a uno existente se guardan como otra forma de escribirlo.</span>
+    </div>
+    <table class="tabla" id="tablaRevisar">
+      <thead><tr><th>Nombre</th><th>Tipo</th><th>Municipio</th><th class="num">Veces</th><th>¿Es el mismo que…?</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="revMas" class="tenue"></p>
+  </section>
+
+  <!-- Lugares -->
+  <section id="vista-lugares" class="vista" hidden>
+    <h1>Lugares</h1>
+    <div class="dos-columnas">
+      <aside>
+        <div class="fila-acciones">
+          <input id="munBuscar" type="search" placeholder="Buscar municipio" aria-label="Buscar municipio">
+          <button id="btnNuevoMun" class="texto">Nuevo</button>
+        </div>
+        <ul id="listaMunicipios" class="lista"></ul>
+      </aside>
+      <div>
+        <div id="munCabecera"></div>
+        <div class="filtros">
+          <input id="secBuscar" type="search" placeholder="Buscar barrio o vereda" aria-label="Buscar barrio o vereda">
+          <select id="secTipo" aria-label="Tipo"><option value="">Barrios y veredas</option><option value="barrio">Barrios</option><option value="vereda">Veredas</option></select>
+          <select id="secActivo" aria-label="Estado"><option value="">Activos e inactivos</option><option value="1">Solo activos</option><option value="0">Solo inactivos</option></select>
+          <button id="btnNuevoSec" class="texto">Nuevo lugar</button>
+        </div>
+        <table class="tabla" id="tablaSectores">
+          <thead><tr><th>Nombre</th><th>Tipo</th><th class="num">Formas de escribirlo</th><th>Estado</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="secMas" class="tenue"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cortes -->
+  <section id="vista-cortes" class="vista" hidden>
+    <h1>Cortes</h1>
+    <p class="tenue">Los que se publican son los vigentes: desde ayer en adelante. La empresa no publica cancelaciones; si te enteras de una, márcala aquí.</p>
+    <div class="filtros">
+      <select id="corMunicipio" aria-label="Municipio"><option value="">Todos los municipios</option></select>
+      <label class="check"><input type="checkbox" id="corTodos"> Ver también los pasados</label>
+    </div>
+    <table class="tabla" id="tablaCortes">
+      <thead><tr><th>Fecha</th><th>Horario</th><th>Municipio</th><th>Sectores</th><th>Estado</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="corMas" class="tenue"></p>
+  </section>
+
+  <!-- Ajustes -->
+  <section id="vista-ajustes" class="vista" hidden>
+    <h1>Ajustes</h1>
+    <form id="formAjustes" class="formulario">
+      <label>Repositorio de GitHub<input name="repo" placeholder="usuario/Sin-Luz" autocomplete="off"></label>
+      <label>Rama<input name="rama" placeholder="main" autocomplete="off"></label>
+      <label>Token de GitHub
+        <input name="token" type="password" autocomplete="off" placeholder="Pega el token para cambiarlo">
+        <span class="ayuda" id="ayudaToken"></span>
+      </label>
+      <p class="ayuda">Crea un token "fine-grained" en GitHub → Settings → Developer settings, solo para este repositorio, con permiso <b>Contents: Read and write</b>. Se guarda únicamente en este computador.</p>
+      <div class="fila-acciones">
+        <button class="secundario" type="submit">Guardar</button>
+        <button class="texto" type="button" id="btnBorrarToken">Borrar token de este PC</button>
+      </div>
+    </form>
+    <h2>Usar otro computador</h2>
+    <p class="tenue">Al abrir el panel en un PC nuevo, trae lo último publicado para seguir donde lo dejaste. Reemplaza el catálogo de este PC.</p>
+    <button id="btnTraer" class="secundario">Traer datos publicados</button>
+    <h2>Datos de trabajo</h2>
+    <p class="tenue" id="carpetaDatos"></p>
+  </section>
+</main>
+
+<dialog id="dialogo">
+  <form method="dialog" id="dialogoForm">
+    <h2 id="dialogoTitulo"></h2>
+    <div id="dialogoCuerpo"></div>
+    <div class="fila-acciones derecha">
+      <button value="cancelar" class="texto" formnovalidate>Cancelar</button>
+      <button value="ok" id="dialogoOk" class="secundario">Aceptar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

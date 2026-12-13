@@ -1,0 +1,13 @@
+# Local copies of the outage source pages and downloaded spreadsheets (not versioned)
+data_sources/
+
+# Admin panel build output
+.venv-admin/
+build/
+dist/
+*.spec
+__pycache__/
+
+# Local AI tooling (skills cloned per machine; skills-lock.json lists them)
+.claude/
+.agents/
