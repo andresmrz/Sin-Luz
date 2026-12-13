@@ -57,6 +57,8 @@ Un archivo que no se puede leer, o que no trae ningún corte, nunca cancela nada
 - **Unir** junta dos lugares duplicados: las formas de escribir del que desaparece pasan al que queda.
 - **Eliminar** solo cuando estés seguro. Quien lo tenga elegido deja de recibir avisos.
 
+Mayúsculas: el panel escribe los nombres como en español, "Villa del Sur", "13 de Octubre", "La Corona II". Los artículos conservan su mayúscula porque son parte del nombre ("Campestre La Rioja"). Desde la versión 1.0.2, al abrir el panel por primera vez se corrigen solos los nombres que hizo una versión anterior; después solo falta **Publicar**. Lo que no es de mayúsculas ("L A Esperanza", "Cond") se corrige a mano con **Renombrar**, o con **Unir** si el lugar ya existe bien escrito.
+
 ## Construir el catálogo desde el histórico
 
 En *Por revisar*, marca *Incluir todo el historial* y usa *Crear automáticamente* (3 veces o más).
