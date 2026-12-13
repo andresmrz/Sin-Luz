@@ -1,0 +1,36 @@
+# Builds SinLuzAdmin.exe and attaches it to a GitHub Release, so the panel can be
+# downloaded on any PC. Run it by pushing a tag like admin-v1.0.0, or from the Actions tab.
+name: Panel de administración
+
+on:
+  push:
+    tags: ["admin-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias
+        run: python -m pip install -r admin/requirements.txt pyinstaller
+      - name: Construir
+        run: >
+          pyinstaller --noconfirm --clean --onefile --console --name SinLuzAdmin
+          --paths . --add-data "admin/web;admin/web" admin/__main__.py
+      - name: Guardar como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: SinLuzAdmin
+          path: dist/SinLuzAdmin.exe
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/SinLuzAdmin.exe --title "Panel SinLuz ${{ github.ref_name }}" --notes "Descarga SinLuzAdmin.exe y ábrelo. Windows puede advertir que el programa no está firmado."

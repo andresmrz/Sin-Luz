@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "mobile-android-design": {
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "computedHash": "55efd53301a7dedb208b426587aa66672e3450449c59f4729340f5fa1b96f7ff",
+      "skillPath": "plugins/ui-design/skills/mobile-android-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "mobile-design": {
+      "commit": "9d220f76b21e83ae9a48f0adaf64842d08fac56e",
+      "computedHash": "bcb440b288e40b2548716d985d6d6f2067ca3139e80b3a38693de78a65e98d20",
+      "skillPath": "SKILL.md",
+      "source": "RubenGlez/mobile-design",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
