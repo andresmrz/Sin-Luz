@@ -48,7 +48,7 @@ visual_dna:
   composition: dashboard with one dominant module on Mi barrio; hero on detail; focused task in onboarding; list elsewhere; leading axis everywhere except the empty state line; anchors in the top third
   hierarchy: "level 1 time window by size (40) and position; level 2 the day ruler by position and contrast; level 3 date and sector by weight; everything else muted color. Never boxes."
   typography: Roboto (system) for UI; Archivo SemiBold/Bold only for times, dates and the day count, always tabular figures; sentence case everywhere
-  imagery: none. The day ruler is the image. No photos, no illustrations, no lightning bolts or bulbs
+  imagery: none inside screens. The day ruler is the image. No photos, no illustrations, no lightning bolts. Brand mark only (icon, splash): an ink light bulb with an X cut out, on amber (chosen by the owner, 2026-12-13)
   color: neutral daylight surface, ink text, one amber accent as fill only (lit hours, primary button, selected state); ink also draws the outage block; red only for changed or cancelled outages
   surfaces: "open canvas; hairline dividers; zero cards; the only filled shape is the ruler"
   shapes: controls 12; the ruler and its outage block are square-cornered like a measuring rule; search field 12; sheets platform default
