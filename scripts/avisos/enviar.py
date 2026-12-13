@@ -141,7 +141,7 @@ def mensaje(tema: str, titulo: str, cuerpo: str, tipo: str, corte_id: str) -> di
         "android": {
             "priority": "high",
             # Same tag for the same cut: a phone following two affected places shows one alert.
-            "notification": {"channel_id": CANAL, "tag": corte_id, "color": COLOR},
+            "notification": {"channel_id": CANAL, "tag": corte_id or tipo, "color": COLOR},
         },
     }
 

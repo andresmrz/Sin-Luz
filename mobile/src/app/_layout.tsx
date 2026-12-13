@@ -146,8 +146,16 @@ function useAvisosPush() {
       refrescar(true);
       const n = msg.notification;
       if (!n?.title) return;
+      const datos = msg.data as DatosAviso | undefined;
       Notifications.scheduleNotificationAsync({
-        content: { title: n.title, body: n.body ?? '', data: { url: `sinluz://corte/${(msg.data as DatosAviso)?.corteId ?? ''}` } },
+        // Same id for the same cut (or the same test): a phone following two affected places
+        // gets one message per place, and the second replaces the first instead of stacking.
+        identifier: `push.${datos?.corteId || datos?.tipo || 'aviso'}`,
+        content: {
+          title: n.title,
+          body: n.body ?? '',
+          data: datos?.corteId ? { url: `sinluz://corte/${datos.corteId}` } : {},
+        },
         trigger: { channelId: CANAL },
       }).catch(() => {});
     });
