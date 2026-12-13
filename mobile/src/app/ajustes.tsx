@@ -11,6 +11,7 @@ import { T } from '@/components/T';
 import { getModoPrueba, ModoPrueba, setModoPrueba } from '@/data/fuente';
 import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
 import { useCortes } from '@/state/cortes';
+import { Eleccion } from '@/data/types';
 import { Preferencias, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -28,14 +29,14 @@ export default function Ajustes() {
 
   useFocusEffect(useCallback(() => { estadoPermiso().then(setPermiso); }, []));
 
-  const quitar = (b: string) => {
-    if (prefs.barrios.length === 1) {
+  const quitar = (b: Eleccion) => {
+    if (prefs.sectores.length === 1) {
       setAviso({ mensaje: 'Necesitas al menos un barrio para recibir avisos.' });
       return;
     }
-    const antes = prefs.barrios;
-    actualizar({ barrios: antes.filter((x) => x !== b) });
-    setAviso({ mensaje: `Quitaste ${b}.`, deshacer: () => actualizar({ barrios: antes }) });
+    const antes = prefs.sectores;
+    actualizar({ sectores: antes.filter((x) => x.id !== b.id) });
+    setAviso({ mensaje: `Quitaste ${b.nombre}.`, deshacer: () => actualizar({ sectores: antes }) });
   };
 
   const interruptor = (clave: keyof Pick<Preferencias, 'avisosNuevos' | 'recordatorioDia' | 'recordatorioHora'>) => ({
@@ -54,11 +55,11 @@ export default function Ajustes() {
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, space.lg) + space.xxxl }}>
         <Seccion titulo="Tus barrios">
-          {prefs.barrios.map((b) => (
-            <View key={b}>
+          {prefs.sectores.map((b) => (
+            <View key={b.id}>
               <View style={estilos.fila}>
-                <T variant="bodyLarge" style={{ flex: 1 }}>{b}</T>
-                <Pressable onPress={() => quitar(b)} accessibilityRole="button" accessibilityLabel={`Quitar ${b}`} hitSlop={space.sm} style={estilos.iconoBoton}>
+                <T variant="bodyLarge" style={{ flex: 1 }}>{b.nombre}</T>
+                <Pressable onPress={() => quitar(b)} accessibilityRole="button" accessibilityLabel={`Quitar ${b.nombre}`} hitSlop={space.sm} style={estilos.iconoBoton}>
                   <MaterialIcons name="close" size={size.icon} color={colors.textMuted} />
                 </Pressable>
               </View>
@@ -67,7 +68,7 @@ export default function Ajustes() {
           ))}
           <FilaNavegar etiqueta="Agregar o cambiar barrios" onPress={() => router.push('/barrios')} />
           <Separador />
-          <FilaNavegar etiqueta="Municipio" valor={prefs.municipio ?? ''} onPress={() => router.push({ pathname: '/municipio', params: { para: 'ajustes' } })} />
+          <FilaNavegar etiqueta="Municipio" valor={prefs.municipio?.nombre ?? ''} onPress={() => router.push({ pathname: '/municipio', params: { para: 'ajustes' } })} />
         </Seccion>
 
         <Seccion titulo="Avisos">
@@ -94,7 +95,7 @@ export default function Ajustes() {
           <Separador />
           <View style={[estilos.fila, estilos.filaTexto]}>
             <T variant="body" tone="muted">
-              SinLuz es una app independiente y gratuita. No pertenece a la electrificadora. Revisa su publicación cada 2 horas y no guarda datos tuyos: tus barrios quedan solo en este teléfono.
+              SinLuz es una app independiente y gratuita. No pertenece a la electrificadora. Toma los datos de su programación semanal de mantenimientos y no guarda datos tuyos: tus barrios quedan solo en este teléfono.
             </T>
           </View>
         </Seccion>
@@ -117,7 +118,7 @@ export default function Ajustes() {
                 <Separador />
               </View>
             ))}
-            <FilaNavegar etiqueta="Volver a la bienvenida" onPress={() => { actualizar({ municipio: null, barrios: [] }); router.dismissTo('/'); }} />
+            <FilaNavegar etiqueta="Volver a la bienvenida" onPress={() => { actualizar({ municipio: null, sectores: [] }); router.dismissTo('/'); }} />
           </Seccion>
         ) : null}
       </ScrollView>

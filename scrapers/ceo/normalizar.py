@@ -298,16 +298,22 @@ def _firma(cortes: list[dict]) -> list:
     return sorted((c["municipio"], c["inicio"], c["fin"], tuple(c["sectores"])) for c in cortes)
 
 
-def fusionar(por_id: dict[str, dict], nuevos: dict[str, dict]) -> dict[str, int]:
+CANCELADO_POR_ARCHIVO = "archivo"  # value of "canceladoPor" when a re-import dropped the cut
+
+
+def fusionar(por_id: dict[str, dict], nuevos: dict[str, dict], archivo: str | None = None) -> dict[str, int]:
     """Apply a newer workbook over what is already known, in place.
 
-    When the newer file lists a consignment for a day that was already announced (e.g. an
-    extraordinary file re-publishing it), its rows replace all the older rows of that
-    consignment and day, marked "modificado" if anything changed. If nothing changed the
-    older rows stay as they are, so a status set by hand (e.g. "cancelado") survives a re-import.
-    Returns counts of new, modified and unchanged groups.
+    - A consignment and day already announced (e.g. re-published by an extraordinary file) is
+      replaced by the newer rows, marked "modificado" if anything changed. If nothing changed
+      the older rows stay as they are, so a status set by hand survives a re-import.
+    - `archivo`: name of the workbook. The company keeps a week's file name when it corrects
+      it, so cuts that came from a file with this name and are missing from the new version
+      were withdrawn: they are marked "cancelado" (with canceladoPor="archivo"), which also
+      covers a cut moved to another day. If a later version brings one back, it is restored.
+    Returns counts of new, modified, unchanged and cancelled groups.
     """
-    cuenta = {"nuevos": 0, "modificados": 0, "iguales": 0}
+    cuenta = {"nuevos": 0, "modificados": 0, "iguales": 0, "cancelados": 0}
     grupos = {_grupo(c) for c in nuevos.values()}
     for g in grupos:
         viejos = [i for i, c in por_id.items() if _grupo(c) == g]
@@ -316,6 +322,10 @@ def fusionar(por_id: dict[str, dict], nuevos: dict[str, dict]) -> dict[str, int]
             cuenta["nuevos"] += 1
         elif _firma([por_id[i] for i in viejos]) == _firma(llegan):
             cuenta["iguales"] += 1
+            for i in viejos:  # withdrawn by an earlier version of the file, now back
+                if por_id[i].get("canceladoPor") == CANCELADO_POR_ARCHIVO:
+                    por_id[i]["estado"] = "modificado"
+                    del por_id[i]["canceladoPor"]
             continue
         else:
             cuenta["modificados"] += 1
@@ -324,6 +334,16 @@ def fusionar(por_id: dict[str, dict], nuevos: dict[str, dict]) -> dict[str, int]
         for i in viejos:
             del por_id[i]
         por_id.update({c["id"]: c for c in llegan})
+
+    # An empty result is far more likely a broken file than a week with every cut withdrawn.
+    if archivo and nuevos:
+        retirados = {_grupo(c) for c in por_id.values()
+                     if c.get("archivo") == archivo and _grupo(c) not in grupos and c["estado"] != "cancelado"}
+        for c in por_id.values():
+            if _grupo(c) in retirados and c.get("archivo") == archivo:
+                c["estado"] = "cancelado"
+                c["canceladoPor"] = CANCELADO_POR_ARCHIVO
+        cuenta["cancelados"] = len(retirados)
     return cuenta
 
 
@@ -333,7 +353,7 @@ def normalizar(rutas: list[Path], desde: dt.date | None = None) -> Resultado:
     por_id: dict[str, dict] = {}
     for ruta in rutas:
         try:
-            fusionar(por_id, convertir_libro(ruta, ruta.name, res.avisos))
+            fusionar(por_id, convertir_libro(ruta, ruta.name, res.avisos), ruta.name)
         except Exception as e:  # a broken workbook must not stop the others
             res.avisos.append(f"{ruta.name}: no se pudo leer ({e})")
     cortes = por_id.values()

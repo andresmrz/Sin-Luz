@@ -1,9 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Eleccion } from '@/data/types';
 
 export type Preferencias = {
-  municipio: string | null;
-  barrios: string[];
+  /** The user's municipality and places, by catalog id. Names are kept for display. */
+  municipio: Eleccion | null;
+  sectores: Eleccion[];
   avisosNuevos: boolean;
   recordatorioDia: boolean;
   recordatorioHora: boolean;
@@ -11,13 +13,15 @@ export type Preferencias = {
 
 const INICIAL: Preferencias = {
   municipio: null,
-  barrios: [],
+  sectores: [],
   avisosNuevos: true,
   recordatorioDia: true,
   recordatorioHora: true,
 };
 
-const CLAVE = 'sinluz.preferencias.v1';
+const CLAVE = 'sinluz.preferencias.v2';
+// v1 stored places by name, before the catalog existed. Only the alert switches carry over.
+const CLAVE_V1 = 'sinluz.preferencias.v1';
 
 type Ctx = {
   listo: boolean;
@@ -32,9 +36,15 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
   const [listo, setListo] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.getItem(CLAVE)
-      .then((raw) => {
-        if (raw) setPrefs({ ...INICIAL, ...JSON.parse(raw) });
+    AsyncStorage.multiGet([CLAVE, CLAVE_V1])
+      .then(([[, raw], [, rawV1]]) => {
+        if (raw) {
+          setPrefs({ ...INICIAL, ...JSON.parse(raw) });
+        } else if (rawV1) {
+          const { avisosNuevos, recordatorioDia, recordatorioHora } = { ...INICIAL, ...JSON.parse(rawV1) };
+          setPrefs({ ...INICIAL, avisosNuevos, recordatorioDia, recordatorioHora });
+          AsyncStorage.removeItem(CLAVE_V1).catch(() => {});
+        }
       })
       .catch(() => {})
       .finally(() => setListo(true));
@@ -57,3 +67,5 @@ export function usePreferencias(): Ctx {
   if (!ctx) throw new Error('usePreferencias outside PreferenciasProvider');
   return ctx;
 }
+
+export const nombres = (lista: Eleccion[]) => lista.map((x) => x.nombre);

@@ -157,11 +157,11 @@ async function importar(archivos) {
     try {
       const r = await api("/api/importar", { metodo: "POST", cuerpo: await f.arrayBuffer(), cabeceras: { "X-Archivo": encodeURIComponent(f.name) } });
       fila.innerHTML = `<td>${esc(f.name)}</td><td class="num">${r.cortes}</td><td class="num">${r.nuevos}</td>
-        <td class="num">${r.modificados}</td><td class="num">${r.iguales}</td>
+        <td class="num">${r.modificados}</td><td class="num">${r.iguales}</td><td class="num">${r.cancelados}</td>
         <td class="tenue">${r.avisos.length ? `<details><summary>${r.avisos.length}</summary>${r.avisos.map(esc).join("<br>")}</details>` : ""}</td>`;
     } catch (e) {
       conError++;
-      fila.innerHTML = `<td>${esc(f.name)}</td><td colspan="5" class="peligro">${esc(e.message)}</td>`;
+      fila.innerHTML = `<td>${esc(f.name)}</td><td colspan="6" class="peligro">${esc(e.message)}</td>`;
     }
     cuerpo.prepend(fila);
     hechos++;

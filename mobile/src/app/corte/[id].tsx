@@ -46,7 +46,7 @@ export default function DetalleCorte() {
 
   const inicio = new Date(corte.inicio);
   const fin = new Date(corte.fin);
-  const mios = afectaA(corte, prefs.municipio, prefs.barrios);
+  const mios = afectaA(corte, prefs.municipio, prefs.sectores);
   const cancelado = corte.estado === 'cancelado';
   const grande = horaPartes(inicio);
 

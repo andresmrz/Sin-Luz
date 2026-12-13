@@ -6,7 +6,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BotonPrincipal } from '@/components/Botones';
 import { SelectorBarrios } from '@/components/SelectorBarrios';
 import { T } from '@/components/T';
+import { Eleccion } from '@/data/types';
 import { pedirPermiso } from '@/lib/avisos';
+import { useLugares } from '@/state/lugares';
 import { usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -15,16 +17,17 @@ import { useTheme } from '@/theme/useTheme';
 export default function BienvenidaBarrios() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { municipio } = useLocalSearchParams<{ municipio: string }>();
+  const { municipio: municipioId } = useLocalSearchParams<{ municipio: string }>();
   const { actualizar } = usePreferencias();
-  const [seleccion, setSeleccion] = useState<string[]>([]);
+  const mun = useLugares().municipio(municipioId);
+  const [seleccion, setSeleccion] = useState<Eleccion[]>([]);
   const [guardando, setGuardando] = useState(false);
 
   const avisarme = async () => {
     setGuardando(true);
     const concedido = await pedirPermiso();
     if (concedido) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    actualizar({ municipio, barrios: seleccion });
+    if (mun) actualizar({ municipio: { id: mun.id, nombre: mun.nombre }, sectores: seleccion });
     router.dismissTo('/');
   };
 
@@ -33,13 +36,13 @@ export default function BienvenidaBarrios() {
   return (
     <View style={{ flex: 1 }}>
       <SelectorBarrios
-        municipio={municipio}
+        municipioId={municipioId}
         seleccion={seleccion}
         onCambio={setSeleccion}
         espacioInferior={alto + space.lg}
         encabezado={
           <View style={{ gap: space.xs }}>
-            <T variant="body" tone="muted">{municipio}</T>
+            <T variant="body" tone="muted">{mun?.nombre}</T>
             <T variant="title" weight="600" accessibilityRole="header">¿En qué barrios quieres avisos?</T>
             <T variant="body" tone="muted">Tu casa, tu trabajo, donde viven tus papás.</T>
           </View>
@@ -47,9 +50,9 @@ export default function BienvenidaBarrios() {
       />
       <View style={[estilos.pie, { paddingBottom: Math.max(insets.bottom, space.lg), backgroundColor: colors.surface, borderTopColor: colors.hairline }]}>
         <T variant="body" tone="muted">
-          Te avisamos cuando programen un corte, y también un día y una hora antes.
+          Te recordamos un día y una hora antes de cada corte en tus barrios.
         </T>
-        <BotonPrincipal etiqueta="Avisarme" onPress={avisarme} deshabilitado={seleccion.length === 0} cargando={guardando} />
+        <BotonPrincipal etiqueta="Avisarme" onPress={avisarme} deshabilitado={seleccion.length === 0 || !mun} cargando={guardando} />
       </View>
     </View>
   );

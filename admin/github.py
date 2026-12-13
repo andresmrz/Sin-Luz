@@ -64,8 +64,10 @@ class Repo:
             return resp.read().decode("utf-8"), r["sha"]
 
     def escribir(self, ruta: str, texto: str, mensaje: str) -> str:
-        """Create or replace a file; returns the commit URL."""
-        _, sha = self.leer(ruta)
+        """Create or replace a file; returns the commit URL ("" if the content was the same)."""
+        actual, sha = self.leer(ruta)
+        if actual == texto:
+            return ""
         cuerpo = {
             "message": mensaje,
             "content": base64.b64encode(texto.encode("utf-8")).decode(),

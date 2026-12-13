@@ -45,10 +45,12 @@ App móvil que avisa de los cortes de luz programados en tu barrio. Empieza en e
 - [x] Lector del listado `scrapers/ceo/listado.py` y normalizador `scrapers/ceo/normalizar.py` (Excel → `cortes.json`)
 - [x] Decidido: semi-manual. Panel de administración `admin/` (SinLuzAdmin.exe): importar Excel, revisar nombres, catálogo, cortes y publicar (ver `docs/admin.md`)
 - [x] Catálogo de barrios por municipio, con variantes de escritura (se construye desde el histórico en el panel)
-- [ ] Configurar token y hacer la primera publicación a `data/cauca/`
-- [ ] La app lee `catalogo.json` y `cortes.json` publicados y empareja por `sectorIds`
-- [ ] Publicar el JSON con GitHub Pages; la app lo lee desde ahí
-- [ ] Primer release del panel: etiqueta `admin-v1.0.0` → `SinLuzAdmin.exe` en Releases
+- [x] Configurar token y hacer la primera publicación a `data/cauca/`
+- [x] La app lee `lugares.json` y `cortes.json` publicados y empareja por `sectorIds` (probado en el emulador con datos reales)
+- [x] Reimportar un archivo corregido cancela los cortes que ya no trae (panel 1.0.1)
+- [ ] Publicar con el panel 1.0.1 para que GitHub tenga `lugares.json` y el formato nuevo de `cortes.json`
+- [x] Publicar el JSON con GitHub Pages; la app lo lee desde ahí
+- [x] Primer release del panel: etiqueta `admin-v1.0.0` → `SinLuzAdmin.exe` en Releases
 
 ## Fase 5. Notificaciones
 - [ ] Proyecto Firebase y FCM en la app

@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { descargarPublicacion } from '@/data/fuente';
-import { Corte, Publicacion } from '@/data/types';
-import { normalizar } from '@/lib/texto';
+import { Corte, Eleccion, Publicacion } from '@/data/types';
 
-const CLAVE = 'sinluz.publicacion.v1';
+// v2: cuts carry catalog ids (sectorIds). A v1 cache from the sample data is ignored.
+const CLAVE = 'sinluz.publicacion.v2';
 
 export type EstadoCarga = 'cargando' | 'listo' | 'error';
 
@@ -77,8 +77,15 @@ export function vigentes(cortes: Corte[], ahora = new Date()): Corte[] {
     .sort((a, b) => new Date(a.inicio).getTime() - new Date(b.inicio).getTime());
 }
 
-export function afectaA(corte: Corte, municipio: string | null, barrios: string[]): string[] {
-  if (!municipio || corte.municipio !== municipio) return [];
-  const mios = new Set(barrios.map(normalizar));
-  return corte.sectores.filter((s) => mios.has(normalizar(s)));
+/**
+ * Names of the user's places that this outage reaches, as the outage shows them.
+ * Matching is by catalog id, so "SANTA INES" in the file still finds the user's "Santa Inés".
+ */
+export function afectaA(corte: Corte, municipio: Eleccion | null, sectores: Eleccion[]): string[] {
+  if (!municipio || corte.municipioId !== municipio.id) return [];
+  const mios = new Set(sectores.map((s) => s.id));
+  return corte.sectores.filter((_, i) => {
+    const id = corte.sectorIds[i];
+    return id != null && mios.has(id);
+  });
 }

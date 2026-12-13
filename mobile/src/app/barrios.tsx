@@ -5,6 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BotonPrincipal } from '@/components/Botones';
 import { SelectorBarrios } from '@/components/SelectorBarrios';
 import { T } from '@/components/T';
+import { Eleccion } from '@/data/types';
+import { useLugares } from '@/state/lugares';
 import { usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -16,14 +18,16 @@ export default function EditarBarrios() {
   const navigation = useNavigation();
   const { municipio: nuevo } = useLocalSearchParams<{ municipio?: string }>();
   const { prefs, actualizar } = usePreferencias();
-  const municipio = nuevo ?? prefs.municipio;
-  const cambiaMunicipio = !!nuevo && nuevo !== prefs.municipio;
-  const [seleccion, setSeleccion] = useState<string[]>(cambiaMunicipio ? [] : prefs.barrios);
+  const cambiaMunicipio = !!nuevo && nuevo !== prefs.municipio?.id;
+  const municipioId = cambiaMunicipio ? nuevo : (prefs.municipio?.id ?? null);
+  const mun = useLugares().municipio(municipioId);
+  const nombreMunicipio = mun?.nombre ?? prefs.municipio?.nombre ?? '';
+  const [seleccion, setSeleccion] = useState<Eleccion[]>(cambiaMunicipio ? [] : prefs.sectores);
   // Set when leaving on purpose (saved or discarded) so the guard lets the navigation through.
   const [saliendo, setSaliendo] = useState(false);
 
-  const original = cambiaMunicipio ? [] : prefs.barrios;
-  const sucio = seleccion.length !== original.length || seleccion.some((b) => !original.includes(b));
+  const original = cambiaMunicipio ? [] : prefs.sectores;
+  const sucio = seleccion.length !== original.length || seleccion.some((b) => !original.some((o) => o.id === b.id));
 
   usePreventRemove(sucio && !saliendo, ({ data }) => {
     Alert.alert('¿Descartar los cambios?', 'Tus barrios quedarán como estaban.', [
@@ -40,7 +44,7 @@ export default function EditarBarrios() {
   });
 
   const guardar = () => {
-    actualizar({ municipio, barrios: seleccion });
+    if (municipioId) actualizar({ municipio: { id: municipioId, nombre: nombreMunicipio }, sectores: seleccion });
     setSaliendo(true);
     // Let the state settle before leaving so usePreventRemove sees `saliendo`.
     setTimeout(() => router.back(), 0);
@@ -50,16 +54,16 @@ export default function EditarBarrios() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Stack.Screen options={{ title: cambiaMunicipio ? `Barrios de ${municipio}` : 'Tus barrios' }} />
+      <Stack.Screen options={{ title: cambiaMunicipio ? `Barrios de ${nombreMunicipio}` : 'Tus barrios' }} />
       <SelectorBarrios
-        municipio={municipio}
+        municipioId={municipioId}
         seleccion={seleccion}
         onCambio={setSeleccion}
         espacioInferior={alto + space.lg}
         encabezado={
           cambiaMunicipio ? (
             <T variant="body" tone="muted" style={{ paddingTop: space.sm }}>
-              Cambias de municipio a {municipio}. Elige tus barrios ahí para seguir recibiendo avisos.
+              Cambias de municipio a {nombreMunicipio}. Elige tus barrios ahí para seguir recibiendo avisos.
             </T>
           ) : undefined
         }

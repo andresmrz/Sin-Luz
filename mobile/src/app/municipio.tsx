@@ -14,7 +14,7 @@ export default function ElegirMunicipio() {
   const { para } = useLocalSearchParams<{ para?: string }>();
   const { prefs } = usePreferencias();
   const lista = useMunicipioLista();
-  const actual = para === 'cortes' ? (lista ?? prefs.municipio) : prefs.municipio;
+  const actual = (para === 'cortes' ? (lista ?? prefs.municipio) : prefs.municipio)?.id ?? null;
 
   return (
     <View style={{ flex: 1, paddingTop: space.sm }}>
@@ -22,11 +22,11 @@ export default function ElegirMunicipio() {
         actual={actual}
         onElegir={(m) => {
           if (para === 'ajustes') {
-            if (m === prefs.municipio) router.back();
-            else router.replace({ pathname: '/barrios', params: { municipio: m } });
+            if (m.id === prefs.municipio?.id) router.back();
+            else router.replace({ pathname: '/barrios', params: { municipio: m.id } });
             return;
           }
-          setMunicipioLista(m);
+          setMunicipioLista({ id: m.id, nombre: m.nombre });
           router.back();
         }}
       />
