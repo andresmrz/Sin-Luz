@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { descargarCatalogo } from '@/data/fuente';
 import { Catalogo, Lugar, Municipio } from '@/data/types';
+import { compararNombres } from '@/lib/texto';
 
 const CLAVE = 'sinluz.lugares.v1';
 const CLAVE_FECHA = 'sinluz.lugares.fecha';
@@ -55,7 +56,7 @@ export function LugaresProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Ctx>(() => {
     const municipios = (catalogo?.municipios ?? [])
       .filter((m) => m.sectores.length > 0)
-      .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      .sort((a, b) => compararNombres(a.nombre, b.nombre));
     const porMunicipio = new Map(municipios.map((m) => [m.id, m]));
     const porLugar = new Map<string, Lugar>();
     for (const m of municipios) for (const s of m.sectores) porLugar.set(s.id, s);

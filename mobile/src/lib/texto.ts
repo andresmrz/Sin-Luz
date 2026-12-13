@@ -8,8 +8,25 @@ export function normalizar(s: string): string {
     .trim();
 }
 
+/** Every word of the query, in any order: "rioja campestre" finds "Campestre La Rioja". */
 export function contiene(texto: string, consulta: string): boolean {
-  return normalizar(texto).includes(normalizar(consulta));
+  const t = normalizar(texto);
+  return normalizar(consulta).split(' ').filter(Boolean).every((p) => t.includes(p));
+}
+
+const colador = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
+
+/** Spanish alphabetical order, with numbers by value: "2 De Mayo" before "13 De Octubre". */
+export function compararNombres(a: string, b: string): number {
+  return colador.compare(a, b);
+}
+
+/** Index letter for a name: "Ñ" stays, accents drop ("Á" is "A"), anything else is "#". */
+export function inicial(nombre: string): string {
+  const c = nombre.trim().charAt(0).toUpperCase();
+  if (c === 'Ñ') return c;
+  const base = c.normalize('NFD').charAt(0);
+  return base >= 'A' && base <= 'Z' ? base : '#';
 }
 
 /** "Bello Horizonte", "Bello Horizonte y La Paz", "Bello Horizonte, La Paz y 2 más" */
