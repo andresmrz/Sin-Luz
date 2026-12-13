@@ -53,6 +53,22 @@ class Estado:
         self.catalogo = self._leer(self._ruta("catalogo.json"), None) or cat_mod.vacio()
         self.cortes: dict[str, dict] = {c["id"]: c for c in self._leer(self._ruta("cortes.json"), {"cortes": []})["cortes"]}
         self.meta = self._leer(self._ruta("meta.json"), {"publicado": None, "cambiosSinPublicar": False, "importados": []})
+        self._arreglar_nombres()
+
+    def _arreglar_nombres(self) -> None:
+        """Once per rules version: names written by an older panel ('Villa Del Sur',
+        'La Corona Ii') get today's capitalization, in the catalog and in the saved cuts."""
+        if self.catalogo.get("nombresVersion", 1) >= cat_mod.NOMBRES_VERSION:
+            return
+        cambiados = cat_mod.arreglar_nombres(self.catalogo)
+        for c in self.cortes.values():
+            for campo in ("sectores", "barrios", "veredas"):
+                antes = c.get(campo) or []
+                ahora = [normalizar.mayusculas(n) for n in antes]
+                if ahora != antes:
+                    c[campo] = ahora
+                    cambiados += 1
+        self.guardar(cambio=cambiados > 0)
 
     def _ruta(self, nombre: str) -> Path:
         return self.carpeta / REGION / nombre

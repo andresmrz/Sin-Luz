@@ -24,7 +24,7 @@ import difflib
 import re
 import unicodedata
 
-from scrapers.ceo.normalizar import MUNICIPIOS_CAUCA, clave
+from scrapers.ceo.normalizar import MUNICIPIOS_CAUCA, clave, mayusculas
 
 TIPOS = ("barrio", "vereda")
 
@@ -54,6 +54,25 @@ def sellar(cat: dict) -> dict:
         m["sectores"].sort(key=lambda s: (s["tipo"], clave(s["nombre"])))
     cat["municipios"].sort(key=lambda m: clave(m["nombre"]))
     return cat
+
+
+# Version of the capitalization rules the catalog's names follow. Raise it when `mayusculas`
+# changes so working copies made with an older panel are fixed once on open.
+NOMBRES_VERSION = 2
+
+
+def arreglar_nombres(cat: dict) -> int:
+    """Apply the current capitalization to every place name. Returns how many changed.
+    Only letter case changes, so keys, ids and matching stay the same."""
+    cambiados = 0
+    for m in cat["municipios"]:
+        for s in m["sectores"]:
+            nuevo = mayusculas(s["nombre"])
+            if nuevo != s["nombre"]:
+                s["nombre"] = nuevo
+                cambiados += 1
+    cat["nombresVersion"] = NOMBRES_VERSION
+    return cambiados
 
 
 def para_app(cat: dict) -> dict:

@@ -144,9 +144,31 @@ def limpiar_nombre(item: str, municipios_fila: list[str] | tuple = ()) -> str:
             resto = " ".join(palabras[:-quitar])
             if len(clave(resto)) >= 3:
                 item = resto
-    if item.isupper() and len(item) > 3:
-        item = " ".join(p if p.isdigit() else p.capitalize() for p in item.split(" "))
-    return item
+    return mayusculas(item)
+
+
+# Joining words stay lowercase inside a name ("Villa del Sur", "13 de Octubre"); articles keep
+# their capital because they belong to the name ("Campestre La Rioja").
+_MINUSCULAS = {"de", "del", "y"}
+_ROMANO = re.compile(r"^(?:ii|iii|iv|vi|vii|viii|ix|xi|xii)$", re.I)
+
+
+def mayusculas(nombre: str) -> str:
+    """Spanish capitalization for a place name.
+
+    'VILLA DEL SUR' -> 'Villa del Sur', 'La Corona Ii' -> 'La Corona II', '13 De Octubre' ->
+    '13 de Octubre'. Names already mixed case keep every other word as written.
+    """
+    if (nombre.isupper() and len(nombre) > 3) or nombre.islower():
+        nombre = " ".join(p if p.isdigit() else p.capitalize() for p in nombre.split(" "))
+    palabras = []
+    for i, p in enumerate(nombre.split(" ")):
+        if _ROMANO.match(p):
+            p = p.upper()
+        elif i > 0 and p.lower() in _MINUSCULAS:
+            p = p.lower()
+        palabras.append(p)
+    return " ".join(palabras)
 
 
 def sectores(texto: str, municipios_fila: list[str] | tuple = ()) -> tuple[list[str], list[str]]:
