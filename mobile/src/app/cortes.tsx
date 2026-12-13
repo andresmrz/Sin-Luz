@@ -23,12 +23,12 @@ export default function Cortes() {
   const { prefs } = usePreferencias();
   const { estado, publicacion, refrescando, refrescar } = useCortes();
   const elegido = useMunicipioLista();
-  const municipio = elegido ?? prefs.municipio ?? '';
+  const municipio = elegido ?? prefs.municipio;
   const [consulta, setConsulta] = useState('');
 
   const secciones = useMemo(() => {
     const lista = (publicacion ? vigentes(publicacion.cortes) : [])
-      .filter((c) => c.municipio === municipio)
+      .filter((c) => c.municipioId === municipio?.id)
       .filter((c) => !consulta || c.sectores.some((s) => contiene(s, consulta)));
     const porDia = new Map<string, Corte[]>();
     for (const c of lista) {
@@ -41,7 +41,7 @@ export default function Cortes() {
   const encabezado = (
     <View style={estilos.cabecera}>
       <View style={estilos.filaMunicipio}>
-        <T variant="title" weight="600" style={{ flex: 1 }}>{municipio}</T>
+        <T variant="title" weight="600" style={{ flex: 1 }}>{municipio?.nombre}</T>
         <BotonTexto etiqueta="Cambiar municipio" onPress={() => router.push({ pathname: '/municipio', params: { para: 'cortes' } })} />
       </View>
       <Buscador valor={consulta} onCambio={setConsulta} placeholder="Buscar por barrio o vereda" etiqueta="Buscar cortes por barrio o vereda" />
@@ -91,7 +91,7 @@ export default function Cortes() {
         </View>
       )}
       ItemSeparatorComponent={() => <Separador />}
-      renderItem={({ item }) => <FilaCorte corte={item} mios={afectaA(item, prefs.municipio, prefs.barrios)} />}
+      renderItem={({ item }) => <FilaCorte corte={item} mios={afectaA(item, prefs.municipio, prefs.sectores)} />}
       ListEmptyComponent={
         <View style={estilos.mensaje}>
           {consulta ? (
@@ -101,8 +101,8 @@ export default function Cortes() {
             </>
           ) : (
             <>
-              <T variant="bodyLarge">No hay cortes programados en {municipio}.</T>
-              <T variant="body" tone="muted">Revisamos la publicación cada 2 horas.</T>
+              <T variant="bodyLarge">No hay cortes programados en {municipio?.nombre}.</T>
+              <T variant="body" tone="muted">La electrificadora publica su programación cada semana.</T>
             </>
           )}
         </View>

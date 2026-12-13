@@ -1,8 +1,9 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ReactElement, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { barriosDe } from '@/data/catalogo';
+import { Eleccion, Lugar } from '@/data/types';
 import { contiene } from '@/lib/texto';
+import { useLugares } from '@/state/lugares';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Buscador } from './Buscador';
@@ -11,29 +12,37 @@ import { Separador } from './Separador';
 import { T } from './T';
 
 type Props = {
-  municipio: string | null;
-  seleccion: string[];
-  onCambio: (s: string[]) => void;
+  municipioId: string | null;
+  seleccion: Eleccion[];
+  onCambio: (s: Eleccion[]) => void;
   encabezado?: ReactElement;
   espacioInferior: number;
 };
 
-/** Multi-select neighborhood list with search. Shared by onboarding and the edit modal. */
-export function SelectorBarrios({ municipio, seleccion, onCambio, encabezado, espacioInferior }: Props) {
+/** Multi-select list of a municipality's barrios and veredas, with search. Shared by onboarding and the edit modal. */
+export function SelectorBarrios({ municipioId, seleccion, onCambio, encabezado, espacioInferior }: Props) {
   const { colors } = useTheme();
+  const { municipio } = useLugares();
   const [consulta, setConsulta] = useState('');
-  const barrios = useMemo(() => barriosDe(municipio), [municipio]);
-  const visibles = useMemo(() => barrios.filter((b) => contiene(b, consulta)), [barrios, consulta]);
+  const mun = municipio(municipioId);
+  const visibles = useMemo(
+    () => (mun?.sectores ?? [])
+      .filter((s) => contiene(s.nombre, consulta))
+      .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
+    [mun, consulta],
+  );
+  const elegidos = useMemo(() => new Set(seleccion.map((s) => s.id)), [seleccion]);
 
-  const alternar = (b: string) =>
-    onCambio(seleccion.includes(b) ? seleccion.filter((x) => x !== b) : [...seleccion, b]);
+  const alternar = (s: Lugar) =>
+    onCambio(elegidos.has(s.id) ? seleccion.filter((x) => x.id !== s.id) : [...seleccion, { id: s.id, nombre: s.nombre }]);
 
   return (
     <FlatList
       data={visibles}
-      keyExtractor={(b) => b}
+      keyExtractor={(s) => s.id}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
+      initialNumToRender={20}
       contentContainerStyle={{ paddingBottom: espacioInferior }}
       ListHeaderComponent={
         <View style={estilos.cabecera}>
@@ -43,28 +52,28 @@ export function SelectorBarrios({ municipio, seleccion, onCambio, encabezado, es
             {seleccion.length === 0
               ? 'Elige uno o varios.'
               : seleccion.length === 1
-                ? '1 barrio elegido.'
-                : `${seleccion.length} barrios elegidos.`}
+                ? '1 elegido.'
+                : `${seleccion.length} elegidos.`}
           </T>
         </View>
       }
       ItemSeparatorComponent={() => <Separador />}
       ListEmptyComponent={
         <View style={estilos.vacio}>
-          <T variant="bodyLarge">No encontramos “{consulta}” en {municipio}.</T>
+          <T variant="bodyLarge">No encontramos “{consulta}” en {mun?.nombre ?? 'este municipio'}.</T>
           <T variant="body" tone="muted">
             Prueba con otra forma de escribirlo o sin tildes. Si tu barrio no aparece, elige el más cercano.
           </T>
         </View>
       }
       renderItem={({ item }) => {
-        const activo = seleccion.includes(item);
+        const activo = elegidos.has(item.id);
         return (
           <Presionable
             onPress={() => alternar(item)}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: activo }}
-            accessibilityLabel={item}
+            accessibilityLabel={item.tipo === 'vereda' ? `${item.nombre}, vereda` : item.nombre}
             style={estilos.fila}
           >
             <MaterialIcons
@@ -73,8 +82,9 @@ export function SelectorBarrios({ municipio, seleccion, onCambio, encabezado, es
               color={activo ? colors.text : colors.textMuted}
             />
             <T variant="bodyLarge" weight={activo ? '600' : '400'} style={estilos.nombre}>
-              {item}
+              {item.nombre}
             </T>
+            {item.tipo === 'vereda' ? <T variant="body" tone="muted">Vereda</T> : null}
           </Presionable>
         );
       }}

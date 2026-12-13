@@ -56,6 +56,22 @@ def sellar(cat: dict) -> dict:
     return cat
 
 
+def para_app(cat: dict) -> dict:
+    """The slim catalog the phone downloads: active municipalities and places, no aliases."""
+    return {
+        "version": 1,
+        "region": cat["region"],
+        "nombre": cat["nombre"],
+        "actualizado": cat.get("actualizado"),
+        "municipios": [
+            {"id": m["id"], "nombre": m["nombre"],
+             "sectores": [{"id": s["id"], "nombre": s["nombre"], "tipo": s["tipo"]}
+                          for s in m["sectores"] if s["activo"]]}
+            for m in cat["municipios"] if m["activo"]
+        ],
+    }
+
+
 # --- lookups --------------------------------------------------------------------------------
 
 def municipio(cat: dict, ref: str) -> dict | None:
@@ -199,28 +215,39 @@ def ignorar(mun: dict, texto: str) -> None:
 # --- matching cuts against the catalog ------------------------------------------------------
 
 def emparejar(cat: dict, cortes: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Attach `sectorIds` to each cut and collect spellings not in the catalog.
+    """Resolve each cut's places against the catalog and collect spellings not in it.
+
+    On each cut it sets:
+    - `municipio` / `municipioId`: the catalog's name and id.
+    - `sectores`: the names to show, using the catalog's spelling when the place is known
+      ("Santa Inés" for "SANTA INES"), deduplicated; spellings the admin ignored are dropped.
+    - `sectorIds`: aligned with `sectores`, the catalog id or null when not in the catalog.
+      The app matches the user's places by id and highlights `sectores[i]`.
 
     Returns (cuts, pending). Each pending item: municipio id/name, spelling, type, how many
-    cuts mention it, and close suggestions.
+    cuts mention it, its variants and close suggestions.
     """
     pendientes: dict[tuple[str, str], dict] = {}
     indices = {m["id"]: indice(m) for m in cat["municipios"]}
     for c in cortes:
-        mun = municipio(cat, c["municipio"])
-        ids = []
+        # By id first: the catalog name may have been edited, the official name in the file is not.
+        mun = municipio(cat, slug(c["municipio"])) or municipio(cat, c["municipio"])
         if mun is None:
-            c["sectorIds"] = []
+            c["sectorIds"] = [None] * len(c.get("sectores", []))
             continue
-        c["municipioId"] = mun["id"]
+        c["municipioId"], c["municipio"] = mun["id"], mun["nombre"]
         ign = set(mun.get("ignorados", []))
+        nombres, ids, vistos = [], [], set()
         for tipo, lista in (("barrio", c.get("barrios", [])), ("vereda", c.get("veredas", []))):
             for nombre in lista:
                 s = resolver(mun, nombre, tipo, indices[mun["id"]])
                 if s:
-                    if s["id"] not in ids:
-                        ids.append(s["id"])
-                elif clave(nombre) not in ign:
+                    marca = s["id"]
+                    mostrar, sid = s["nombre"], s["id"]
+                elif clave(nombre) in ign:
+                    continue
+                else:
+                    marca, mostrar, sid = clave(nombre), nombre, None
                     p = pendientes.setdefault((mun["id"], clave(nombre)), {
                         "municipioId": mun["id"], "municipio": mun["nombre"],
                         "nombre": nombre, "tipo": tipo, "veces": 0, "variantes": {}, "tipos": {},
@@ -228,7 +255,11 @@ def emparejar(cat: dict, cortes: list[dict]) -> tuple[list[dict], list[dict]]:
                     p["veces"] += 1
                     p["variantes"][nombre] = p["variantes"].get(nombre, 0) + 1
                     p["tipos"][tipo] = p["tipos"].get(tipo, 0) + 1
-        c["sectorIds"] = ids
+                if marca not in vistos:
+                    vistos.add(marca)
+                    nombres.append(mostrar)
+                    ids.append(sid)
+        c["sectores"], c["sectorIds"] = nombres, ids
     for p in pendientes.values():
         p["nombre"] = mejor_escritura(p["variantes"])
         p["tipo"] = max(p["tipos"], key=p["tipos"].get)

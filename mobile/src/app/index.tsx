@@ -15,7 +15,7 @@ import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
 import { listaCompleta, listaCorta } from '@/lib/texto';
 import { diaTitulo, duracion, fechaTitulo, frase, hace, hora, horaPartes } from '@/lib/tiempo';
 import { afectaA, useCortes, vigentes } from '@/state/cortes';
-import { usePreferencias } from '@/state/preferencias';
+import { nombres, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -35,17 +35,17 @@ export default function MiBarrio() {
   const { proximo, otros, totalMunicipio } = useMemo(() => {
     const lista = publicacion ? vigentes(publicacion.cortes) : [];
     const mios = lista
-      .map((corte) => ({ corte, mios: afectaA(corte, prefs.municipio, prefs.barrios) }))
+      .map((corte) => ({ corte, mios: afectaA(corte, prefs.municipio, prefs.sectores) }))
       .filter((x) => x.mios.length > 0);
     const primero = mios.find((x) => x.corte.estado !== 'cancelado') ?? null;
     return {
       proximo: primero,
       otros: mios.filter((x) => x !== primero),
-      totalMunicipio: lista.filter((c) => c.municipio === prefs.municipio && c.estado !== 'cancelado').length,
+      totalMunicipio: lista.filter((c) => c.municipioId === prefs.municipio?.id && c.estado !== 'cancelado').length,
     };
-  }, [publicacion, prefs.municipio, prefs.barrios]);
+  }, [publicacion, prefs.municipio, prefs.sectores]);
 
-  if (prefs.barrios.length === 0) return <Redirect href="/bienvenida" />;
+  if (prefs.sectores.length === 0) return <Redirect href="/bienvenida" />;
 
   const activarAvisos = async () => {
     if (permiso === 'negado') {
@@ -88,7 +88,7 @@ export default function MiBarrio() {
 
         <View style={estilos.contenido}>
           <T variant="body" tone="muted">
-            {listaCorta(prefs.barrios)}, {prefs.municipio}
+            {listaCorta(nombres(prefs.sectores))}, {prefs.municipio?.nombre}
           </T>
 
           {estado === 'cargando' && !publicacion ? (
@@ -122,7 +122,7 @@ export default function MiBarrio() {
               <Separador sangria={false} />
               <Presionable onPress={() => router.push('/cortes')} style={estilos.filaEnlace} accessibilityHint="Abre la lista de cortes del municipio">
                 <View style={{ flex: 1 }}>
-                  <T variant="bodyLarge">Todos los cortes de {prefs.municipio}</T>
+                  <T variant="bodyLarge">Todos los cortes de {prefs.municipio?.nombre}</T>
                   <T variant="body" tone="muted">
                     {totalMunicipio === 0 ? 'Ninguno programado' : totalMunicipio === 1 ? '1 programado' : `${totalMunicipio} programados`}
                   </T>
@@ -185,7 +185,7 @@ function ModuloProximo({ corte, mios }: { corte: Corte; mios: string[] }) {
           {otrosSectores > 0 ? ` y ${otrosSectores === 1 ? 'otro sector' : `${otrosSectores} sectores más`}` : ''}.
         </T>
       </T>
-      <T variant="body" weight="600" style={estilos.verDetalle}>Ver sectores y motivo</T>
+      <T variant="body" weight="600" style={estilos.verDetalle}>Ver todos los sectores</T>
     </Presionable>
   );
 }
@@ -198,7 +198,7 @@ function ModuloSinCortes() {
         <FranjaDia />
       </View>
       <T variant="bodyLarge" tone="muted">
-        Revisamos la publicación cada 2 horas. Si programan un corte, te avisamos.
+        La electrificadora publica su programación cada semana. Si programan un corte en tus barrios, aparece aquí y te lo recordamos un día y una hora antes.
       </T>
     </View>
   );

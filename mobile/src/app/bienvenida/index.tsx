@@ -17,7 +17,7 @@ export default function Bienvenida() {
   return (
     <View style={{ flex: 1, paddingTop: insets.top + space.xl }}>
       <ListaMunicipios
-        onElegir={(m) => router.push({ pathname: '/bienvenida/barrios', params: { municipio: m } })}
+        onElegir={(m) => router.push({ pathname: '/bienvenida/barrios', params: { municipio: m.id } })}
         encabezado={
           <View style={estilos.intro}>
             <T variant="title" weight="600">SinLuz</T>

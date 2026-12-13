@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { programarRecordatorios } from '@/lib/avisos';
 import { afectaA, CortesProvider, useCortes, vigentes } from '@/state/cortes';
+import { LugaresProvider, useLugares } from '@/state/lugares';
 import { PreferenciasProvider, usePreferencias } from '@/state/preferencias';
 import { useTheme } from '@/theme/useTheme';
 
@@ -17,9 +18,11 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <PreferenciasProvider>
-        <CortesProvider>
-          <Navegacion />
-        </CortesProvider>
+        <LugaresProvider>
+          <CortesProvider>
+            <Navegacion />
+          </CortesProvider>
+        </LugaresProvider>
       </PreferenciasProvider>
     </GestureHandlerRootView>
   );
@@ -41,6 +44,7 @@ function Navegacion() {
 
   useAbrirDesdeNotificacion();
   useRecordatorios();
+  useNombresAlDia();
 
   if (!preparado) return null;
 
@@ -94,10 +98,26 @@ function useRecordatorios() {
   const { publicacion } = useCortes();
   const { prefs } = usePreferencias();
   useEffect(() => {
-    if (!publicacion || prefs.barrios.length === 0) return;
+    if (!publicacion || prefs.sectores.length === 0) return;
     const mios = vigentes(publicacion.cortes)
-      .map((corte) => ({ corte, mios: afectaA(corte, prefs.municipio, prefs.barrios) }))
+      .map((corte) => ({ corte, mios: afectaA(corte, prefs.municipio, prefs.sectores) }))
       .filter((x) => x.mios.length > 0);
     programarRecordatorios(mios, { dia: prefs.recordatorioDia, hora: prefs.recordatorioHora });
-  }, [publicacion, prefs.municipio, prefs.barrios, prefs.recordatorioDia, prefs.recordatorioHora]);
+  }, [publicacion, prefs.municipio, prefs.sectores, prefs.recordatorioDia, prefs.recordatorioHora]);
+}
+
+/** When the admin renames a place, the saved copy of its name follows (ids never change). */
+function useNombresAlDia() {
+  const { prefs, actualizar } = usePreferencias();
+  const { municipio, lugar, estado } = useLugares();
+  useEffect(() => {
+    if (estado !== 'listo' || !prefs.municipio) return;
+    const m = municipio(prefs.municipio.id);
+    const sectores = prefs.sectores.map((s) => ({ id: s.id, nombre: lugar(s.id)?.nombre ?? s.nombre }));
+    const cambioMunicipio = !!m && m.nombre !== prefs.municipio.nombre;
+    const cambioSectores = sectores.some((s, i) => s.nombre !== prefs.sectores[i].nombre);
+    if (cambioMunicipio || cambioSectores) {
+      actualizar({ municipio: m ? { id: m.id, nombre: m.nombre } : prefs.municipio, sectores });
+    }
+  }, [estado, municipio, lugar, prefs.municipio, prefs.sectores, actualizar]);
 }

@@ -118,7 +118,7 @@ class Estado:
         avisos: list[str] = []
         nuevos = normalizar.convertir_libro(io.BytesIO(datos), nombre, avisos)
         with self.lock:
-            cuenta = normalizar.fusionar(self.cortes, nuevos)
+            cuenta = normalizar.fusionar(self.cortes, nuevos, nombre)
             self.meta.setdefault("importados", []).append(
                 {"archivo": nombre, "fecha": dt.datetime.now(ZONA).isoformat(timespec="seconds"),
                  "cortes": len(nuevos), **cuenta})
@@ -127,14 +127,20 @@ class Estado:
 
     # --- publish ---
 
-    def publicacion(self) -> tuple[str, str]:
+    def publicacion(self) -> dict[str, str]:
+        """Files to publish, by name. The catalog was stamped at its last change (guardar), so
+        an unchanged catalog produces identical text and is not committed again."""
         cortes, _ = cat_mod.emparejar(self.catalogo, self._copia_cortes(vigentes=True))
         for c in cortes:
             c.pop("archivo", None)
+            c.pop("canceladoPor", None)
         ahora = dt.datetime.now(ZONA).replace(microsecond=0).isoformat()
-        texto_cortes = json.dumps({"revisado": ahora, "cortes": cortes}, ensure_ascii=False, indent=1)
-        texto_cat = json.dumps(cat_mod.sellar(self.catalogo), ensure_ascii=False, indent=1)
-        return texto_cat, texto_cortes
+        return {
+            "catalogo.json": json.dumps(self.catalogo, ensure_ascii=False, indent=1),
+            # What the phone downloads: active places only, without the spellings list.
+            "lugares.json": json.dumps(cat_mod.para_app(self.catalogo), ensure_ascii=False, separators=(",", ":")),
+            "cortes.json": json.dumps({"revisado": ahora, "cortes": cortes}, ensure_ascii=False, indent=1),
+        }
 
     def repo(self) -> Repo:
         c = self.config
@@ -142,15 +148,20 @@ class Estado:
 
     def publicar(self) -> dict:
         with self.lock:
-            texto_cat, texto_cortes = self.publicacion()
+            archivos = self.publicacion()
             r = self.repo()
-            n = json.loads(texto_cortes)["cortes"]
-            u1 = r.escribir(f"data/{REGION}/catalogo.json", texto_cat, "Actualizar catálogo de lugares")
-            u2 = r.escribir(f"data/{REGION}/cortes.json", texto_cortes, f"Publicar {len(n)} cortes vigentes")
+            n = len(json.loads(archivos["cortes.json"])["cortes"])
+            mensajes = {
+                "catalogo.json": "Actualizar catálogo de lugares",
+                "lugares.json": "Actualizar lugares para la app",
+                "cortes.json": f"Publicar {n} cortes vigentes",
+            }
+            commits = [r.escribir(f"data/{REGION}/{nombre}", texto, mensajes[nombre])
+                       for nombre, texto in archivos.items()]
             self.meta["publicado"] = dt.datetime.now(ZONA).isoformat(timespec="seconds")
             self.meta["cambiosSinPublicar"] = False
             self.guardar(cambio=False)
-        return {"ok": True, "cortes": len(n), "commits": [u for u in (u1, u2) if u]}
+        return {"ok": True, "cortes": n, "commits": [u for u in commits if u]}
 
     def traer(self) -> dict:
         """Replace the working copy with what is published (to start on another PC)."""
@@ -266,8 +277,10 @@ class Estado:
             a = d.get("accion")
             if a == "cancelar":
                 c["estado"] = "cancelado"
+                c.pop("canceladoPor", None)  # by hand: a re-import must not undo it
             elif a == "restaurar":
                 c["estado"] = "programado"
+                c.pop("canceladoPor", None)
             elif a == "eliminar":
                 del self.cortes[c["id"]]
             else:

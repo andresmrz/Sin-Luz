@@ -28,13 +28,27 @@ Al abrirlo aparece una ventana negra y el panel se abre en el navegador. Cerrar 
 1. **Descarga** los Excel nuevos de la página de mantenimientos.
 2. **Sincronizar:** arrástralos (o una carpeta completa).
    - Se procesan del más viejo al más nuevo.
-   - Reimportar un archivo no duplica nada.
+   - Reimportar un archivo no duplica nada. Ver [Volver a subir un archivo](#volver-a-subir-un-archivo).
 3. **Por revisar:** nombres que no están en el catálogo. Para cada uno:
    - **Crear:** es un lugar nuevo.
    - **Es el mismo que…:** es otra forma de escribir uno que ya existe ("Santa Ines" = "Santa Inés").
    - **Ignorar:** no es un lugar, por ejemplo "Zn Rural Santander" listado en Caldono.
 4. **Cortes:** si sabes de una cancelación (la empresa no las publica), márcala.
 5. **Publicar.**
+
+## Volver a subir un archivo
+
+Cada corte se identifica por su consignación y su día. Al subir de nuevo un archivo:
+
+| Qué pasó en el archivo | Qué hace el panel | Columna |
+|---|---|---|
+| Nada cambió | No toca nada; una cancelación hecha a mano se respeta | Iguales |
+| Cambió la hora o los barrios de un corte | Lo reemplaza y lo marca **Modificado** | Cambiados |
+| Trae cortes nuevos | Los agrega | Nuevos |
+| Ya no trae un corte que tenía (lo quitaron o lo pasaron a otro día) | Lo marca **Cancelado**: los archivos de una semana conservan su nombre cuando la empresa los corrige | Retirados |
+| Vuelve a traer un corte que había retirado | Lo restaura como **Modificado** | Iguales |
+
+Un archivo que no se puede leer, o que no trae ningún corte, nunca cancela nada.
 
 ## Catálogo (Lugares)
 
@@ -56,7 +70,10 @@ Lo que queda por revisar son nombres que salieron una o dos veces. Sus cortes se
 
 ## Qué se publica
 
-- `data/cauca/catalogo.json`: municipios y lugares, con id, nombre, tipo, activo y formas de escribirlo.
-- `data/cauca/cortes.json`: cortes desde ayer en adelante. Cada corte incluye `sectorIds` (los lugares del catálogo afectados) además del texto de los sectores.
+- `data/cauca/catalogo.json`: el catálogo completo, con todas las formas de escribir cada lugar. Lo usa el panel en otros PC.
+- `data/cauca/lugares.json`: lo que descarga la app. Solo municipios y lugares activos, sin las variantes; pesa unos 90 KB comprimido.
+- `data/cauca/cortes.json`: cortes desde ayer en adelante. `sectores` usa el nombre del catálogo cuando el lugar se conoce, y `sectorIds` va alineado (el id, o `null` si no está en el catálogo). La app empareja por id.
+
+Un archivo que no cambió no se vuelve a subir.
 
 Nunca se publican las columnas de clientes especiales ni el usuario de la consignación.
