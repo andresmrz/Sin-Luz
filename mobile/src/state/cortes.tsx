@@ -1,10 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { descargarPublicacion } from '@/data/fuente';
 import { Corte, Eleccion, Publicacion } from '@/data/types';
 
 // v2: cuts carry catalog ids (sectorIds). A v1 cache from the sample data is ignored.
 const CLAVE = 'sinluz.publicacion.v2';
+// Coming back to the app refreshes the cuts if the last try is older than this. GitHub Pages
+// caches for about 10 minutes, so asking more often than this would only return the same file.
+const REFRESCO_AL_VOLVER_MS = 5 * 60 * 1000;
 
 export type EstadoCarga = 'cargando' | 'listo' | 'error';
 
@@ -26,7 +30,10 @@ export function CortesProvider({ children }: { children: ReactNode }) {
   const [desactualizado, setDesactualizado] = useState(false);
   const [refrescando, setRefrescando] = useState(false);
 
+  const ultimoIntento = useRef(0);
+
   const refrescar = useCallback(async () => {
+    ultimoIntento.current = Date.now();
     setRefrescando(true);
     try {
       const pub = await descargarPublicacion();
@@ -55,6 +62,14 @@ export function CortesProvider({ children }: { children: ReactNode }) {
       .finally(() => {
         refrescar();
       });
+  }, [refrescar]);
+
+  // The app may sit in the background for days; returning to it must not show last week's cuts.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (estadoApp) => {
+      if (estadoApp === 'active' && Date.now() - ultimoIntento.current > REFRESCO_AL_VOLVER_MS) refrescar();
+    });
+    return () => sub.remove();
   }, [refrescar]);
 
   const value = useMemo(

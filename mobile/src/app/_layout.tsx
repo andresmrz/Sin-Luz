@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { PantallaInicio } from '@/components/PantallaInicio';
 import { programarRecordatorios } from '@/lib/avisos';
 import { afectaA, CortesProvider, useCortes, vigentes } from '@/state/cortes';
 import { LugaresProvider, useLugares } from '@/state/lugares';
@@ -38,39 +39,47 @@ function Navegacion() {
     SystemUI.setBackgroundColorAsync(colors.surface).catch(() => {});
   }, [colors.surface]);
 
+  // PantallaInicio hides the native splash once its copy is drawn; this is only a fallback.
   useEffect(() => {
-    if (preparado) SplashScreen.hideAsync().catch(() => {});
-  }, [preparado]);
+    const t = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 3000);
+    return () => clearTimeout(t);
+  }, []);
 
   useAbrirDesdeNotificacion();
   useRecordatorios();
   useNombresAlDia();
 
-  if (!preparado) return null;
-
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: colors.surface },
-          headerTintColor: colors.text,
-          headerShadowVisible: false,
-          headerTitleStyle: { fontWeight: '600' },
-          contentStyle: { backgroundColor: colors.surface },
-          animation: 'default',
-        }}
-      >
-        <Stack.Screen name="index" options={{ title: 'Mi barrio' }} />
-        <Stack.Screen name="corte/[id]" options={{ title: '' }} />
-        <Stack.Screen name="cortes" options={{ title: 'Cortes programados' }} />
-        <Stack.Screen name="ajustes" options={{ title: 'Ajustes' }} />
-        <Stack.Screen name="bienvenida" options={{ headerShown: false }} />
-        <Stack.Screen name="barrios" options={{ title: 'Tus barrios', presentation: 'modal' }} />
-        <Stack.Screen name="municipio" options={{ title: 'Municipio', presentation: 'modal' }} />
-        <Stack.Screen name="+not-found" options={{ title: 'No encontrado' }} />
-      </Stack>
+      {preparado ? <Pantallas /> : null}
+      <PantallaInicio listo={preparado} />
     </>
+  );
+}
+
+function Pantallas() {
+  const { colors } = useTheme();
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.surface },
+        headerTintColor: colors.text,
+        headerShadowVisible: false,
+        headerTitleStyle: { fontWeight: '600' },
+        contentStyle: { backgroundColor: colors.surface },
+        animation: 'default',
+      }}
+    >
+      <Stack.Screen name="index" options={{ title: 'Mi barrio' }} />
+      <Stack.Screen name="corte/[id]" options={{ title: '' }} />
+      <Stack.Screen name="cortes" options={{ title: 'Cortes programados' }} />
+      <Stack.Screen name="ajustes" options={{ title: 'Ajustes' }} />
+      <Stack.Screen name="bienvenida" options={{ headerShown: false }} />
+      <Stack.Screen name="barrios" options={{ title: 'Tus barrios', presentation: 'modal' }} />
+      <Stack.Screen name="municipio" options={{ title: 'Municipio', presentation: 'modal' }} />
+      <Stack.Screen name="+not-found" options={{ title: 'No encontrado' }} />
+    </Stack>
   );
 }
 

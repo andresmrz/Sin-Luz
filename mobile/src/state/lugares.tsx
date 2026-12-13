@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { descargarCatalogo } from '@/data/fuente';
 import { Catalogo, Lugar, Municipio } from '@/data/types';
 import { compararNombres } from '@/lib/texto';
@@ -27,6 +28,7 @@ export function LugaresProvider({ children }: { children: ReactNode }) {
   const [catalogo, setCatalogo] = useState<Catalogo | null>(null);
   const [estado, setEstado] = useState<EstadoLugares>('cargando');
   const tieneCopia = useRef(false);
+  const fechaCopia = useRef(0);
 
   const descargar = useCallback(async () => {
     try {
@@ -34,6 +36,7 @@ export function LugaresProvider({ children }: { children: ReactNode }) {
       setCatalogo(cat);
       setEstado('listo');
       tieneCopia.current = true;
+      fechaCopia.current = Date.now();
       AsyncStorage.multiSet([[CLAVE, JSON.stringify(cat)], [CLAVE_FECHA, String(Date.now())]]).catch(() => {});
     } catch {
       if (!tieneCopia.current) setEstado('error');
@@ -47,10 +50,19 @@ export function LugaresProvider({ children }: { children: ReactNode }) {
           setCatalogo(JSON.parse(raw));
           setEstado('listo');
           tieneCopia.current = true;
+          fechaCopia.current = Number(fecha) || 0;
         }
         if (!raw || !fecha || Date.now() - Number(fecha) > VIGENCIA_MS) descargar();
       })
       .catch(() => descargar());
+  }, [descargar]);
+
+  // Same daily rule when the app comes back from the background.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (estadoApp) => {
+      if (estadoApp === 'active' && tieneCopia.current && Date.now() - fechaCopia.current > VIGENCIA_MS) descargar();
+    });
+    return () => sub.remove();
   }, [descargar]);
 
   const value = useMemo<Ctx>(() => {
