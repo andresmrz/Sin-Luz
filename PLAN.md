@@ -61,9 +61,10 @@ App móvil que avisa de los cortes de luz programados en tu barrio. Empieza en e
 - [x] Al tocar la notificación, abrir el detalle del corte (deep link)
 
 ## Fase 6. Distribución
-- [ ] Ícono y pantalla de carga
-- [ ] Generar el APK con EAS Build (gratis) o compilarlo localmente
-- [ ] Publicar en GitHub Releases, con un link o un código QR para compartir
+- [x] Ícono y pantalla de carga
+- [x] Generar el APK en GitHub Actions, firmado con la clave propia (secretos `FIRMA_ALMACEN` y `FIRMA_CLAVE`)
+- [x] Publicar en GitHub Releases (etiqueta `app-v*`)
+- [ ] Link o código QR para compartir
 - [ ] Más adelante: Play Store (USD 25, pago único)
 
 ---

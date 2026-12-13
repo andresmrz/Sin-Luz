@@ -99,3 +99,11 @@ Al **Publicar**, GitHub compara los cortes nuevos con los de la publicación ant
 **Probar sin molestar a nadie:** en GitHub, pestaña **Actions** → **Avisos** → **Run workflow**. Con **Solo mostrar** marcado, lista los avisos de la última publicación sin enviarlos. Con un **Id del lugar** (municipio, tipo y nombre en minúsculas, sin tildes y unidos con `_`, por ejemplo `popayan__barrio__villa_del_sur`), envía un aviso de prueba solo a quien sigue ese lugar.
 
 La clave de Firebase está en el secreto `FIREBASE_CUENTA` del repositorio. No se guarda en el panel ni en ningún PC.
+
+## Publicar una versión de la app
+
+1. En `mobile/app.json`, sube `version` (por ejemplo `1.0.1`) y `android.versionCode` en 1. Si no subes el `versionCode`, Android no deja actualizar.
+2. Haz commit en `main` y crea la etiqueta `app-v1.0.1`. GitHub Actions arma el APK, lo firma y lo publica en **Releases**.
+3. Para una prueba que no se reparte, usa una etiqueta con `prueba`, por ejemplo `app-v1.0.1-prueba1`. Sale como versión previa.
+
+La clave de firma está en los secretos `FIRMA_ALMACEN` y `FIRMA_CLAVE` del repositorio, con una copia que guarda el dueño fuera del repositorio. Sin esa misma clave no se pueden publicar actualizaciones: los teléfonos rechazan una versión firmada con otra.

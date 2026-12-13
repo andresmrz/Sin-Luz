@@ -1,8 +1,10 @@
 # Builds the Android app (APK) on GitHub's servers and attaches it to a GitHub Release.
 # Push a tag like app-v1.0.0 (or app-v1.0.0-prueba1 for a test build, published as a pre-release).
 #
-# For now the release build is signed with the project's debug key: fine for testing, not for
-# handing out. Before the first public APK, a release key goes into the repository secrets.
+# Signed with SinLuz's own key, kept in the repository secrets FIRMA_ALMACEN (the .jks file in
+# base64) and FIRMA_CLAVE (its password). Without them only a test build (tag with "prueba")
+# is allowed, signed with the debug key; a public tag fails instead of publishing it.
+# Each public version needs a higher android.versionCode in mobile/app.json.
 name: App Android
 
 on:
@@ -36,14 +38,30 @@ jobs:
         run: npm ci --legacy-peer-deps
       - name: Proyecto nativo
         run: npx expo prebuild --platform android --no-install
+      - name: Clave de firma
+        env:
+          FIRMA_ALMACEN: ${{ secrets.FIRMA_ALMACEN }}
+        run: |
+          if [ -n "$FIRMA_ALMACEN" ]; then
+            printf '%s' "$FIRMA_ALMACEN" | base64 -d > "$RUNNER_TEMP/sinluz.jks"
+            echo "SINLUZ_ALMACEN=$RUNNER_TEMP/sinluz.jks" >> "$GITHUB_ENV"
+          else
+            case "$GITHUB_REF_NAME" in
+              *prueba*) echo "::warning::Sin clave de firma: el APK de prueba se firma con la clave de depuración." ;;
+              *) echo "::error::Falta el secreto FIRMA_ALMACEN: una versión pública debe ir firmada."; exit 1 ;;
+            esac
+          fi
       - name: Compilar
         working-directory: mobile/android
+        env:
+          SINLUZ_CLAVE: ${{ secrets.FIRMA_CLAVE }}
         run: ./gradlew assembleRelease --no-daemon
       - name: Nombre del archivo
         id: apk
         run: |
           nombre="SinLuz-${GITHUB_REF_NAME#app-}.apk"
           cp android/app/build/outputs/apk/release/app-release.apk "$nombre"
+          rm -f "$RUNNER_TEMP/sinluz.jks"
           echo "ruta=mobile/$nombre" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
