@@ -1,0 +1,62 @@
+# Builds the Android app (APK) on GitHub's servers and attaches it to a GitHub Release.
+# Push a tag like app-v1.0.0 (or app-v1.0.0-prueba1 for a test build, published as a pre-release).
+#
+# For now the release build is signed with the project's debug key: fine for testing, not for
+# handing out. Before the first public APK, a release key goes into the repository secrets.
+name: App Android
+
+on:
+  push:
+    tags: ["app-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Dependencias
+        run: npm ci --legacy-peer-deps
+      - name: Proyecto nativo
+        run: npx expo prebuild --platform android --no-install
+      - name: Compilar
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Nombre del archivo
+        id: apk
+        run: |
+          nombre="SinLuz-${GITHUB_REF_NAME#app-}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$nombre"
+          echo "ruta=mobile/$nombre" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SinLuz-apk
+          path: ${{ steps.apk.outputs.ruta }}
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previa=""
+          case "$GITHUB_REF_NAME" in *prueba*) previa="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.ruta }}" $previa \
+            --title "SinLuz ${GITHUB_REF_NAME#app-}" \
+            --notes "Descarga el APK en el teléfono Android y ábrelo para instalarlo. Android pide permitir la instalación desde esta fuente."

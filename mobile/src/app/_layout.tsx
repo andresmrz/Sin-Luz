@@ -7,8 +7,10 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { PantallaInicio } from '@/components/PantallaInicio';
-import { programarRecordatorios } from '@/lib/avisos';
-import { afectaA, CortesProvider, useCortes, vigentes } from '@/state/cortes';
+import { asegurarCanal, CANAL } from '@/lib/avisos';
+import { recordatoriosPara } from '@/lib/fondo';
+import { DatosAviso, firebase, sincronizarTemas } from '@/lib/push';
+import { CortesProvider, useCortes } from '@/state/cortes';
 import { LugaresProvider, useLugares } from '@/state/lugares';
 import { PreferenciasProvider, usePreferencias } from '@/state/preferencias';
 import { useTheme } from '@/theme/useTheme';
@@ -47,6 +49,7 @@ function Navegacion() {
 
   useAbrirDesdeNotificacion();
   useRecordatorios();
+  useAvisosPush();
   useNombresAlDia();
 
   return (
@@ -107,12 +110,52 @@ function useRecordatorios() {
   const { publicacion } = useCortes();
   const { prefs } = usePreferencias();
   useEffect(() => {
-    if (!publicacion || prefs.sectores.length === 0) return;
-    const mios = vigentes(publicacion.cortes)
-      .map((corte) => ({ corte, mios: afectaA(corte, prefs.municipio, prefs.sectores) }))
-      .filter((x) => x.mios.length > 0);
-    programarRecordatorios(mios, { dia: prefs.recordatorioDia, hora: prefs.recordatorioHora });
+    if (!publicacion) return;
+    recordatoriosPara(publicacion, prefs);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the fields that change reminders
   }, [publicacion, prefs.municipio, prefs.sectores, prefs.recordatorioDia, prefs.recordatorioHora]);
+}
+
+const abrirCorte = (datos: DatosAviso | undefined) => {
+  if (datos?.corteId) router.push(`/corte/${datos.corteId}`);
+};
+
+/**
+ * Push alerts (Firebase): follow the topics of the chosen places, show alerts that arrive with
+ * the app open (Android only draws them by itself when the app is in the background), refresh
+ * the data they announce, and open the cut when one is tapped.
+ */
+function useAvisosPush() {
+  const { prefs, listo } = usePreferencias();
+  const { refrescar } = useCortes();
+
+  useEffect(() => {
+    if (!listo) return;
+    asegurarCanal().catch(() => {});
+    sincronizarTemas(prefs);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the fields that change topics
+  }, [listo, prefs.sectores, prefs.avisosNuevos, prefs.avisosCambios]);
+
+  useEffect(() => {
+    const fb = firebase();
+    if (!fb) return;
+    const m = fb.getMessaging();
+    fb.getInitialNotification(m).then((msg) => abrirCorte(msg?.data as DatosAviso)).catch(() => {});
+    const quitarAbierta = fb.onNotificationOpenedApp(m, (msg) => abrirCorte(msg.data as DatosAviso));
+    const quitarMensaje = fb.onMessage(m, (msg) => {
+      refrescar(true);
+      const n = msg.notification;
+      if (!n?.title) return;
+      Notifications.scheduleNotificationAsync({
+        content: { title: n.title, body: n.body ?? '', data: { url: `sinluz://corte/${(msg.data as DatosAviso)?.corteId ?? ''}` } },
+        trigger: { channelId: CANAL },
+      }).catch(() => {});
+    });
+    return () => {
+      quitarAbierta();
+      quitarMensaje();
+    };
+  }, [refrescar]);
 }
 
 /** When the admin renames a place, the saved copy of its name follows (ids never change). */

@@ -48,14 +48,15 @@ App móvil que avisa de los cortes de luz programados en tu barrio. Empieza en e
 - [x] Configurar token y hacer la primera publicación a `data/cauca/`
 - [x] La app lee `lugares.json` y `cortes.json` publicados y empareja por `sectorIds` (probado en el emulador con datos reales)
 - [x] Reimportar un archivo corregido cancela los cortes que ya no trae (panel 1.0.1)
-- [ ] Publicar con el panel 1.0.1 para que GitHub tenga `lugares.json` y el formato nuevo de `cortes.json`
+- [x] Publicar con el panel 1.0.1 para que GitHub tenga `lugares.json` y el formato nuevo de `cortes.json`
 - [x] Publicar el JSON con GitHub Pages; la app lo lee desde ahí
 - [x] Primer release del panel: etiqueta `admin-v1.0.0` → `SinLuzAdmin.exe` en Releases
 
 ## Fase 5. Notificaciones
-- [ ] Proyecto Firebase y FCM en la app
-- [ ] Topics por barrio: `cauca__popayan__bello_horizonte`
-- [ ] El workflow envía un push al detectar un corte nuevo o modificado
+- [x] Proyecto Firebase y FCM en la app (`@react-native-firebase/messaging`, solo Android)
+- [x] Temas por lugar: `n.<id>` cortes nuevos, `c.<id>` cambios y cancelaciones
+- [x] Workflow `Avisos`: compara con la publicación anterior y envía nuevo / cambio / cancelado
+- [ ] Probar el aviso de punta a punta en un teléfono real
 - [x] Recordatorios locales 24 h y 1 h antes, programados en el teléfono (falta probarlos en un dispositivo)
 - [x] Al tocar la notificación, abrir el detalle del corte (deep link)
 

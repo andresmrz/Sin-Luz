@@ -6,7 +6,10 @@ export type Preferencias = {
   /** The user's municipality and places, by catalog id. Names are kept for display. */
   municipio: Eleccion | null;
   sectores: Eleccion[];
+  /** Push when a cut is published in the user's places. */
   avisosNuevos: boolean;
+  /** Push when one of those cuts changes time or is cancelled. */
+  avisosCambios: boolean;
   recordatorioDia: boolean;
   recordatorioHora: boolean;
 };
@@ -15,11 +18,13 @@ const INICIAL: Preferencias = {
   municipio: null,
   sectores: [],
   avisosNuevos: true,
+  avisosCambios: true,
   recordatorioDia: true,
   recordatorioHora: true,
 };
 
-const CLAVE = 'sinluz.preferencias.v2';
+export const CLAVE_PREFERENCIAS = 'sinluz.preferencias.v2';
+const CLAVE = CLAVE_PREFERENCIAS;
 // v1 stored places by name, before the catalog existed. Only the alert switches carry over.
 const CLAVE_V1 = 'sinluz.preferencias.v1';
 
@@ -60,6 +65,16 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ listo, prefs, actualizar }), [listo, prefs, actualizar]);
   return <PreferenciasContext.Provider value={value}>{children}</PreferenciasContext.Provider>;
+}
+
+/** Saved preferences outside React (background message handler). */
+export async function leerPreferencias(): Promise<Preferencias> {
+  try {
+    const raw = await AsyncStorage.getItem(CLAVE);
+    return raw ? { ...INICIAL, ...JSON.parse(raw) } : INICIAL;
+  } catch {
+    return INICIAL;
+  }
 }
 
 export function usePreferencias(): Ctx {

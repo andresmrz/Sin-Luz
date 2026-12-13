@@ -4,8 +4,8 @@ import { Corte } from '@/data/types';
 import { listaCorta } from './texto';
 import { diaRelativo, frase, rango } from './tiempo';
 
-// Local reminders (1 day and 1 hour before). Push for new outages arrives in phase 5 through FCM topics.
-const CANAL = 'cortes';
+// Local reminders (1 day and 1 hour before). Push alerts for new or changed cuts: lib/push.ts.
+export const CANAL = 'cortes';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -16,7 +16,8 @@ Notifications.setNotificationHandler({
   }),
 });
 
-async function asegurarCanal() {
+/** The Android channel for every SinLuz notification, local or push. */
+export async function asegurarCanal() {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync(CANAL, {
     name: 'Cortes de luz',

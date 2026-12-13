@@ -33,10 +33,13 @@ async function traerJson<T>(url: string, limiteMs = 20000): Promise<T> {
   }
 }
 
-export async function descargarPublicacion(): Promise<Publicacion> {
+/**
+ * `fresco` skips caches on the way (a push that says "new data" must not get the old file).
+ */
+export async function descargarPublicacion(fresco = false): Promise<Publicacion> {
   if (modoPrueba === 'lento') await espera(6000);
   if (modoPrueba === 'error') throw new Error('sin-conexion');
-  const pub = await traerJson<Publicacion>(URL_CORTES);
+  const pub = await traerJson<Publicacion>(fresco ? `${URL_CORTES}?t=${Date.now()}` : URL_CORTES);
   if (!pub || !Array.isArray(pub.cortes) || typeof pub.revisado !== 'string') throw new Error('formato');
   // A cut without the fields the screens rely on is skipped rather than breaking the app.
   const cortes = pub.cortes

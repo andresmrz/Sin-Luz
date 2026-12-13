@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "123282179235",
+    "project_id": "sinluz-15be9",
+    "storage_bucket": "sinluz-15be9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:123282179235:android:4bf8c3a9ca9fd55aa26b16",
+        "android_client_info": {
+          "package_name": "co.sinluz.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJ7ypzrbKIHMCfVL_yh13aP3UZ2Qc1cXg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

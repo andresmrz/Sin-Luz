@@ -5,7 +5,8 @@ import { descargarPublicacion } from '@/data/fuente';
 import { Corte, Eleccion, Publicacion } from '@/data/types';
 
 // v2: cuts carry catalog ids (sectorIds). A v1 cache from the sample data is ignored.
-const CLAVE = 'sinluz.publicacion.v2';
+export const CLAVE_PUBLICACION = 'sinluz.publicacion.v2';
+const CLAVE = CLAVE_PUBLICACION;
 // Coming back to the app refreshes the cuts if the last try is older than this. GitHub Pages
 // caches for about 10 minutes, so asking more often than this would only return the same file.
 const REFRESCO_AL_VOLVER_MS = 5 * 60 * 1000;
@@ -19,7 +20,8 @@ type Ctx = {
   /** True when the last refresh failed but cached data is shown. */
   desactualizado: boolean;
   refrescando: boolean;
-  refrescar: () => Promise<void>;
+  /** `fresco` bypasses caches (used when a push announces new data). */
+  refrescar: (fresco?: boolean) => Promise<void>;
 };
 
 const CortesContext = createContext<Ctx | null>(null);
@@ -32,11 +34,11 @@ export function CortesProvider({ children }: { children: ReactNode }) {
 
   const ultimoIntento = useRef(0);
 
-  const refrescar = useCallback(async () => {
+  const refrescar = useCallback(async (fresco = false) => {
     ultimoIntento.current = Date.now();
     setRefrescando(true);
     try {
-      const pub = await descargarPublicacion();
+      const pub = await descargarPublicacion(fresco);
       setPublicacion(pub);
       setDesactualizado(false);
       setEstado('listo');
