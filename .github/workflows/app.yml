@@ -62,6 +62,9 @@ jobs:
           nombre="SinLuz-${GITHUB_REF_NAME#app-}.apk"
           cp android/app/build/outputs/apk/release/app-release.apk "$nombre"
           rm -f "$RUNNER_TEMP/sinluz.jks"
+          # Same file under a fixed name: the share QR points to
+          # releases/latest/download/SinLuz.apk, which always serves the newest public version.
+          cp "$nombre" SinLuz.apk
           echo "ruta=mobile/$nombre" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -75,6 +78,6 @@ jobs:
         run: |
           previa=""
           case "$GITHUB_REF_NAME" in *prueba*) previa="--prerelease";; esac
-          gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.ruta }}" $previa \
+          gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.ruta }}" mobile/SinLuz.apk $previa \
             --title "SinLuz ${GITHUB_REF_NAME#app-}" \
             --notes "Descarga el APK en el teléfono Android y ábrelo para instalarlo. Android pide permitir la instalación desde esta fuente."
