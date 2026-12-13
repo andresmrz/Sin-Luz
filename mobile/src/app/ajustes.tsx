@@ -39,7 +39,7 @@ export default function Ajustes() {
     setAviso({ mensaje: `Quitaste ${b.nombre}.`, deshacer: () => actualizar({ sectores: antes }) });
   };
 
-  const interruptor = (clave: keyof Pick<Preferencias, 'avisosNuevos' | 'recordatorioDia' | 'recordatorioHora'>) => ({
+  const interruptor = (clave: keyof Pick<Preferencias, 'avisosNuevos' | 'avisosCambios' | 'recordatorioDia' | 'recordatorioHora'>) => ({
     value: prefs[clave],
     onValueChange: (v: boolean) => actualizar({ [clave]: v }),
     trackColor: { true: colors.accent, false: colors.hairline },
@@ -85,6 +85,8 @@ export default function Ajustes() {
           ) : null}
           <FilaInterruptor etiqueta="Cuando programen un corte" detalle="En tus barrios" {...interruptor('avisosNuevos')} />
           <Separador />
+          <FilaInterruptor etiqueta="Cuando cambien o cancelen un corte" detalle="De los que te afectan" {...interruptor('avisosCambios')} />
+          <Separador />
           <FilaInterruptor etiqueta="Un día antes" {...interruptor('recordatorioDia')} />
           <Separador />
           <FilaInterruptor etiqueta="Una hora antes" {...interruptor('recordatorioHora')} />
@@ -95,7 +97,7 @@ export default function Ajustes() {
           <Separador />
           <View style={[estilos.fila, estilos.filaTexto]}>
             <T variant="body" tone="muted">
-              SinLuz es una app independiente y gratuita. No pertenece a la electrificadora. Toma los datos de su programación semanal de mantenimientos y no guarda datos tuyos: tus barrios quedan solo en este teléfono.
+              SinLuz es una app independiente y gratuita. No pertenece a la electrificadora. Toma los datos de su programación semanal de mantenimientos y no guarda datos tuyos. Para avisarte, el servicio de notificaciones de Google sabe qué barrios sigue este teléfono, sin tu nombre ni tu número.
             </T>
           </View>
         </Seccion>

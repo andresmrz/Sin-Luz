@@ -1,0 +1,50 @@
+# Push alerts: after the panel publishes new cuts, compare with the previous publication and
+# notify the phones that follow the affected places (Firebase Cloud Messaging topics).
+# From the Actions tab it can also send a test alert to one place.
+name: Avisos
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/cauca/cortes.json"]
+  workflow_dispatch:
+    inputs:
+      lugar:
+        description: "Id del lugar para un aviso de prueba (ej. popayan__barrio__villa-del-sur)"
+        required: false
+      solo_mostrar:
+        description: "Solo mostrar los avisos, sin enviarlos"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Two publications in a row are sent in order, never at the same time.
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "google-auth>=2.20,<3" requests
+      - name: Enviar
+        env:
+          FIREBASE_CUENTA: ${{ secrets.FIREBASE_CUENTA }}
+          ANTES: ${{ github.event.before }}
+          LUGAR: ${{ inputs.lugar }}
+          SOLO_MOSTRAR: ${{ inputs.solo_mostrar }}
+        run: |
+          args=()
+          if [ -n "$LUGAR" ]; then args+=(--probar-lugar "$LUGAR"); else args+=(--antes "${ANTES:-HEAD~1}"); fi
+          if [ "$SOLO_MOSTRAR" = "true" ]; then args+=(--prueba); fi
+          python scripts/avisos/enviar.py "${args[@]}"

@@ -79,3 +79,23 @@ Lo que queda por revisar son nombres que salieron una o dos veces. Sus cortes se
 Un archivo que no cambió no se vuelve a subir.
 
 Nunca se publican las columnas de clientes especiales ni el usuario de la consignación.
+
+## Avisos a los teléfonos
+
+Al **Publicar**, GitHub compara los cortes nuevos con los de la publicación anterior y avisa por Firebase a los teléfonos que siguen cada barrio afectado (workflow `Avisos`, script `scripts/avisos/enviar.py`).
+
+| Evento | Aviso | Quién lo recibe |
+|---|---|---|
+| Corte nuevo | "Corte de luz en Villa del Sur" + día y horario | Quien tiene activado "Cuando programen un corte" |
+| Cambio de horario o de día | "Cambió el corte en Villa del Sur" + horario nuevo y anterior | Quien tiene activado "Cuando cambien o cancelen un corte" |
+| Cancelación | "Cancelaron el corte en Villa del Sur" | Igual que el anterior |
+
+- Antes de enviar, espera a que GitHub Pages ya sirva el archivo nuevo (hasta 10 minutos), para que el teléfono que se actualiza con el aviso no reciba la copia vieja.
+- Si un corte toca dos barrios de la misma persona, le llega un solo aviso.
+- Los recordatorios de un día y una hora antes no se envían desde aquí: los programa cada teléfono al recibir los datos.
+- Los lugares que no están en el catálogo (pendientes en **Por revisar**) no reciben avisos: nadie puede elegirlos en la app.
+- Volver a publicar sin cambios no envía nada.
+
+**Probar sin molestar a nadie:** en GitHub, pestaña **Actions** → **Avisos** → **Run workflow**. Con **Solo mostrar** marcado, lista los avisos de la última publicación sin enviarlos. Con un **Id del lugar** (municipio, tipo y nombre en minúsculas, sin tildes y unidos con `_`, por ejemplo `popayan__barrio__villa_del_sur`), envía un aviso de prueba solo a quien sigue ese lugar.
+
+La clave de Firebase está en el secreto `FIREBASE_CUENTA` del repositorio. No se guarda en el panel ni en ningún PC.
