@@ -2,7 +2,7 @@
  "version": 1,
  "region": "cauca",
  "nombre": "Cauca",
- "actualizado": "2026-12-19T03:48:14-05:00",
+ "actualizado": "2026-12-19T03:48:59-05:00",
  "municipios": [
   {
    "id": "almaguer",
@@ -34836,6 +34836,15 @@
      ]
     },
     {
+     "id": "miranda__barrio__los_uvos",
+     "nombre": "Los Uvos",
+     "tipo": "barrio",
+     "activo": true,
+     "alias": [
+      "Los Uvos"
+     ]
+    },
+    {
      "id": "miranda__barrio__miralindo",
      "nombre": "Miralindo",
      "tipo": "barrio",
@@ -34860,7 +34869,8 @@
      "activo": true,
      "alias": [
       "Pieda Y Cielo",
-      "Piedra Y Cielo"
+      "Piedra Y Cielo",
+      "Piedad y Cielo"
      ]
     },
     {
@@ -35357,6 +35367,15 @@
      "activo": true,
      "alias": [
       "Santa Ana"
+     ]
+    },
+    {
+     "id": "miranda__vereda__santa_lucia",
+     "nombre": "Santa Lucia",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Santa Lucia"
      ]
     },
     {
@@ -44808,6 +44827,15 @@
      "activo": true,
      "alias": [
       "El Arrayan"
+     ]
+    },
+    {
+     "id": "piendamo_tunia__vereda__el_arrayan_piendamo",
+     "nombre": "El Arrayan Piendamo",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "El Arrayan Piendamo"
      ]
     },
     {
@@ -55457,6 +55485,15 @@
      ]
     },
     {
+     "id": "puerto_tejada__barrio__caloto",
+     "nombre": "Caloto",
+     "tipo": "barrio",
+     "activo": true,
+     "alias": [
+      "Caloto"
+     ]
+    },
+    {
      "id": "puerto_tejada__barrio__canaveral",
      "nombre": "Cañaveral",
      "tipo": "barrio",
@@ -55682,6 +55719,15 @@
      ]
     },
     {
+     "id": "puerto_tejada__barrio__la_paz",
+     "nombre": "La Paz",
+     "tipo": "barrio",
+     "activo": true,
+     "alias": [
+      "La Paz"
+     ]
+    },
+    {
      "id": "puerto_tejada__barrio__la_sabana",
      "nombre": "La Sabana",
      "tipo": "barrio",
@@ -55733,6 +55779,24 @@
      "activo": true,
      "alias": [
       "Los Alpes"
+     ]
+    },
+    {
+     "id": "puerto_tejada__barrio__los_comuneros",
+     "nombre": "Los Comuneros",
+     "tipo": "barrio",
+     "activo": true,
+     "alias": [
+      "Los Comuneros"
+     ]
+    },
+    {
+     "id": "puerto_tejada__barrio__los_hoyos",
+     "nombre": "Los Hoyos",
+     "tipo": "barrio",
+     "activo": true,
+     "alias": [
+      "Los Hoyos"
      ]
     },
     {
@@ -56223,6 +56287,15 @@
      ]
     },
     {
+     "id": "puerto_tejada__vereda__campo_alegre",
+     "nombre": "Campo Alegre",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Campo Alegre"
+     ]
+    },
+    {
      "id": "puerto_tejada__vereda__campo_llanito",
      "nombre": "Campo Llanito",
      "tipo": "vereda",
@@ -56323,6 +56396,15 @@
      ]
     },
     {
+     "id": "puerto_tejada__vereda__el_palo",
+     "nombre": "El Palo",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "El Palo"
+     ]
+    },
+    {
      "id": "puerto_tejada__vereda__el_pital",
      "nombre": "El Pital",
      "tipo": "vereda",
@@ -56410,7 +56492,8 @@
      "tipo": "vereda",
      "activo": true,
      "alias": [
-      "La Primevera"
+      "La Primevera",
+      "La Primavera"
      ]
     },
     {
@@ -56420,6 +56503,15 @@
      "activo": true,
      "alias": [
       "Las Brisas"
+     ]
+    },
+    {
+     "id": "puerto_tejada__vereda__las_cruces",
+     "nombre": "Las Cruces",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Las Cruces"
      ]
     },
     {
@@ -56513,6 +56605,15 @@
      ]
     },
     {
+     "id": "puerto_tejada__vereda__obando",
+     "nombre": "Obando",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Obando"
+     ]
+    },
+    {
      "id": "puerto_tejada__vereda__obando_pueblo_nuevo",
      "nombre": "Obando ¿ Pueblo Nuevo",
      "tipo": "vereda",
@@ -56549,6 +56650,15 @@
      ]
     },
     {
+     "id": "puerto_tejada__vereda__parque_industrial",
+     "nombre": "Parque Industrial",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Parque Industrial"
+     ]
+    },
+    {
      "id": "puerto_tejada__vereda__peri_negro",
      "nombre": "Peri Negro",
      "tipo": "vereda",
@@ -56565,6 +56675,24 @@
      "activo": true,
      "alias": [
       "Primavera"
+     ]
+    },
+    {
+     "id": "puerto_tejada__vereda__pueblo_nuevo",
+     "nombre": "Pueblo Nuevo",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Pueblo Nuevo"
+     ]
+    },
+    {
+     "id": "puerto_tejada__vereda__quebraditas",
+     "nombre": "Quebraditas",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Quebraditas"
      ]
     },
     {
@@ -56668,6 +56796,15 @@
      ]
     },
     {
+     "id": "puerto_tejada__vereda__sofia_guachene",
+     "nombre": "Sofia Guachene",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Sofia Guachene"
+     ]
+    },
+    {
      "id": "puerto_tejada__vereda__tamboral",
      "nombre": "Tamboral",
      "tipo": "vereda",
@@ -56701,6 +56838,15 @@
      "activo": true,
      "alias": [
       "Villa Rica Rural"
+     ]
+    },
+    {
+     "id": "puerto_tejada__vereda__villa_rica_rural_villa_rica",
+     "nombre": "Villa Rica Rural Villa Rica",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Villa Rica Rural Villa Rica"
      ]
     },
     {
