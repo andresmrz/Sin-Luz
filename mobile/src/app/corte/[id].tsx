@@ -24,6 +24,12 @@ export default function DetalleCorte() {
   const corte = publicacion?.cortes.find((c) => c.id === id);
   const [consulta, setConsulta] = useState('');
   const mios = useMemo(() => (corte ? afectaA(corte, prefs.sectores) : []), [corte, prefs.sectores]);
+  // The places followed when the screen opened go first. Frozen, so a place followed here stays
+  // where it was tapped instead of jumping to the top out of sight.
+  const [arriba, setArriba] = useState<string[] | null>(null);
+  if (corte && arriba === null) setArriba(mios); // once, during render (no effect needed)
+  const primeros = arriba ?? mios;
+
   // Each name once, with its catalog id when known. The user's places first, then alphabetical.
   const sectores = useMemo(() => {
     const vistos = new Map<string, string | null>();
@@ -32,8 +38,8 @@ export default function DetalleCorte() {
     });
     return [...vistos]
       .map(([nombre, lugarId]) => ({ nombre, lugarId }))
-      .sort((a, b) => Number(mios.includes(b.nombre)) - Number(mios.includes(a.nombre)) || compararNombres(a.nombre, b.nombre));
-  }, [corte, mios]);
+      .sort((a, b) => Number(primeros.includes(b.nombre)) - Number(primeros.includes(a.nombre)) || compararNombres(a.nombre, b.nombre));
+  }, [corte, primeros]);
   const visibles = sectores.filter((s) => contiene(s.nombre, consulta));
 
   // Follow or stop following one place of this cut, from here, without going through Ajustes.
