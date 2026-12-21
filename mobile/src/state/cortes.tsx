@@ -98,8 +98,7 @@ export function vigentes(cortes: Corte[], ahora = new Date()): Corte[] {
  * Names of the user's places that this outage reaches, as the outage shows them.
  * Matching is by catalog id, so "SANTA INES" in the file still finds the user's "Santa Inés".
  */
-export function afectaA(corte: Corte, municipio: Eleccion | null, sectores: Eleccion[]): string[] {
-  if (!municipio || corte.municipioId !== municipio.id) return [];
+export function afectaA(corte: Corte, sectores: Eleccion[]): string[] {
   const mios = new Set(sectores.map((s) => s.id));
   return corte.sectores.filter((_, i) => {
     const id = corte.sectorIds[i];

@@ -13,7 +13,7 @@ import { programarRecordatorios } from './avisos';
 /** With no places left this clears every pending reminder. */
 export function recordatoriosPara(pub: Publicacion, prefs: Preferencias) {
   const mios = vigentes(pub.cortes)
-    .map((corte) => ({ corte, mios: afectaA(corte, prefs.municipio, prefs.sectores) }))
+    .map((corte) => ({ corte, mios: afectaA(corte, prefs.sectores) }))
     .filter((x) => x.mios.length > 0);
   return programarRecordatorios(mios, { dia: prefs.recordatorioDia, hora: prefs.recordatorioHora });
 }

@@ -2,7 +2,7 @@
   "expo": {
     "name": "SinLuz",
     "slug": "sin-luz",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -18,8 +18,14 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "co.sinluz.app",
-      "versionCode": 2,
-      "googleServicesFile": "./google-services.json"
+      "versionCode": 3,
+      "googleServicesFile": "./google-services.json",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "com.google.android.gms.permission.AD_ID"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"

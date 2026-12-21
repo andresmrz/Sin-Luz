@@ -2,42 +2,31 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { ReactNode, useCallback, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AvisoFlotante } from '@/components/AvisoFlotante';
 import { Presionable } from '@/components/Presionable';
 import { Separador } from '@/components/Separador';
 import { T } from '@/components/T';
 import { getModoPrueba, ModoPrueba, setModoPrueba } from '@/data/fuente';
 import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
 import { useCortes } from '@/state/cortes';
-import { Eleccion } from '@/data/types';
 import { Preferencias, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 const FUENTE = 'https://www.ceoesp.com.co/mantenimientos-programados';
+const PRIVACIDAD = 'https://andresmrz.github.io/Sin-Luz/privacidad.html';
 
-export default function Ajustes() {
+/** Cómo te avisamos: which alerts and reminders arrive, and where the data comes from. */
+export default function Avisos() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { prefs, actualizar } = usePreferencias();
   const { refrescar } = useCortes();
   const [permiso, setPermiso] = useState<EstadoPermiso>('concedido');
-  const [aviso, setAviso] = useState<{ mensaje: string; deshacer?: () => void } | null>(null);
   const [modo, setModo] = useState<ModoPrueba>(getModoPrueba());
 
   useFocusEffect(useCallback(() => { estadoPermiso().then(setPermiso); }, []));
-
-  const quitar = (b: Eleccion) => {
-    if (prefs.sectores.length === 1) {
-      setAviso({ mensaje: 'Necesitas al menos un barrio para recibir avisos.' });
-      return;
-    }
-    const antes = prefs.sectores;
-    actualizar({ sectores: antes.filter((x) => x.id !== b.id) });
-    setAviso({ mensaje: `Quitaste ${b.nombre}.`, deshacer: () => actualizar({ sectores: antes }) });
-  };
 
   const interruptor = (clave: keyof Pick<Preferencias, 'avisosNuevos' | 'avisosCambios' | 'recordatorioDia' | 'recordatorioHora'>) => ({
     value: prefs[clave],
@@ -54,24 +43,7 @@ export default function Ajustes() {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, space.lg) + space.xxxl }}>
-        <Seccion titulo="Tus barrios">
-          {prefs.sectores.map((b) => (
-            <View key={b.id}>
-              <View style={estilos.fila}>
-                <T variant="bodyLarge" style={{ flex: 1 }}>{b.nombre}</T>
-                <Pressable onPress={() => quitar(b)} accessibilityRole="button" accessibilityLabel={`Quitar ${b.nombre}`} hitSlop={space.sm} style={estilos.iconoBoton}>
-                  <MaterialIcons name="close" size={size.icon} color={colors.textMuted} />
-                </Pressable>
-              </View>
-              <Separador />
-            </View>
-          ))}
-          <FilaNavegar etiqueta="Agregar o cambiar barrios" onPress={() => router.push('/barrios')} />
-          <Separador />
-          <FilaNavegar etiqueta="Municipio" valor={prefs.municipio?.nombre ?? ''} onPress={() => router.push({ pathname: '/municipio', params: { para: 'ajustes' } })} />
-        </Seccion>
-
-        <Seccion titulo="Avisos">
+        <Seccion titulo="Avisos" primera>
           {permiso !== 'concedido' ? (
             <>
               <FilaNavegar
@@ -94,6 +66,8 @@ export default function Ajustes() {
 
         <Seccion titulo="Datos">
           <FilaNavegar etiqueta="Publicación original" valor="Mantenimientos programados de la electrificadora" onPress={() => WebBrowser.openBrowserAsync(FUENTE)} externo />
+          <Separador />
+          <FilaNavegar etiqueta="Política de privacidad" onPress={() => WebBrowser.openBrowserAsync(PRIVACIDAD)} externo />
           <Separador />
           <View style={[estilos.fila, estilos.filaTexto]}>
             <T variant="body" tone="muted">
@@ -120,24 +94,17 @@ export default function Ajustes() {
                 <Separador />
               </View>
             ))}
-            <FilaNavegar etiqueta="Volver a la bienvenida" onPress={() => { actualizar({ municipio: null, sectores: [] }); router.dismissTo('/'); }} />
+            <FilaNavegar etiqueta="Volver a la bienvenida" onPress={() => { actualizar({ municipios: [], sectores: [] }); router.dismissTo('/'); }} />
           </Seccion>
         ) : null}
       </ScrollView>
-      {aviso ? (
-        <AvisoFlotante
-          mensaje={aviso.mensaje}
-          accion={aviso.deshacer ? { etiqueta: 'Deshacer', onPress: aviso.deshacer } : undefined}
-          onCerrar={() => setAviso(null)}
-        />
-      ) : null}
     </View>
   );
 }
 
-function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
+function Seccion({ titulo, children, primera }: { titulo: string; children: ReactNode; primera?: boolean }) {
   return (
-    <View style={estilos.seccion}>
+    <View style={primera ? estilos.primera : estilos.seccion}>
       <T variant="body" weight="700" tone="muted" accessibilityRole="header" style={estilos.tituloSeccion}>{titulo}</T>
       {children}
     </View>
@@ -171,8 +138,8 @@ function FilaInterruptor({ etiqueta, detalle, ...switchProps }: { etiqueta: stri
 
 const estilos = StyleSheet.create({
   seccion: { marginTop: space.xl },
+  primera: { marginTop: space.sm },
   tituloSeccion: { paddingHorizontal: space.lg, marginBottom: space.xs },
   fila: { flexDirection: 'row', alignItems: 'center', minHeight: size.row, paddingHorizontal: space.lg, paddingVertical: space.sm, gap: space.md },
   filaTexto: { paddingVertical: space.md },
-  iconoBoton: { minWidth: size.touch, minHeight: size.touch, alignItems: 'center', justifyContent: 'center', marginRight: -space.md },
 });

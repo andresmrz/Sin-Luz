@@ -98,3 +98,18 @@ export function fraccionDelDia(d: Date, dia: Date): number {
   const base = inicioDelDia(dia).getTime();
   return Math.min(1, Math.max(0, (d.getTime() - base) / 86_400_000));
 }
+
+const DIAS_CORTOS = ['dom.', 'lun.', 'mar.', 'mié.', 'jue.', 'vie.', 'sáb.'];
+
+/** Weekday for the date column of a row: "mar." */
+export function diaSemanaCorto(d: Date): string {
+  return DIAS_CORTOS[d.getDay()];
+}
+
+/** Inside a sentence: "hoy", "mañana", "martes 22". */
+export function diaBreve(d: Date, ahora = new Date()): string {
+  const n = diasDesdeHoy(d, ahora);
+  if (n === 0) return 'hoy';
+  if (n === 1) return 'mañana';
+  return `${DIAS[d.getDay()]} ${d.getDate()}`;
+}

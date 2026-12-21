@@ -1,10 +1,13 @@
-# Builds the Android app (APK) on GitHub's servers and attaches it to a GitHub Release.
+# Builds the Android app on GitHub's servers: the APK (attached to a GitHub Release, for direct
+# download and the share QR) and the AAB (the bundle Google Play asks for, kept as a run artifact).
 # Push a tag like app-v1.0.0 (or app-v1.0.0-prueba1 for a test build, published as a pre-release).
 #
 # Signed with SinLuz's own key, kept in the repository secrets FIRMA_ALMACEN (the .jks file in
 # base64) and FIRMA_CLAVE (its password). Without them only a test build (tag with "prueba")
 # is allowed, signed with the debug key; a public tag fails instead of publishing it.
 # Each public version needs a higher android.versionCode in mobile/app.json.
+# For Play: download the SinLuz-aab artifact from the run and upload the .aab in Play Console.
+# This key is the upload key; Play App Signing keeps the key that signs what users install.
 name: App Android
 
 on:
@@ -55,7 +58,7 @@ jobs:
         working-directory: mobile/android
         env:
           SINLUZ_CLAVE: ${{ secrets.FIRMA_CLAVE }}
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
       - name: Nombre del archivo
         id: apk
         run: |
@@ -65,11 +68,17 @@ jobs:
           # Same file under a fixed name: the share QR points to
           # releases/latest/download/SinLuz.apk, which always serves the newest public version.
           cp "$nombre" SinLuz.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab "SinLuz-${GITHUB_REF_NAME#app-}.aab"
           echo "ruta=mobile/$nombre" >> "$GITHUB_OUTPUT"
+          echo "aab=mobile/SinLuz-${GITHUB_REF_NAME#app-}.aab" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: SinLuz-apk
           path: ${{ steps.apk.outputs.ruta }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SinLuz-aab
+          path: ${{ steps.apk.outputs.aab }}
       - name: Publicar en Releases
         if: startsWith(github.ref, 'refs/tags/')
         working-directory: .

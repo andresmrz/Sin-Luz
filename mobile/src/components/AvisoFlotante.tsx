@@ -7,13 +7,19 @@ import { useTheme } from '@/theme/useTheme';
 import { Presionable } from './Presionable';
 import { T } from './T';
 
-type Props = { mensaje: string; accion?: { etiqueta: string; onPress: () => void }; onCerrar: () => void };
+type Props = {
+  mensaje: string;
+  accion?: { etiqueta: string; onPress: () => void };
+  onCerrar: () => void;
+  /** Distance from the bottom when something already covers the inset (tab bar, floating button). */
+  inferior?: number;
+};
 
 /**
  * One floating message at a time, above the bottom inset. Overlays content (never pushes layout).
  * With an action it stays 8 s; without one, 4 s.
  */
-export function AvisoFlotante({ mensaje, accion, onCerrar }: Props) {
+export function AvisoFlotante({ mensaje, accion, onCerrar, inferior }: Props) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   useEffect(() => {
@@ -22,7 +28,7 @@ export function AvisoFlotante({ mensaje, accion, onCerrar }: Props) {
   }, [mensaje, accion, onCerrar]);
 
   return (
-    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, estilos.capa, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
+    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, estilos.capa, { paddingBottom: inferior ?? Math.max(insets.bottom, space.lg) }]}>
       <Animated.View
         entering={FadeIn.duration(200)}
         exiting={FadeOut.duration(120)}

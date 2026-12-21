@@ -59,8 +59,9 @@ export function FranjaDia({ inicio, fin, variante = 'completa', animar = false, 
       ? `Corte cancelado. Era de ${rango(inicio, fin)}`
       : `Sin luz de ${rango(inicio, fin)}`;
 
-  // Mini rows: neutral track so a list of rows is not a wall of amber.
-  const pista = completa ? colors.accent : colors.hairline;
+  // Mini rows: neutral track so a list of rows is not a wall of amber. surfaceAlt, not hairline,
+  // so the track never reads as the divider between rows.
+  const pista = completa ? colors.accent : colors.surfaceAlt;
 
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={etiquetaA11y}>
