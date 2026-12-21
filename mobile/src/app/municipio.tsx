@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 import { ListaMunicipios } from '@/components/ListaMunicipios';
 import { setMunicipioLista, useMunicipioLista } from '@/state/filtro';
@@ -7,18 +7,18 @@ import { space } from '@/theme/tokens';
 
 /**
  * Single-choice municipality picker.
- * para=cortes: changes only the list being browsed (read-only, no alerts).
- * para=mirar: same, opened from Mi barrio, so it continues to the list.
+ * para=cortes: changes only the list being browsed on the Cortes tab (read-only, no alerts).
  * para=agregar: continues to the neighborhood picker of that town; nothing is saved until "Guardar barrios".
  */
 export default function ElegirMunicipio() {
-  const { para } = useLocalSearchParams<{ para?: 'cortes' | 'mirar' | 'agregar' }>();
+  const { para } = useLocalSearchParams<{ para?: 'cortes' | 'agregar' }>();
   const { prefs } = usePreferencias();
   const lista = useMunicipioLista();
   const actual = para === 'cortes' ? (lista ?? prefs.municipios[0])?.id ?? null : null;
 
   return (
     <View style={{ flex: 1, paddingTop: space.sm }}>
+      <Stack.Screen options={{ title: para === 'agregar' ? 'Agregar municipio' : 'Municipio' }} />
       <ListaMunicipios
         actual={actual}
         onElegir={(m) => {
@@ -27,8 +27,7 @@ export default function ElegirMunicipio() {
             return;
           }
           setMunicipioLista({ id: m.id, nombre: m.nombre });
-          if (para === 'mirar') router.replace('/cortes');
-          else router.back();
+          router.back();
         }}
       />
     </View>

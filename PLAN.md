@@ -65,7 +65,7 @@ App móvil que avisa de los cortes de luz programados en tu barrio. Empieza en e
 - [x] Generar el APK en GitHub Actions, firmado con la clave propia (secretos `FIRMA_ALMACEN` y `FIRMA_CLAVE`)
 - [x] Publicar en GitHub Releases (etiqueta `app-v*`)
 - [ ] Link o código QR para compartir
-- [ ] Más adelante: Play Store (USD 25, pago único)
+- [ ] Play Store (USD 25, pago único): todo listo en el código y la ficha, ver docs/play-store/README.md. Falta crear la cuenta y la prueba cerrada de 14 días
 
 ---
 

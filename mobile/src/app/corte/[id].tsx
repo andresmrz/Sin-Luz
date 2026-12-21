@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { MaterialIcons } from '@expo/vector-icons';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -14,7 +15,8 @@ import { compararNombres, contiene } from '@/lib/texto';
 import { diaRelativo, duracion, frase, hace, hora, horaPartes } from '@/lib/tiempo';
 import { afectaA, useCortes } from '@/state/cortes';
 import { conSectores, sectoresDe, usePreferencias } from '@/state/preferencias';
-import { size, space } from '@/theme/tokens';
+import { radius, size, space } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 export default function DetalleCorte() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -71,7 +73,7 @@ export default function DetalleCorte() {
           Puede que lo hayan retirado de la publicación o que ya haya pasado.
         </T>
         <View style={{ marginTop: space.md }}>
-          <BotonPrincipal etiqueta="Ir a Mi barrio" onPress={() => router.dismissTo('/')} />
+          <BotonPrincipal etiqueta="Ir al inicio" onPress={() => router.dismissTo('/')} />
         </View>
       </View>
     );
@@ -84,13 +86,13 @@ export default function DetalleCorte() {
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, space.lg) + space.xl }}>
+      <Stack.Screen options={{ title: corte.municipio }} />
       <View style={estilos.contenido}>
         {cancelado ? (
           <T variant="bodyLarge" weight="700" tone="danger">Cancelado. Habrá luz normalmente.</T>
         ) : corte.estado === 'modificado' ? (
           <T variant="bodyLarge" weight="700" tone="danger">El horario de este corte cambió.</T>
         ) : null}
-        <T variant="body" tone="muted">{corte.municipio}</T>
         <T variant="title" weight="600">{diaRelativo(inicio)}</T>
         <View style={estilos.filaDisplay} accessible accessibilityLabel={`${cancelado ? 'Era a las' : 'Se va a las'} ${hora(inicio)}`}>
           <T variant="display" numeral tone={cancelado ? 'muted' : 'default'} style={cancelado ? estilos.tachado : undefined}>
@@ -110,12 +112,19 @@ export default function DetalleCorte() {
       </View>
 
       <View style={estilos.seccion}>
-        <T variant="bodyLarge" weight="600" style={estilos.tituloSeccion}>
-          {sectores.length === 1 ? 'Sector afectado' : `${sectores.length} sectores afectados`}
-        </T>
-        {mios.length === 0 && !cancelado ? (
+        <View style={[estilos.tituloSeccion, estilos.filaTitulo]}>
+          <T variant="bodyLarge" weight="600" accessibilityRole="header" style={{ flex: 1 }}>
+            {sectores.length === 1 ? 'Sector afectado' : 'Sectores afectados'}
+          </T>
+          <T variant="body" tone="muted">{sectores.length}</T>
+        </View>
+        {!cancelado ? (
           <T variant="body" tone="muted" style={estilos.tituloSeccion}>
-            No sigues ninguno. Si vives o tienes familia en uno, síguelo para recibir avisos.
+            {mios.length === 0
+              ? 'No sigues ninguno. Sigue el de tu familia o tu trabajo para recibir avisos.'
+              : mios.length === 1
+                ? 'Sigues 1 sector de este corte.'
+                : `Sigues ${mios.length} sectores de este corte.`}
           </T>
         ) : null}
         {sectores.length > MIN_BUSCADOR ? (
@@ -156,7 +165,7 @@ export default function DetalleCorte() {
       </View>
 
       <View style={[estilos.contenido, estilos.seccion]}>
-        <BotonTexto etiqueta="Ver la publicación original" onPress={() => WebBrowser.openBrowserAsync(corte.fuenteUrl)} />
+        <BotonTexto etiqueta="Ver la publicación original" icono="open-in-new" onPress={() => WebBrowser.openBrowserAsync(corte.fuenteUrl)} />
         {publicacion ? (
           <T variant="caption" tone="muted">
             Revisado {hace(new Date(publicacion.revisado))}. Los horarios los define la electrificadora y pueden cambiar.
@@ -167,8 +176,12 @@ export default function DetalleCorte() {
   );
 }
 
-/** Text toggle: "Seguir" underlined, "Siguiendo" plain once followed. Never amber text. */
+/**
+ * Outlined "Seguir" with a bell; once followed, pale amber "Siguiendo" with a check. The state
+ * shows in the fill, the icon and the word, never in color alone.
+ */
 function BotonSeguir({ nombre, siguiendo, onPress }: { nombre: string; siguiendo: boolean; onPress: () => void }) {
+  const { colors } = useTheme();
   return (
     <Presionable
       onPress={onPress}
@@ -178,9 +191,21 @@ function BotonSeguir({ nombre, siguiendo, onPress }: { nombre: string; siguiendo
       accessibilityHint={siguiendo ? 'Dejas de recibir avisos de este barrio' : 'Recibes avisos y recordatorios de este barrio'}
       style={estilos.seguir}
     >
-      <T variant="body" weight="600" style={siguiendo ? undefined : estilos.subrayado}>
-        {siguiendo ? 'Siguiendo' : 'Seguir'}
-      </T>
+      <View
+        style={[
+          estilos.pildora,
+          siguiendo ? { backgroundColor: colors.tonal, borderColor: colors.tonal } : { borderColor: colors.outline },
+        ]}
+      >
+        <MaterialIcons
+          name={siguiendo ? 'check' : 'notifications-none'}
+          size={size.iconSmall}
+          color={siguiendo ? colors.onTonal : colors.text}
+        />
+        <T variant="body" weight="600" style={{ color: siguiendo ? colors.onTonal : colors.text }}>
+          {siguiendo ? 'Siguiendo' : 'Seguir'}
+        </T>
+      </View>
     </Presionable>
   );
 }
@@ -198,7 +223,17 @@ const estilos = StyleSheet.create({
   buscador: { paddingHorizontal: space.lg, paddingVertical: space.sm },
   sinResultados: { paddingHorizontal: space.lg, paddingVertical: space.md },
   tituloSeccion: { paddingHorizontal: space.lg, marginBottom: space.xs },
-  filaSector: { flexDirection: 'row', alignItems: 'center', minHeight: size.row, paddingLeft: space.lg, paddingRight: space.xs, gap: space.md },
-  seguir: { minHeight: size.touch, minWidth: size.touch, justifyContent: 'center', paddingHorizontal: space.md },
-  subrayado: { textDecorationLine: 'underline' },
+  filaSector: { flexDirection: 'row', alignItems: 'center', minHeight: size.row, paddingHorizontal: space.lg, gap: space.md },
+  filaTitulo: { flexDirection: 'row', alignItems: 'baseline' },
+  seguir: { minHeight: size.touch, justifyContent: 'center', borderRadius: radius.full, overflow: 'hidden' },
+  pildora: {
+    minHeight: size.chip + space.xs,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    paddingLeft: space.md - space.xs,
+    paddingRight: space.md,
+    borderRadius: radius.full,
+    borderWidth: size.hairline,
+  },
 });

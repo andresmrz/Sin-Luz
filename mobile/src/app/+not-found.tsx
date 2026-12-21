@@ -10,7 +10,7 @@ export default function NoEncontrado() {
       <T variant="title" weight="600">Esta página no existe</T>
       <T variant="bodyLarge" tone="muted">Puede que el enlace esté incompleto o que el corte ya no esté publicado.</T>
       <View style={{ marginTop: space.md }}>
-        <BotonPrincipal etiqueta="Ir a Mi barrio" onPress={() => router.dismissTo('/')} />
+        <BotonPrincipal etiqueta="Ir al inicio" onPress={() => router.dismissTo('/')} />
       </View>
     </View>
   );

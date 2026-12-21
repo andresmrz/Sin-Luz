@@ -1,31 +1,34 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Redirect, router, Stack, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { Tabs } from 'expo-router/js-tabs';
 import { useCallback, useMemo, useState } from 'react';
-import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Image, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { BotonPrincipal, BotonTexto } from '@/components/Botones';
+import { Chips } from '@/components/Chips';
 import { Esqueleto } from '@/components/Esqueleto';
-import { FilaCorte } from '@/components/FilaCorte';
+import { FilaCorte, SANGRIA_CON_FECHA } from '@/components/FilaCorte';
 import { FranjaDia } from '@/components/FranjaDia';
 import { Presionable } from '@/components/Presionable';
 import { Separador } from '@/components/Separador';
 import { T } from '@/components/T';
 import { Corte } from '@/data/types';
 import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
-import { listaCompleta, listaCorta } from '@/lib/texto';
+import { listaCompleta } from '@/lib/texto';
 import { diaTitulo, duracion, fechaTitulo, frase, hace, hora, horaPartes } from '@/lib/tiempo';
 import { afectaA, useCortes, vigentes } from '@/state/cortes';
-import { setMunicipioLista } from '@/state/filtro';
-import { nombres, sectoresDe, usePreferencias } from '@/state/preferencias';
-import { size, space } from '@/theme/tokens';
+import { usePreferencias } from '@/state/preferencias';
+import { radius, size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-export default function MiBarrio() {
+const LOGO = require('../../../assets/logo-cabecera.png');
+
+/** Inicio: the next cut in the places I follow, big, then the ones after it by date. */
+export default function Inicio() {
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const { prefs } = usePreferencias();
   const { estado, publicacion, desactualizado, refrescando, refrescar } = useCortes();
   const [permiso, setPermiso] = useState<EstadoPermiso>('concedido');
+  const [filtroElegido, setFiltro] = useState('todos');
 
   useFocusEffect(
     useCallback(() => {
@@ -34,28 +37,19 @@ export default function MiBarrio() {
   );
 
   const varios = prefs.municipios.length > 1;
-  const { proximo, otros, totales } = useMemo(() => {
-    const lista = publicacion ? vigentes(publicacion.cortes) : [];
-    const mios = lista
+  // A town removed in Mis barrios drops the filter back to all of them.
+  const filtro = prefs.municipios.some((m) => m.id === filtroElegido) ? filtroElegido : 'todos';
+  const nombreFiltro = prefs.municipios.find((m) => m.id === filtro)?.nombre ?? null;
+  const conMunicipio = varios && filtro === 'todos';
+
+  const { proximo, despues } = useMemo(() => {
+    const mios = (publicacion ? vigentes(publicacion.cortes) : [])
+      .filter((c) => filtro === 'todos' || c.municipioId === filtro)
       .map((corte) => ({ corte, mios: afectaA(corte, prefs.sectores) }))
       .filter((x) => x.mios.length > 0);
     const primero = mios.find((x) => x.corte.estado !== 'cancelado') ?? null;
-    const totales = new Map<string, number>();
-    for (const c of lista) if (c.estado !== 'cancelado') totales.set(c.municipioId, (totales.get(c.municipioId) ?? 0) + 1);
-    return { proximo: primero, otros: mios.filter((x) => x !== primero), totales };
-  }, [publicacion, prefs.sectores]);
-
-  // "Centro y Bolívar, Popayán" with one town; "Centro y Bolívar en Popayán. La Plaza en Timbío." with several.
-  const resumen = varios
-    ? prefs.municipios.map((m) => `${listaCorta(nombres(sectoresDe(prefs, m.id)))} en ${m.nombre}.`).join(' ')
-    : `${listaCorta(nombres(prefs.sectores))}, ${prefs.municipios[0]?.nombre ?? ''}`;
-
-  const verCortes = (m: { id: string; nombre: string }) => {
-    setMunicipioLista(m);
-    router.push('/cortes');
-  };
-
-  if (prefs.sectores.length === 0) return <Redirect href="/bienvenida" />;
+    return { proximo: primero, despues: mios.filter((x) => x !== primero) };
+  }, [publicacion, prefs.sectores, filtro]);
 
   const activarAvisos = async () => {
     if (permiso === 'negado') {
@@ -66,29 +60,46 @@ export default function MiBarrio() {
     setPermiso(ok ? 'concedido' : 'negado');
   };
 
+  const listo = !!publicacion;
+
   return (
     <>
-      <Stack.Screen
+      <Tabs.Screen
         options={{
+          headerTitle: () => (
+            <View style={estilos.marca} accessible accessibilityRole="header" accessibilityLabel="SinLuz">
+              <Image source={LOGO} style={estilos.logo} />
+              <T variant="title" weight="600">SinLuz</T>
+            </View>
+          ),
           headerRight: () => (
             <Pressable
-              onPress={() => router.push('/ajustes')}
+              onPress={() => router.push('/avisos')}
               accessibilityRole="button"
-              accessibilityLabel="Ajustes"
+              accessibilityLabel="Cómo te avisamos"
               hitSlop={space.md}
               style={estilos.iconoCabecera}
             >
-              <MaterialIcons name="settings" size={size.icon} color={colors.text} />
+              <MaterialIcons name="notifications-none" size={size.icon} color={colors.text} />
             </Pressable>
           ),
         }}
       />
       <ScrollView
-        contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, space.lg) + space.xl }}
+        contentContainerStyle={estilos.scroll}
         refreshControl={
           <RefreshControl refreshing={refrescando && estado === 'listo'} onRefresh={refrescar} colors={[colors.text]} progressBackgroundColor={colors.surfaceAlt} />
         }
       >
+        {varios ? (
+          <Chips
+            etiqueta="Filtrar por municipio"
+            valor={filtro}
+            onCambio={setFiltro}
+            opciones={[{ clave: 'todos', etiqueta: 'Todos' }, ...prefs.municipios.map((m) => ({ clave: m.id, etiqueta: m.nombre }))]}
+          />
+        ) : null}
+
         {permiso !== 'concedido' ? (
           <FilaAviso texto="Los avisos están desactivados. No te llegará nada cuando programen un corte." accion="Activar" onAccion={activarAvisos} />
         ) : null}
@@ -97,79 +108,49 @@ export default function MiBarrio() {
         ) : null}
 
         <View style={estilos.contenido}>
-          <T variant="body" tone="muted">
-            {resumen}
-          </T>
-
-          {estado === 'cargando' && !publicacion ? (
+          {estado === 'cargando' && !listo ? (
             <ModuloCargando />
-          ) : estado === 'error' && !publicacion ? (
+          ) : estado === 'error' && !listo ? (
             <ModuloError onReintentar={refrescar} cargando={refrescando} />
           ) : proximo ? (
-            <ModuloProximo corte={proximo.corte} mios={proximo.mios} conMunicipio={varios} />
+            <ModuloProximo corte={proximo.corte} mios={proximo.mios} conMunicipio={conMunicipio} />
           ) : (
-            <ModuloSinCortes />
+            <ModuloSinCortes municipio={nombreFiltro} />
           )}
         </View>
 
-        {otros.length > 0 ? (
-          <View style={estilos.seccion}>
-            <T variant="bodyLarge" weight="600" style={estilos.tituloSeccion}>
-              También en tus barrios
-            </T>
-            {otros.map(({ corte, mios }, i) => (
-              <View key={corte.id}>
-                {i > 0 ? <Separador sangria={false} /> : null}
-                <FilaCorte corte={corte} mios={mios} conFecha conMunicipio={varios} />
-              </View>
-            ))}
+        {listo && proximo ? (
+          <View>
+            <View style={[estilos.encabezado, { borderTopColor: colors.hairline }]}>
+              <T variant="bodyLarge" weight="600" accessibilityRole="header" style={{ flex: 1 }}>
+                Después
+              </T>
+              {despues.length > 0 ? (
+                <T variant="body" tone="muted">{despues.length === 1 ? '1 corte' : `${despues.length} cortes`}</T>
+              ) : null}
+            </View>
+            {despues.length === 0 ? (
+              <T variant="body" tone="muted" style={estilos.nada}>
+                No hay más cortes programados en tus barrios{nombreFiltro ? ` de ${nombreFiltro}` : ''}.
+              </T>
+            ) : (
+              despues.map(({ corte, mios }, i) => (
+                <View key={corte.id}>
+                  {i > 0 ? <Separador sangria={SANGRIA_CON_FECHA} /> : null}
+                  <FilaCorte corte={corte} mios={mios} conFecha conMunicipio={conMunicipio} />
+                </View>
+              ))
+            )}
           </View>
         ) : null}
 
         {publicacion ? (
-          <>
-            <View style={estilos.seccion}>
-              <Separador sangria={false} />
-              {prefs.municipios.map((m) => {
-                const total = totales.get(m.id) ?? 0;
-                return (
-                  <View key={m.id}>
-                    <FilaEnlace
-                      titulo={`Todos los cortes de ${m.nombre}`}
-                      detalle={total === 0 ? 'Ninguno programado' : total === 1 ? '1 programado' : `${total} programados`}
-                      onPress={() => verCortes(m)}
-                    />
-                    <Separador />
-                  </View>
-                );
-              })}
-              <FilaEnlace
-                titulo="Mirar otro municipio"
-                detalle="Solo para ver, sin avisos"
-                onPress={() => router.push({ pathname: '/municipio', params: { para: 'mirar' } })}
-              />
-              <Separador sangria={false} />
-            </View>
-            <T variant="caption" tone="muted" style={estilos.fuente}>
-              Revisado {hace(new Date(publicacion.revisado))} en la publicación de mantenimientos programados de la electrificadora. SinLuz es una app independiente.
-            </T>
-          </>
+          <T variant="caption" tone="muted" style={estilos.fuente}>
+            Revisado {hace(new Date(publicacion.revisado))} en la publicación de mantenimientos programados de la electrificadora. SinLuz es una app independiente.
+          </T>
         ) : null}
       </ScrollView>
     </>
-  );
-}
-
-function FilaEnlace({ titulo, detalle, onPress }: { titulo: string; detalle: string; onPress: () => void }) {
-  const { colors } = useTheme();
-  return (
-    <Presionable onPress={onPress} style={estilos.filaEnlace} accessibilityRole="link">
-      <View style={{ flex: 1 }}>
-        <T variant="bodyLarge">{titulo}</T>
-        <T variant="body" tone="muted">{detalle}</T>
-      </View>
-      <MaterialIcons name="chevron-right" size={size.icon} color={colors.textMuted} />
-    </Presionable>
   );
 }
 
@@ -212,21 +193,22 @@ function ModuloProximo({ corte, mios, conMunicipio }: { corte: Corte; mios: stri
       </View>
 
       <T variant="bodyLarge">
-        En {listaCompleta(mios)}
+        <T variant="bodyLarge" weight="700">{listaCompleta(mios)}</T>
         {conMunicipio ? `, ${corte.municipio}` : ''}
         <T variant="bodyLarge" tone="muted">
           {otrosSectores > 0 ? ` y ${otrosSectores === 1 ? 'otro sector' : `${otrosSectores} sectores más`}` : ''}.
         </T>
       </T>
-      <T variant="body" weight="600" style={estilos.verDetalle}>Ver todos los sectores</T>
     </Presionable>
   );
 }
 
-function ModuloSinCortes() {
+function ModuloSinCortes({ municipio }: { municipio: string | null }) {
   return (
     <View style={estilos.modulo}>
-      <T variant="title" weight="600">Sin cortes programados en tus barrios</T>
+      <T variant="title" weight="600">
+        Sin cortes programados en tus barrios{municipio ? ` de ${municipio}` : ''}
+      </T>
       <View style={estilos.franja}>
         <FranjaDia />
       </View>
@@ -275,19 +257,20 @@ function FilaAviso({ texto, accion, onAccion }: { texto: string; accion: string;
 }
 
 const estilos = StyleSheet.create({
-  iconoCabecera: { minWidth: size.touch, minHeight: size.touch, alignItems: 'center', justifyContent: 'center' },
-  contenido: { paddingHorizontal: space.lg, paddingTop: space.sm },
-  modulo: { paddingTop: space.lg, paddingBottom: space.xl, gap: space.sm },
+  scroll: { paddingBottom: space.xl },
+  marca: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  logo: { width: size.logo, height: size.logo, borderRadius: radius.chip },
+  iconoCabecera: { minWidth: size.touch, minHeight: size.touch, alignItems: 'center', justifyContent: 'center', marginRight: space.xs },
+  contenido: { paddingHorizontal: space.lg },
+  modulo: { paddingTop: space.md, paddingBottom: space.xl, gap: space.sm },
   bloqueHora: { gap: space.xs },
   filaDisplay: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap' },
   prefijo: { marginRight: space.xs },
   sufijo: { marginLeft: space.sm },
-  franja: { marginTop: space.xxl, marginBottom: space.xs },
-  verDetalle: { textDecorationLine: 'underline', marginTop: space.xs },
-  seccion: { marginTop: space.lg },
-  tituloSeccion: { paddingHorizontal: space.lg, marginBottom: space.xs },
-  filaEnlace: { flexDirection: 'row', alignItems: 'center', minHeight: size.row + space.lg, paddingHorizontal: space.lg, gap: space.md },
-  fuente: { paddingHorizontal: space.lg, marginTop: space.lg },
+  franja: { marginTop: space.xl, marginBottom: space.xs },
+  encabezado: { flexDirection: 'row', alignItems: 'baseline', paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.xs, borderTopWidth: size.hairline },
+  nada: { paddingHorizontal: space.lg, paddingVertical: space.md },
+  fuente: { paddingHorizontal: space.lg, marginTop: space.xl },
   filaAviso: {
     flexDirection: 'row',
     alignItems: 'center',

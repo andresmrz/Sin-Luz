@@ -1,11 +1,13 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { RefreshControl, SectionList, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BotonPrincipal, BotonTexto } from '@/components/Botones';
+import { BotonPrincipal, BotonTonal } from '@/components/Botones';
 import { Buscador } from '@/components/Buscador';
 import { Esqueleto } from '@/components/Esqueleto';
 import { FilaCorte } from '@/components/FilaCorte';
+import { Nota } from '@/components/Nota';
+import { Presionable } from '@/components/Presionable';
 import { Separador } from '@/components/Separador';
 import { T } from '@/components/T';
 import { Corte } from '@/data/types';
@@ -14,12 +16,12 @@ import { diaCorto, hace } from '@/lib/tiempo';
 import { afectaA, useCortes, vigentes } from '@/state/cortes';
 import { useMunicipioLista } from '@/state/filtro';
 import { nombres, sectoresDe, usePreferencias } from '@/state/preferencias';
-import { space } from '@/theme/tokens';
+import { radius, size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+/** Every cut in one town, by day. Any town can be browsed; only followed places send alerts. */
 export default function Cortes() {
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const { prefs } = usePreferencias();
   const { estado, publicacion, refrescando, refrescar } = useCortes();
   const elegido = useMunicipioLista();
@@ -42,29 +44,39 @@ export default function Cortes() {
     });
   }, [publicacion, municipio, consulta]);
 
+  const editarBarrios = () => {
+    if (municipio) router.push({ pathname: '/barrios', params: { municipio: municipio.id } });
+  };
+
   const encabezado = (
     <View style={estilos.cabecera}>
-      <View style={estilos.filaMunicipio}>
-        <T variant="title" weight="600" style={{ flex: 1 }}>{municipio?.nombre}</T>
-        <BotonTexto etiqueta="Cambiar municipio" onPress={() => router.push({ pathname: '/municipio', params: { para: 'cortes' } })} />
-      </View>
-      <View style={estilos.filaMunicipio}>
-        {mios.length > 0 ? (
-          <T variant="body" tone="muted" style={{ flex: 1 }}>
-            Recibes avisos de {listaCompleta(nombres(mios))}.
-          </T>
-        ) : (
-          <>
-            <T variant="body" tone="muted" style={{ flex: 1 }}>
-              Solo para mirar. No recibes avisos de {municipio?.nombre}.
-            </T>
-            {municipio ? (
-              <BotonTexto etiqueta="Seguir barrios" onPress={() => router.push({ pathname: '/barrios', params: { municipio: municipio.id } })} />
-            ) : null}
-          </>
-        )}
-      </View>
-      <Buscador valor={consulta} onCambio={setConsulta} placeholder="Buscar por barrio o vereda" etiqueta="Buscar cortes por barrio o vereda" />
+      <Presionable
+        onPress={() => router.push({ pathname: '/municipio', params: { para: 'cortes' } })}
+        accessibilityLabel={`Municipio: ${municipio?.nombre ?? 'ninguno'}. Cambiar`}
+        style={[estilos.campo, { borderColor: colors.outline }]}
+      >
+        <View style={[estilos.rotulo, { backgroundColor: colors.surface }]}>
+          <T variant="caption" tone="muted">Municipio</T>
+        </View>
+        <T variant="bodyLarge" style={{ flex: 1 }} numberOfLines={1}>{municipio?.nombre}</T>
+        <MaterialIcons name="arrow-drop-down" size={size.icon} color={colors.textMuted} />
+      </Presionable>
+
+      {mios.length > 0 ? (
+        <Nota
+          icono="notifications-active"
+          texto={`Recibes avisos de ${listaCompleta(nombres(mios))}.`}
+          accion={<BotonTonal etiqueta="Editar barrios" icono="edit" onPress={editarBarrios} />}
+        />
+      ) : (
+        <Nota
+          icono="visibility"
+          texto={`Solo para mirar. No recibes avisos de ${municipio?.nombre ?? 'este municipio'}.`}
+          accion={municipio ? <BotonTonal etiqueta="Seguir barrios" icono="add-alert" onPress={editarBarrios} /> : undefined}
+        />
+      )}
+
+      <Buscador valor={consulta} onCambio={setConsulta} placeholder="Buscar barrio o vereda" etiqueta="Buscar cortes por barrio o vereda" />
     </View>
   );
 
@@ -75,8 +87,8 @@ export default function Cortes() {
         {[0, 1, 2].map((i) => (
           <View key={i} style={estilos.filaEsqueleto}>
             <Esqueleto ancho="55%" alto={22} />
-            <Esqueleto ancho="85%" alto={18} />
             <Esqueleto ancho="100%" alto={4} />
+            <Esqueleto ancho="85%" alto={18} />
           </View>
         ))}
       </View>
@@ -103,7 +115,7 @@ export default function Cortes() {
       keyboardDismissMode="on-drag"
       stickySectionHeadersEnabled
       ListHeaderComponent={encabezado}
-      contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, space.lg) + space.xl }}
+      contentContainerStyle={estilos.lista}
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} colors={[colors.text]} progressBackgroundColor={colors.surfaceAlt} />}
       renderSectionHeader={({ section }) => (
         <View style={[estilos.encabezadoDia, { backgroundColor: colors.surface, borderBottomColor: colors.text }]}>
@@ -130,9 +142,12 @@ export default function Cortes() {
       }
       ListFooterComponent={
         publicacion && secciones.length > 0 ? (
-          <T variant="caption" tone="muted" style={estilos.pie}>
-            Revisado {hace(new Date(publicacion.revisado))}.
-          </T>
+          <View>
+            <Separador sangria={false} />
+            <T variant="caption" tone="muted" style={estilos.pie}>
+              Revisado {hace(new Date(publicacion.revisado))} en la publicación de mantenimientos programados.
+            </T>
+          </View>
         ) : undefined
       }
     />
@@ -140,9 +155,20 @@ export default function Cortes() {
 }
 
 const estilos = StyleSheet.create({
-  cabecera: { paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: space.lg, gap: space.sm },
-  filaMunicipio: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  // Days separate more than rows: more space above and an ink rule, rows only a hairline.
+  lista: { paddingBottom: space.xl },
+  cabecera: { paddingHorizontal: space.lg, paddingTop: space.md, gap: space.md },
+  // Outlined field with its label sitting on the border, as Android's text fields do.
+  campo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: size.row,
+    borderWidth: size.hairline,
+    borderRadius: radius.control,
+    paddingLeft: space.lg,
+    paddingRight: space.md,
+  },
+  rotulo: { position: 'absolute', top: -space.sm - 1, left: space.md, paddingHorizontal: space.xs },
+  // Days separate more than rows: more space above and an ink rule; rows only a hairline.
   encabezadoDia: { flexDirection: 'row', alignItems: 'baseline', paddingHorizontal: space.lg, paddingTop: space.xl, paddingBottom: space.sm, borderBottomWidth: 1 },
   filaEsqueleto: { paddingHorizontal: space.lg, paddingVertical: space.md, gap: space.sm },
   mensaje: { padding: space.lg, gap: space.md },

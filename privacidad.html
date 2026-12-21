@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad de SinLuz</title>
+<style>
+  :root { color-scheme: light dark; --fondo: #F5F6F3; --texto: #16181B; --suave: #585E66; --linea: #D5D8D2; }
+  @media (prefers-color-scheme: dark) { :root { --fondo: #121416; --texto: #EDEEEB; --suave: #A3A9B0; --linea: #2C3135; } }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.6 system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--linea); }
+  p, li { margin: 0 0 12px; }
+  .fecha { color: var(--suave); margin-bottom: 24px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Política de privacidad de SinLuz</h1>
+  <p class="fecha">Vigente desde el 21 de diciembre de 2026.</p>
+
+  <p>SinLuz es una aplicación gratuita e independiente que avisa de los cortes de energía programados en municipios del Cauca, Colombia. No pertenece a la empresa de energía ni actúa en su nombre. Esta página explica qué datos usa la aplicación y para qué.</p>
+
+  <h2>Lo corto</h2>
+  <ul>
+    <li>No tienes que crear una cuenta. La aplicación no pide tu nombre, tu correo, tu número de teléfono ni tu ubicación.</li>
+    <li>No hay publicidad ni herramientas de analítica.</li>
+    <li>No vendemos ni compartimos datos con nadie.</li>
+  </ul>
+
+  <h2>Lo que se guarda en tu teléfono</h2>
+  <p>Los municipios y barrios que sigues, tus preferencias de avisos y una copia de la última programación de cortes se guardan solo en el almacenamiento de la aplicación en tu teléfono, para que funcione sin conexión. No salen de tu teléfono. Se borran al desinstalar la aplicación o al borrar sus datos desde los ajustes de Android.</p>
+
+  <h2>Avisos (notificaciones push)</h2>
+  <p>Para avisarte cuando programan, cambian o cancelan un corte, la aplicación usa Firebase Cloud Messaging, un servicio de Google. Para eso:</p>
+  <ul>
+    <li>Google asigna a la aplicación instalada en tu teléfono un identificador técnico (el token de Firebase) con el que puede entregarle mensajes.</li>
+    <li>La aplicación suscribe ese identificador a un "tema" por cada barrio que sigues, por ejemplo el de Belén en Santander de Quilichao. Así Google sabe a qué temas enviar cada aviso.</li>
+  </ul>
+  <p>Ese identificador no incluye tu nombre ni tu número, y nosotros no lo recibimos ni lo guardamos: los avisos se envían a temas, no a personas. Google trata estos datos según su <a href="https://policies.google.com/privacy">política de privacidad</a> y los <a href="https://firebase.google.com/support/privacy">términos de privacidad de Firebase</a>. Si dejas de seguir un barrio, la aplicación cancela la suscripción a su tema. Si desinstalas la aplicación, el identificador deja de ser válido.</p>
+  <p>Los recordatorios de un día y una hora antes se programan dentro de tu teléfono y no pasan por ningún servidor.</p>
+
+  <h2>Descarga de la programación</h2>
+  <p>La aplicación descarga la programación de cortes y el catálogo de barrios desde GitHub Pages, un servicio de GitHub. Como cualquier sitio web, GitHub puede registrar la dirección IP desde la que se hace la descarga, según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>. La aplicación no envía ningún otro dato en esas descargas.</p>
+
+  <h2>Permisos de Android</h2>
+  <ul>
+    <li><strong>Notificaciones:</strong> para mostrar los avisos y recordatorios. Puedes negarlo; la aplicación sigue mostrando los cortes.</li>
+    <li><strong>Internet y estado de la red:</strong> para descargar la programación y recibir avisos.</li>
+    <li><strong>Ejecutarse al iniciar el teléfono:</strong> para conservar los recordatorios programados después de reiniciarlo.</li>
+    <li><strong>Vibración:</strong> para los avisos.</li>
+  </ul>
+
+  <h2>Niños</h2>
+  <p>La aplicación no está dirigida a niños y no recoge datos de ninguna persona, sea cual sea su edad.</p>
+
+  <h2>Cambios</h2>
+  <p>Si esta política cambia, publicaremos la nueva versión en esta misma página con su fecha.</p>
+
+  <h2>Contacto</h2>
+  <p>Para preguntas sobre esta política, escribe en <a href="https://github.com/andresmrz/Sin-Luz/issues">github.com/andresmrz/Sin-Luz/issues</a>.</p>
+</main>
+</body>
+</html>

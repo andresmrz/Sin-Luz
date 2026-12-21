@@ -74,10 +74,9 @@ function Pantallas() {
         animation: 'default',
       }}
     >
-      <Stack.Screen name="index" options={{ title: 'Mi barrio' }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="corte/[id]" options={{ title: '' }} />
-      <Stack.Screen name="cortes" options={{ title: 'Cortes programados' }} />
-      <Stack.Screen name="ajustes" options={{ title: 'Ajustes' }} />
+      <Stack.Screen name="avisos" options={{ title: 'Cómo te avisamos' }} />
       <Stack.Screen name="bienvenida" options={{ headerShown: false }} />
       <Stack.Screen name="barrios" options={{ title: 'Tus barrios', presentation: 'modal' }} />
       <Stack.Screen name="municipio" options={{ title: 'Municipio', presentation: 'modal' }} />
