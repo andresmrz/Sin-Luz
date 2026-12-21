@@ -12,7 +12,7 @@ import { getModoPrueba, ModoPrueba, setModoPrueba } from '@/data/fuente';
 import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
 import { useCortes } from '@/state/cortes';
 import { Eleccion } from '@/data/types';
-import { Preferencias, usePreferencias } from '@/state/preferencias';
+import { conSectores, Preferencias, sectoresDe, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -29,14 +29,19 @@ export default function Ajustes() {
 
   useFocusEffect(useCallback(() => { estadoPermiso().then(setPermiso); }, []));
 
-  const quitar = (b: Eleccion) => {
+  // Removing the last place of a town also stops following the town; Undo brings both back.
+  const quitar = (m: Eleccion, b: Eleccion) => {
     if (prefs.sectores.length === 1) {
       setAviso({ mensaje: 'Necesitas al menos un barrio para recibir avisos.' });
       return;
     }
-    const antes = prefs.sectores;
-    actualizar({ sectores: antes.filter((x) => x.id !== b.id) });
-    setAviso({ mensaje: `Quitaste ${b.nombre}.`, deshacer: () => actualizar({ sectores: antes }) });
+    const antes = { municipios: prefs.municipios, sectores: prefs.sectores };
+    const quedan = sectoresDe(prefs, m.id).filter((x) => x.id !== b.id);
+    actualizar(conSectores(prefs, m, quedan));
+    setAviso({
+      mensaje: quedan.length === 0 ? `Quitaste ${b.nombre}. Ya no sigues ${m.nombre}.` : `Quitaste ${b.nombre}.`,
+      deshacer: () => actualizar(antes),
+    });
   };
 
   const interruptor = (clave: keyof Pick<Preferencias, 'avisosNuevos' | 'avisosCambios' | 'recordatorioDia' | 'recordatorioHora'>) => ({
@@ -54,22 +59,34 @@ export default function Ajustes() {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, space.lg) + space.xxxl }}>
-        <Seccion titulo="Tus barrios">
-          {prefs.sectores.map((b) => (
-            <View key={b.id}>
-              <View style={estilos.fila}>
-                <T variant="bodyLarge" style={{ flex: 1 }}>{b.nombre}</T>
-                <Pressable onPress={() => quitar(b)} accessibilityRole="button" accessibilityLabel={`Quitar ${b.nombre}`} hitSlop={space.sm} style={estilos.iconoBoton}>
-                  <MaterialIcons name="close" size={size.icon} color={colors.textMuted} />
-                </Pressable>
+        {prefs.municipios.map((m) => (
+          <Seccion key={m.id} titulo={`Tus barrios en ${m.nombre}`}>
+            {sectoresDe(prefs, m.id).map((b) => (
+              <View key={b.id}>
+                <View style={estilos.fila}>
+                  <T variant="bodyLarge" style={{ flex: 1 }}>{b.nombre}</T>
+                  <Pressable onPress={() => quitar(m, b)} accessibilityRole="button" accessibilityLabel={`Quitar ${b.nombre}`} hitSlop={space.sm} style={estilos.iconoBoton}>
+                    <MaterialIcons name="close" size={size.icon} color={colors.textMuted} />
+                  </Pressable>
+                </View>
+                <Separador />
               </View>
-              <Separador />
-            </View>
-          ))}
-          <FilaNavegar etiqueta="Agregar o cambiar barrios" onPress={() => router.push('/barrios')} />
-          <Separador />
-          <FilaNavegar etiqueta="Municipio" valor={prefs.municipio?.nombre ?? ''} onPress={() => router.push({ pathname: '/municipio', params: { para: 'ajustes' } })} />
-        </Seccion>
+            ))}
+            <FilaNavegar
+              etiqueta="Agregar o cambiar barrios"
+              onPress={() => router.push({ pathname: '/barrios', params: { municipio: m.id } })}
+            />
+          </Seccion>
+        ))}
+        <View style={estilos.seccion}>
+          <Separador sangria={false} />
+          <FilaNavegar
+            etiqueta="Agregar otro municipio"
+            valor="Con avisos y recordatorios, igual que los demás"
+            onPress={() => router.push({ pathname: '/municipio', params: { para: 'agregar' } })}
+          />
+          <Separador sangria={false} />
+        </View>
 
         <Seccion titulo="Avisos">
           {permiso !== 'concedido' ? (
@@ -120,7 +137,7 @@ export default function Ajustes() {
                 <Separador />
               </View>
             ))}
-            <FilaNavegar etiqueta="Volver a la bienvenida" onPress={() => { actualizar({ municipio: null, sectores: [] }); router.dismissTo('/'); }} />
+            <FilaNavegar etiqueta="Volver a la bienvenida" onPress={() => { actualizar({ municipios: [], sectores: [] }); router.dismissTo('/'); }} />
           </Seccion>
         ) : null}
       </ScrollView>

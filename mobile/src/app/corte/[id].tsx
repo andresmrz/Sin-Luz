@@ -7,28 +7,44 @@ import { BotonPrincipal, BotonTexto } from '@/components/Botones';
 import { Buscador } from '@/components/Buscador';
 import { Esqueleto } from '@/components/Esqueleto';
 import { FranjaDia } from '@/components/FranjaDia';
+import { Presionable } from '@/components/Presionable';
 import { Separador } from '@/components/Separador';
 import { T } from '@/components/T';
 import { compararNombres, contiene } from '@/lib/texto';
 import { diaRelativo, duracion, frase, hace, hora, horaPartes } from '@/lib/tiempo';
 import { afectaA, useCortes } from '@/state/cortes';
-import { usePreferencias } from '@/state/preferencias';
+import { conSectores, sectoresDe, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 
 export default function DetalleCorte() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const { estado, publicacion } = useCortes();
-  const { prefs } = usePreferencias();
+  const { prefs, actualizar } = usePreferencias();
   const corte = publicacion?.cortes.find((c) => c.id === id);
   const [consulta, setConsulta] = useState('');
-  const mios = useMemo(() => (corte ? afectaA(corte, prefs.municipio, prefs.sectores) : []), [corte, prefs.municipio, prefs.sectores]);
-  // The user's places first, then the rest in alphabetical order.
-  const sectores = useMemo(
-    () => [...new Set(corte?.sectores ?? [])].sort((a, b) => Number(mios.includes(b)) - Number(mios.includes(a)) || compararNombres(a, b)),
-    [corte, mios],
-  );
-  const visibles = sectores.filter((s) => contiene(s, consulta));
+  const mios = useMemo(() => (corte ? afectaA(corte, prefs.sectores) : []), [corte, prefs.sectores]);
+  // Each name once, with its catalog id when known. The user's places first, then alphabetical.
+  const sectores = useMemo(() => {
+    const vistos = new Map<string, string | null>();
+    corte?.sectores.forEach((nombre, i) => {
+      if (!vistos.has(nombre) || vistos.get(nombre) == null) vistos.set(nombre, corte.sectorIds[i] ?? null);
+    });
+    return [...vistos]
+      .map(([nombre, lugarId]) => ({ nombre, lugarId }))
+      .sort((a, b) => Number(mios.includes(b.nombre)) - Number(mios.includes(a.nombre)) || compararNombres(a.nombre, b.nombre));
+  }, [corte, mios]);
+  const visibles = sectores.filter((s) => contiene(s.nombre, consulta));
+
+  // Follow or stop following one place of this cut, from here, without going through Ajustes.
+  const alternar = (lugarId: string, nombre: string) => {
+    if (!corte) return;
+    const municipio = { id: corte.municipioId, nombre: corte.municipio };
+    const actuales = sectoresDe(prefs, municipio.id);
+    const sigue = actuales.some((s) => s.id === lugarId);
+    if (sigue && prefs.sectores.length === 1) return; // the last place stays: alerts need at least one
+    actualizar(conSectores(prefs, municipio, sigue ? actuales.filter((s) => s.id !== lugarId) : [...actuales, { id: lugarId, nombre }]));
+  };
 
   if (!corte) {
     if (estado === 'cargando') {
@@ -91,6 +107,11 @@ export default function DetalleCorte() {
         <T variant="bodyLarge" weight="600" style={estilos.tituloSeccion}>
           {sectores.length === 1 ? 'Sector afectado' : `${sectores.length} sectores afectados`}
         </T>
+        {mios.length === 0 && !cancelado ? (
+          <T variant="body" tone="muted" style={estilos.tituloSeccion}>
+            No sigues ninguno. Si vives o tienes familia en uno, síguelo para recibir avisos.
+          </T>
+        ) : null}
         {sectores.length > MIN_BUSCADOR ? (
           <View style={estilos.buscador}>
             <Buscador valor={consulta} onCambio={setConsulta} placeholder="Buscar en este corte" etiqueta="Buscar un sector en este corte" />
@@ -100,13 +121,22 @@ export default function DetalleCorte() {
           <T variant="bodyLarge" style={estilos.sinResultados}>Este corte no incluye “{consulta}”.</T>
         ) : null}
         {visibles.map((s, i) => {
-          const mio = mios.includes(s);
+          const mio = mios.includes(s.nombre);
+          const ultimo = mio && prefs.sectores.length === 1;
           return (
-            <View key={s}>
+            <View key={s.nombre}>
               {i > 0 ? <Separador /> : null}
-              <View style={estilos.filaSector} accessible accessibilityLabel={mio ? `${s}, tu barrio` : s}>
-                <T variant="bodyLarge" weight={mio ? '700' : '400'} style={{ flex: 1 }}>{s}</T>
-                {mio ? <T variant="body" tone="muted">Tu barrio</T> : null}
+              <View style={estilos.filaSector}>
+                <T variant="bodyLarge" weight={mio ? '700' : '400'} style={{ flex: 1 }}>{s.nombre}</T>
+                {s.lugarId && !ultimo ? (
+                  <BotonSeguir
+                    nombre={s.nombre}
+                    siguiendo={mio}
+                    onPress={() => alternar(s.lugarId as string, s.nombre)}
+                  />
+                ) : mio ? (
+                  <T variant="body" tone="muted">Tu barrio</T>
+                ) : null}
               </View>
             </View>
           );
@@ -131,6 +161,24 @@ export default function DetalleCorte() {
   );
 }
 
+/** Text toggle: "Seguir" underlined, "Siguiendo" plain once followed. Never amber text. */
+function BotonSeguir({ nombre, siguiendo, onPress }: { nombre: string; siguiendo: boolean; onPress: () => void }) {
+  return (
+    <Presionable
+      onPress={onPress}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: siguiendo }}
+      accessibilityLabel={`Seguir ${nombre}`}
+      accessibilityHint={siguiendo ? 'Dejas de recibir avisos de este barrio' : 'Recibes avisos y recordatorios de este barrio'}
+      style={estilos.seguir}
+    >
+      <T variant="body" weight="600" style={siguiendo ? undefined : estilos.subrayado}>
+        {siguiendo ? 'Siguiendo' : 'Seguir'}
+      </T>
+    </Presionable>
+  );
+}
+
 /** Above this many sectors the list gets its own search. */
 const MIN_BUSCADOR = 8;
 
@@ -144,5 +192,7 @@ const estilos = StyleSheet.create({
   buscador: { paddingHorizontal: space.lg, paddingVertical: space.sm },
   sinResultados: { paddingHorizontal: space.lg, paddingVertical: space.md },
   tituloSeccion: { paddingHorizontal: space.lg, marginBottom: space.xs },
-  filaSector: { flexDirection: 'row', alignItems: 'center', minHeight: size.row, paddingHorizontal: space.lg, gap: space.md },
+  filaSector: { flexDirection: 'row', alignItems: 'center', minHeight: size.row, paddingLeft: space.lg, paddingRight: space.xs, gap: space.md },
+  seguir: { minHeight: size.touch, minWidth: size.touch, justifyContent: 'center', paddingHorizontal: space.md },
+  subrayado: { textDecorationLine: 'underline' },
 });

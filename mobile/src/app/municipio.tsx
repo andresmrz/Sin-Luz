@@ -7,27 +7,28 @@ import { space } from '@/theme/tokens';
 
 /**
  * Single-choice municipality picker.
- * para=cortes: changes only the list being browsed.
- * para=ajustes: continues to the neighborhood picker; nothing is saved until "Guardar barrios".
+ * para=cortes: changes only the list being browsed (read-only, no alerts).
+ * para=mirar: same, opened from Mi barrio, so it continues to the list.
+ * para=agregar: continues to the neighborhood picker of that town; nothing is saved until "Guardar barrios".
  */
 export default function ElegirMunicipio() {
-  const { para } = useLocalSearchParams<{ para?: string }>();
+  const { para } = useLocalSearchParams<{ para?: 'cortes' | 'mirar' | 'agregar' }>();
   const { prefs } = usePreferencias();
   const lista = useMunicipioLista();
-  const actual = (para === 'cortes' ? (lista ?? prefs.municipio) : prefs.municipio)?.id ?? null;
+  const actual = para === 'cortes' ? (lista ?? prefs.municipios[0])?.id ?? null : null;
 
   return (
     <View style={{ flex: 1, paddingTop: space.sm }}>
       <ListaMunicipios
         actual={actual}
         onElegir={(m) => {
-          if (para === 'ajustes') {
-            if (m.id === prefs.municipio?.id) router.back();
-            else router.replace({ pathname: '/barrios', params: { municipio: m.id } });
+          if (para === 'agregar') {
+            router.replace({ pathname: '/barrios', params: { municipio: m.id } });
             return;
           }
           setMunicipioLista({ id: m.id, nombre: m.nombre });
-          router.back();
+          if (para === 'mirar') router.replace('/cortes');
+          else router.back();
         }}
       />
     </View>

@@ -15,7 +15,8 @@ import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
 import { listaCompleta, listaCorta } from '@/lib/texto';
 import { diaTitulo, duracion, fechaTitulo, frase, hace, hora, horaPartes } from '@/lib/tiempo';
 import { afectaA, useCortes, vigentes } from '@/state/cortes';
-import { nombres, usePreferencias } from '@/state/preferencias';
+import { setMunicipioLista } from '@/state/filtro';
+import { nombres, sectoresDe, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -32,18 +33,27 @@ export default function MiBarrio() {
     }, []),
   );
 
-  const { proximo, otros, totalMunicipio } = useMemo(() => {
+  const varios = prefs.municipios.length > 1;
+  const { proximo, otros, totales } = useMemo(() => {
     const lista = publicacion ? vigentes(publicacion.cortes) : [];
     const mios = lista
-      .map((corte) => ({ corte, mios: afectaA(corte, prefs.municipio, prefs.sectores) }))
+      .map((corte) => ({ corte, mios: afectaA(corte, prefs.sectores) }))
       .filter((x) => x.mios.length > 0);
     const primero = mios.find((x) => x.corte.estado !== 'cancelado') ?? null;
-    return {
-      proximo: primero,
-      otros: mios.filter((x) => x !== primero),
-      totalMunicipio: lista.filter((c) => c.municipioId === prefs.municipio?.id && c.estado !== 'cancelado').length,
-    };
-  }, [publicacion, prefs.municipio, prefs.sectores]);
+    const totales = new Map<string, number>();
+    for (const c of lista) if (c.estado !== 'cancelado') totales.set(c.municipioId, (totales.get(c.municipioId) ?? 0) + 1);
+    return { proximo: primero, otros: mios.filter((x) => x !== primero), totales };
+  }, [publicacion, prefs.sectores]);
+
+  // "Centro y Bolívar, Popayán" with one town; "Centro y Bolívar en Popayán. La Plaza en Timbío." with several.
+  const resumen = varios
+    ? prefs.municipios.map((m) => `${listaCorta(nombres(sectoresDe(prefs, m.id)))} en ${m.nombre}.`).join(' ')
+    : `${listaCorta(nombres(prefs.sectores))}, ${prefs.municipios[0]?.nombre ?? ''}`;
+
+  const verCortes = (m: { id: string; nombre: string }) => {
+    setMunicipioLista(m);
+    router.push('/cortes');
+  };
 
   if (prefs.sectores.length === 0) return <Redirect href="/bienvenida" />;
 
@@ -88,7 +98,7 @@ export default function MiBarrio() {
 
         <View style={estilos.contenido}>
           <T variant="body" tone="muted">
-            {listaCorta(nombres(prefs.sectores))}, {prefs.municipio?.nombre}
+            {resumen}
           </T>
 
           {estado === 'cargando' && !publicacion ? (
@@ -96,7 +106,7 @@ export default function MiBarrio() {
           ) : estado === 'error' && !publicacion ? (
             <ModuloError onReintentar={refrescar} cargando={refrescando} />
           ) : proximo ? (
-            <ModuloProximo corte={proximo.corte} mios={proximo.mios} />
+            <ModuloProximo corte={proximo.corte} mios={proximo.mios} conMunicipio={varios} />
           ) : (
             <ModuloSinCortes />
           )}
@@ -109,8 +119,8 @@ export default function MiBarrio() {
             </T>
             {otros.map(({ corte, mios }, i) => (
               <View key={corte.id}>
-                {i > 0 ? <Separador /> : null}
-                <FilaCorte corte={corte} mios={mios} conFecha />
+                {i > 0 ? <Separador sangria={false} /> : null}
+                <FilaCorte corte={corte} mios={mios} conFecha conMunicipio={varios} />
               </View>
             ))}
           </View>
@@ -120,15 +130,24 @@ export default function MiBarrio() {
           <>
             <View style={estilos.seccion}>
               <Separador sangria={false} />
-              <Presionable onPress={() => router.push('/cortes')} style={estilos.filaEnlace} accessibilityHint="Abre la lista de cortes del municipio">
-                <View style={{ flex: 1 }}>
-                  <T variant="bodyLarge">Todos los cortes de {prefs.municipio?.nombre}</T>
-                  <T variant="body" tone="muted">
-                    {totalMunicipio === 0 ? 'Ninguno programado' : totalMunicipio === 1 ? '1 programado' : `${totalMunicipio} programados`}
-                  </T>
-                </View>
-                <MaterialIcons name="chevron-right" size={size.icon} color={colors.textMuted} />
-              </Presionable>
+              {prefs.municipios.map((m) => {
+                const total = totales.get(m.id) ?? 0;
+                return (
+                  <View key={m.id}>
+                    <FilaEnlace
+                      titulo={`Todos los cortes de ${m.nombre}`}
+                      detalle={total === 0 ? 'Ninguno programado' : total === 1 ? '1 programado' : `${total} programados`}
+                      onPress={() => verCortes(m)}
+                    />
+                    <Separador />
+                  </View>
+                );
+              })}
+              <FilaEnlace
+                titulo="Mirar otro municipio"
+                detalle="Solo para ver, sin avisos"
+                onPress={() => router.push({ pathname: '/municipio', params: { para: 'mirar' } })}
+              />
               <Separador sangria={false} />
             </View>
             <T variant="caption" tone="muted" style={estilos.fuente}>
@@ -141,7 +160,20 @@ export default function MiBarrio() {
   );
 }
 
-function ModuloProximo({ corte, mios }: { corte: Corte; mios: string[] }) {
+function FilaEnlace({ titulo, detalle, onPress }: { titulo: string; detalle: string; onPress: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <Presionable onPress={onPress} style={estilos.filaEnlace} accessibilityRole="link">
+      <View style={{ flex: 1 }}>
+        <T variant="bodyLarge">{titulo}</T>
+        <T variant="body" tone="muted">{detalle}</T>
+      </View>
+      <MaterialIcons name="chevron-right" size={size.icon} color={colors.textMuted} />
+    </Presionable>
+  );
+}
+
+function ModuloProximo({ corte, mios, conMunicipio }: { corte: Corte; mios: string[]; conMunicipio: boolean }) {
   const inicio = new Date(corte.inicio);
   const fin = new Date(corte.fin);
   const ahora = new Date();
@@ -181,6 +213,7 @@ function ModuloProximo({ corte, mios }: { corte: Corte; mios: string[] }) {
 
       <T variant="bodyLarge">
         En {listaCompleta(mios)}
+        {conMunicipio ? `, ${corte.municipio}` : ''}
         <T variant="bodyLarge" tone="muted">
           {otrosSectores > 0 ? ` y ${otrosSectores === 1 ? 'otro sector' : `${otrosSectores} sectores más`}` : ''}.
         </T>

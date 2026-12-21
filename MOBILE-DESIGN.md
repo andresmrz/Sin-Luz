@@ -1,6 +1,6 @@
 ---
 version: 2
-updated: 2026-12-12
+updated: 2026-12-21
 stack: expo
 platforms:
   ios: best-effort
@@ -173,7 +173,7 @@ El inicio y el fin exactos siempre están escritos junto a la franja, sin depend
 
 ## Signature
 
-La franja de 24 h en **Mi barrio** y en **Detalle del corte**, apoyada por el horario grande en Archivo y, en el detalle, por la animación de "apagado". En las filas de las listas aparece solo una versión mínima de 4 dp de alto, sin marcas de hora. En el estado vacío de Mi barrio la franja aparece completa en ámbar: "con luz todo el día".
+La franja de 24 h en **Mi barrio** y en **Detalle del corte**, apoyada por el horario grande en Archivo y, en el detalle, por la animación de "apagado". En las filas de las listas aparece solo una versión mínima de 4 dp de alto, sin marcas de hora, justo debajo del horario y con la pista en `surface-alt` (nunca en `hairline`, para que no se confunda con el separador). En el estado vacío de Mi barrio la franja aparece completa en ámbar: "con luz todo el día".
 
 ## Chrome
 
@@ -202,14 +202,14 @@ tabs (0): no tabs. Two destinations (Mi barrio, Cortes) plus settings: one stack
 routes:
   index                     stack root (Mi barrio)   → push corte/[id] · push cortes · push ajustes
   corte/[id]                push                     (deep link target of every notification)
-  cortes                    push                     → push corte/[id] · present municipio
-  ajustes                   push                     → present barrios · present municipio · opens source URL
+  cortes                    push                     → push corte/[id] · present municipio · present barrios ("Seguir barrios" en un municipio que no sigues)
+  ajustes                   push                     → present barrios (por municipio) · present municipio (agregar) · opens source URL
   bienvenida/index          full-screen group step 1 (municipio)
   bienvenida/barrios        full-screen group step 2 (barrios + permiso)
-  barrios                   modal (edit neighborhoods; saves on Guardar, back discards with no changes lost silently: confirm if dirty)
-  municipio                 modal (single choice list; selecting closes it)
+  barrios?municipio=        modal (barrios de UN municipio; si no lo sigues, lo agrega al guardar; confirm if dirty)
+  municipio?para=           modal (single choice; cortes: cambia la lista · mirar: abre cortes · agregar: sigue a barrios)
   +not-found                explains and offers "Ir a Mi barrio"
-entry points: cortes ← "Ver todos los cortes de <municipio>" (Mi barrio) · ajustes ← gear icon in header (Mi barrio)
+entry points: cortes ← "Todos los cortes de <municipio>" (una fila por municipio seguido) y "Mirar otro municipio" (Mi barrio) · ajustes ← gear icon in header (Mi barrio)
 sheets: none
 modals: barrios (confirm discard if dirty), municipio (no draft)
 full-screen groups: bienvenida (shown until a neighborhood is saved; no tab bar, back allowed between steps)
@@ -248,6 +248,14 @@ Sameness check: 4 archetypes in 8 screens; List covers 3 of 8; Mi barrio (dashbo
 - Ningún texto en ámbar. Ningún color sin palabra que lo acompañe (cambiado, cancelado).
 - Primer vistazo de Mi barrio: horario, franja, fecha y barrio visibles sin desplazarse.
 
+## Varios municipios y solo mirar (2026-12-21)
+
+- El usuario sigue uno o varios municipios, cada uno con sus barrios. Todos reciben avisos y recordatorios por igual; no hay municipio "principal".
+- Mi barrio resume "Centro y Bolívar en Popayán. La Plaza en Timbío.", muestra el próximo corte de cualquiera y, con más de un municipio, nombra el municipio en el módulo y en las filas ("Jueves 24 de dic. en Timbío").
+- Mirar sin seguir: la lista de Cortes de un municipio que no sigues dice "Solo para mirar. No recibes avisos de <municipio>." con el botón de texto "Seguir barrios". El detalle de un corte ofrece "Seguir" en cada sector del catálogo; si no sigues ninguno lo explica en una línea.
+- Filas de corte: horario a 20 (title, Archivo), franja mínima debajo del horario, sectores al final, 16 dp arriba y abajo, separador de borde a borde. Los días se separan más que las filas: 24 dp arriba, título a 16 en negrita con el número de cortes y una regla de tinta debajo.
+- Mockup: https://claude.ai/artifact/CScreJPfDxi8ngeC1RSEWX
+
 ## Rule exceptions
 
 - `Breaking "accent never as text" because the Undo action needs to stand out inside the ink snackbar`: ámbar sobre tinta tiene 9.8:1 de contraste; solo se permite sobre fondo tinta, nunca sobre la superficie clara.
@@ -255,4 +263,5 @@ Sameness check: 4 archetypes in 8 screens; List covers 3 of 8; Mi barrio (dashbo
 ## Change log
 
 - 2026-12-12: creado por taste-mobile-app-skill (schema 2), dirección B "Franja del día" elegida por el usuario.
+- 2026-12-21: varios municipios por usuario, mirar otros municipios sin seguirlos, "Seguir" en el detalle y filas de corte con separación más clara (la franja mínima y el separador ya no comparten color ni posición).
 - 2026-12-12: tras la revisión en emulador: título de Mi barrio dividido en fecha atenuada + "Mañana se va la luz"; la franja mínima usa el color de texto para el bloque (legible en oscuro); el ejemplo de la bienvenida oculta la marca "ahora"; se quita la interacción de tocar la franja (la información ya está escrita).

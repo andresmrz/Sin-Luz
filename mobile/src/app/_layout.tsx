@@ -113,7 +113,7 @@ function useRecordatorios() {
     if (!publicacion) return;
     recordatoriosPara(publicacion, prefs);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the fields that change reminders
-  }, [publicacion, prefs.municipio, prefs.sectores, prefs.recordatorioDia, prefs.recordatorioHora]);
+  }, [publicacion, prefs.sectores, prefs.recordatorioDia, prefs.recordatorioHora]);
 }
 
 const abrirCorte = (datos: DatosAviso | undefined) => {
@@ -171,13 +171,11 @@ function useNombresAlDia() {
   const { prefs, actualizar } = usePreferencias();
   const { municipio, lugar, estado } = useLugares();
   useEffect(() => {
-    if (estado !== 'listo' || !prefs.municipio) return;
-    const m = municipio(prefs.municipio.id);
-    const sectores = prefs.sectores.map((s) => ({ id: s.id, nombre: lugar(s.id)?.nombre ?? s.nombre }));
-    const cambioMunicipio = !!m && m.nombre !== prefs.municipio.nombre;
+    if (estado !== 'listo' || prefs.municipios.length === 0) return;
+    const municipios = prefs.municipios.map((m) => ({ id: m.id, nombre: municipio(m.id)?.nombre ?? m.nombre }));
+    const sectores = prefs.sectores.map((s) => ({ ...s, nombre: lugar(s.id)?.nombre ?? s.nombre }));
+    const cambioMunicipios = municipios.some((m, i) => m.nombre !== prefs.municipios[i].nombre);
     const cambioSectores = sectores.some((s, i) => s.nombre !== prefs.sectores[i].nombre);
-    if (cambioMunicipio || cambioSectores) {
-      actualizar({ municipio: m ? { id: m.id, nombre: m.nombre } : prefs.municipio, sectores });
-    }
-  }, [estado, municipio, lugar, prefs.municipio, prefs.sectores, actualizar]);
+    if (cambioMunicipios || cambioSectores) actualizar({ municipios, sectores });
+  }, [estado, municipio, lugar, prefs.municipios, prefs.sectores, actualizar]);
 }

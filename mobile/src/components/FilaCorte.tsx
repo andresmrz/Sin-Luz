@@ -8,17 +8,22 @@ import { FranjaDia } from './FranjaDia';
 import { Presionable } from './Presionable';
 import { T } from './T';
 
-type Props = { corte: Corte; mios: string[]; conFecha?: boolean };
+type Props = { corte: Corte; mios: string[]; conFecha?: boolean; conMunicipio?: boolean };
 
-/** Timetable row: time first (tabular), sectors second, the 4 dp ruler last. No card, no icon. */
-export function FilaCorte({ corte, mios, conFecha = false }: Props) {
+/**
+ * Timetable row: the time window (title size, tabular), the 4 dp ruler right under it so it
+ * reads as part of the time and never as the row's border, then the sectors. No card, no icon.
+ */
+export function FilaCorte({ corte, mios, conFecha = false, conMunicipio = false }: Props) {
   const inicio = new Date(corte.inicio);
   const fin = new Date(corte.fin);
   const cancelado = corte.estado === 'cancelado';
   const estado = cancelado ? 'Cancelado' : corte.estado === 'modificado' ? 'Horario modificado' : null;
 
+  const cuando = [conFecha ? diaCorto(inicio) : null, conMunicipio ? corte.municipio : null].filter(Boolean).join(' en ');
+
   const a11y = [
-    conFecha ? diaCorto(inicio) : null,
+    cuando || null,
     cancelado ? `Cancelado: era de ${rango(inicio, fin)}` : `Sin luz de ${rango(inicio, fin)}`,
     estado && !cancelado ? estado : null,
     mios.length ? 'Incluye tu barrio' : null,
@@ -32,16 +37,16 @@ export function FilaCorte({ corte, mios, conFecha = false }: Props) {
       accessibilityHint="Abre el detalle del corte"
       style={estilos.fila}
     >
-      {conFecha ? (
+      {cuando ? (
         <T variant="body" weight="600" tone="muted">
-          {diaCorto(inicio)}
+          {cuando}
         </T>
       ) : null}
       <View style={estilos.cabecera}>
         <T
-          variant="bodyLarge"
+          variant="title"
           numeral
-          style={cancelado ? estilos.tachado : undefined}
+          style={[estilos.hora, cancelado ? estilos.tachado : undefined]}
           tone={cancelado ? 'muted' : 'default'}
         >
           {rango(inicio, fin)}
@@ -52,21 +57,19 @@ export function FilaCorte({ corte, mios, conFecha = false }: Props) {
           </T>
         ) : null}
       </View>
+      <FranjaDia inicio={inicio} fin={fin} variante="minima" cancelado={cancelado} />
       <T variant="body" tone="muted" numberOfLines={2}>
         {mios.length ? <T variant="body" weight="700">{listaCompleta(mios)}</T> : null}
         {mios.length && corte.sectores.length > mios.length ? ', ' : null}
         {listaCompleta(corte.sectores.filter((s) => !mios.includes(s)))}
       </T>
-      <View style={estilos.franja}>
-        <FranjaDia inicio={inicio} fin={fin} variante="minima" cancelado={cancelado} />
-      </View>
     </Presionable>
   );
 }
 
 const estilos = StyleSheet.create({
-  fila: { paddingHorizontal: space.lg, paddingVertical: space.md, gap: space.xs, minHeight: size.row },
+  fila: { paddingHorizontal: space.lg, paddingVertical: space.lg, gap: space.sm, minHeight: size.row },
   cabecera: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: space.sm },
+  hora: { flexShrink: 1 },
   tachado: { textDecorationLine: 'line-through' },
-  franja: { marginTop: space.sm },
 });

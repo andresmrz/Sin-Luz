@@ -9,7 +9,7 @@ import { T } from '@/components/T';
 import { Eleccion } from '@/data/types';
 import { pedirPermiso } from '@/lib/avisos';
 import { useLugares } from '@/state/lugares';
-import { usePreferencias } from '@/state/preferencias';
+import { conSectores, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -18,7 +18,7 @@ export default function BienvenidaBarrios() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { municipio: municipioId } = useLocalSearchParams<{ municipio: string }>();
-  const { actualizar } = usePreferencias();
+  const { prefs, actualizar } = usePreferencias();
   const mun = useLugares().municipio(municipioId);
   const [seleccion, setSeleccion] = useState<Eleccion[]>([]);
   const [guardando, setGuardando] = useState(false);
@@ -27,7 +27,7 @@ export default function BienvenidaBarrios() {
     setGuardando(true);
     const concedido = await pedirPermiso();
     if (concedido) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    if (mun) actualizar({ municipio: { id: mun.id, nombre: mun.nombre }, sectores: seleccion });
+    if (mun) actualizar(conSectores(prefs, { id: mun.id, nombre: mun.nombre }, seleccion));
     router.dismissTo('/');
   };
 
