@@ -33,4 +33,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/SinLuzAdmin.exe --title "Panel SinLuz ${{ github.ref_name }}" --notes "Descarga SinLuzAdmin.exe y ábrelo. Windows puede advertir que el programa no está firmado."
+        run: gh release create "${{ github.ref_name }}" dist/SinLuzAdmin.exe --latest=false --title "Panel SinLuz ${{ github.ref_name }}" --notes "Descarga SinLuzAdmin.exe y ábrelo. Windows puede advertir que el programa no está firmado."
