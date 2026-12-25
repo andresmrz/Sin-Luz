@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
+import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useMemo, useState } from 'react';
 import { Image, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { BotonPrincipal, BotonTexto } from '@/components/Botones';
@@ -13,6 +14,7 @@ import { Separador } from '@/components/Separador';
 import { T } from '@/components/T';
 import { Corte } from '@/data/types';
 import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
+import { AVISO_CORTO, EMPRESA, FUENTE_URL, FUENTE_VISIBLE } from '@/lib/legal';
 import { listaCompleta } from '@/lib/texto';
 import { diaTitulo, duracion, fechaTitulo, frase, hace, hora, horaPartes } from '@/lib/tiempo';
 import { afectaA, useCortes, vigentes } from '@/state/cortes';
@@ -145,9 +147,12 @@ export default function Inicio() {
         ) : null}
 
         {publicacion ? (
-          <T variant="caption" tone="muted" style={estilos.fuente}>
-            Revisado {hace(new Date(publicacion.revisado))} en la publicación de mantenimientos programados de la electrificadora. SinLuz es una app independiente.
-          </T>
+          <View style={estilos.fuente}>
+            <T variant="caption" tone="muted">
+              Revisado {hace(new Date(publicacion.revisado))} en la publicación oficial de mantenimientos programados de la {EMPRESA}: {FUENTE_VISIBLE}. {AVISO_CORTO}
+            </T>
+            <BotonTexto etiqueta="Ver la fuente oficial" icono="open-in-new" onPress={() => WebBrowser.openBrowserAsync(FUENTE_URL)} />
+          </View>
         ) : null}
       </ScrollView>
     </>
@@ -270,7 +275,7 @@ const estilos = StyleSheet.create({
   franja: { marginTop: space.xl, marginBottom: space.xs },
   encabezado: { flexDirection: 'row', alignItems: 'baseline', paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.xs, borderTopWidth: size.hairline },
   nada: { paddingHorizontal: space.lg, paddingVertical: space.md },
-  fuente: { paddingHorizontal: space.lg, marginTop: space.xl },
+  fuente: { paddingHorizontal: space.lg, marginTop: space.xl, alignItems: 'flex-start', gap: space.xs },
   filaAviso: {
     flexDirection: 'row',
     alignItems: 'center',

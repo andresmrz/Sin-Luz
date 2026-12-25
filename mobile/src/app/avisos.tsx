@@ -9,12 +9,12 @@ import { Separador } from '@/components/Separador';
 import { T } from '@/components/T';
 import { getModoPrueba, ModoPrueba, setModoPrueba } from '@/data/fuente';
 import { EstadoPermiso, estadoPermiso, pedirPermiso } from '@/lib/avisos';
+import { AVISO_COMPLETO, FUENTE_URL, FUENTE_VISIBLE } from '@/lib/legal';
 import { useCortes } from '@/state/cortes';
 import { Preferencias, usePreferencias } from '@/state/preferencias';
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-const FUENTE = 'https://www.ceoesp.com.co/mantenimientos-programados';
 const PRIVACIDAD = 'https://andresmrz.github.io/Sin-Luz/privacidad.html';
 
 /** Cómo te avisamos: which alerts and reminders arrive, and where the data comes from. */
@@ -64,14 +64,21 @@ export default function Avisos() {
           <FilaInterruptor etiqueta="Una hora antes" {...interruptor('recordatorioHora')} />
         </Seccion>
 
-        <Seccion titulo="Datos">
-          <FilaNavegar etiqueta="Publicación original" valor="Mantenimientos programados de la electrificadora" onPress={() => WebBrowser.openBrowserAsync(FUENTE)} externo />
+        <Seccion titulo="Fuente de los datos y aviso">
+          <View style={[estilos.fila, estilos.filaTexto]}>
+            <T variant="body" weight="600">No es una app del gobierno</T>
+          </View>
+          <View style={[estilos.fila, estilos.filaTextoSigue]}>
+            <T variant="body" tone="muted">{AVISO_COMPLETO}</T>
+          </View>
+          <Separador />
+          <FilaNavegar etiqueta="Fuente oficial: mantenimientos programados" valor={FUENTE_VISIBLE} onPress={() => WebBrowser.openBrowserAsync(FUENTE_URL)} externo />
           <Separador />
           <FilaNavegar etiqueta="Política de privacidad" onPress={() => WebBrowser.openBrowserAsync(PRIVACIDAD)} externo />
           <Separador />
           <View style={[estilos.fila, estilos.filaTexto]}>
             <T variant="body" tone="muted">
-              SinLuz es una app independiente y gratuita. No pertenece a la electrificadora. Toma los datos de su programación semanal de mantenimientos y no guarda datos tuyos. Para avisarte, el servicio de notificaciones de Google sabe qué barrios sigue este teléfono, sin tu nombre ni tu número.
+              SinLuz no guarda datos tuyos. Para avisarte, el servicio de notificaciones de Google sabe qué barrios sigue este teléfono, sin tu nombre ni tu número.
             </T>
           </View>
         </Seccion>
@@ -142,4 +149,5 @@ const estilos = StyleSheet.create({
   tituloSeccion: { paddingHorizontal: space.lg, marginBottom: space.xs },
   fila: { flexDirection: 'row', alignItems: 'center', minHeight: size.row, paddingHorizontal: space.lg, paddingVertical: space.sm, gap: space.md },
   filaTexto: { paddingVertical: space.md },
+  filaTextoSigue: { paddingTop: 0, paddingBottom: space.md },
 });
