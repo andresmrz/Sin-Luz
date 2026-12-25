@@ -1,5 +1,5 @@
 {
- "revisado": "2026-12-25T10:29:22-05:00",
+ "revisado": "2026-12-25T10:29:45-05:00",
  "cortes": [
   {
    "id": "2026-2762_2026-12-27T0600_miranda",
@@ -847,7 +847,7 @@
     "cajibio__vereda__la_floresta",
     "cajibio__vereda__campoalegre",
     "cajibio__vereda__fundadores",
-    null,
+    "cajibio__vereda__tropical_tumaco",
     "cajibio__vereda__la_florida",
     "cajibio__vereda__san_gabriel",
     "cajibio__vereda__casas_blancas",
@@ -879,7 +879,7 @@
    "consignacion": "2026-3058",
    "municipioId": "popayan",
    "sectorIds": [
-    null
+    "popayan__vereda__ciudad_verde"
    ]
   },
   {
