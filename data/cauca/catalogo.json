@@ -2,7 +2,7 @@
  "version": 1,
  "region": "cauca",
  "nombre": "Cauca",
- "actualizado": "2026-12-25T10:29:19-05:00",
+ "actualizado": "2026-12-25T10:29:42-05:00",
  "municipios": [
   {
    "id": "almaguer",
@@ -13703,6 +13703,15 @@
      "activo": true,
      "alias": [
       "Tropical Tuma"
+     ]
+    },
+    {
+     "id": "cajibio__vereda__tropical_tumaco",
+     "nombre": "Tropical Tumaco",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Tropical Tumaco"
      ]
     },
     {
@@ -52731,6 +52740,15 @@
      "activo": true,
      "alias": [
       "Chupadero"
+     ]
+    },
+    {
+     "id": "popayan__vereda__ciudad_verde",
+     "nombre": "Ciudad Verde",
+     "tipo": "vereda",
+     "activo": true,
+     "alias": [
+      "Ciudad Verde"
      ]
     },
     {
