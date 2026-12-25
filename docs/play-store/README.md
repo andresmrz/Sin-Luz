@@ -30,28 +30,32 @@ La contraseña del almacén nunca va en el repositorio ni en este documento.
 **Nombre de la app** (máx. 30): `SinLuz: cortes de luz Cauca`
 
 **Descripción breve** (máx. 80):
-`Te avisa de los cortes de luz programados en tu barrio, en el Cauca.`
+`Avisos de cortes de luz programados en el Cauca. App independiente, no oficial.`
 
-**Descripción completa** (máx. 4000):
+**Descripción completa** (máx. 4000). Google rechazó dos veces la ficha por "Afirmaciones engañosas: falta el enlace a la fuente de la información del gobierno". Por eso el aviso de que no es del gobierno va primero y la fuente oficial va con su enlace completo. Desde la versión 1.1.1, la app muestra lo mismo en la bienvenida, al pie de Inicio y en "Cómo te avisamos".
 
 ```
-SinLuz te avisa antes de que se vaya la luz en tu barrio o vereda.
+AVISO IMPORTANTE: SinLuz NO es una app del gobierno. Es una app independiente hecha por un desarrollador particular. No representa a ninguna entidad del gobierno ni a la empresa de energía, y no está afiliada ni autorizada por ellas.
 
-La empresa de energía publica cada semana los mantenimientos programados del Cauca. SinLuz los revisa por ti, te muestra cuándo y a qué hora se va la luz y te lo recuerda un día antes y una hora antes.
+FUENTE OFICIAL DE LOS DATOS
+La información de los cortes programados viene de la publicación oficial de mantenimientos programados de la Compañía Energética de Occidente (CEO), la empresa de servicios públicos que presta el servicio de energía en el Cauca:
+https://www.ceoesp.com.co/mantenimientos-programados
+Cada corte en la app tiene un botón que abre esa publicación original. Los horarios los define la empresa y pueden cambiar.
 
-QUÉ PUEDES HACER
-• Ver el próximo corte de tus barrios en grande: el día, la hora a la que se va la luz y cuándo vuelve, con una franja del día para entenderlo de un vistazo.
-• Seguir barrios de varios municipios: el tuyo, el de tu familia o el de tu trabajo. Todos te avisan igual.
-• Mirar los cortes de cualquier municipio sin seguirlo, solo para consultar.
+QUÉ HACE SINLUZ
+SinLuz te avisa antes de que se vaya la luz en tu barrio o vereda. Revisa por ti la programación semanal publicada, te muestra cuándo y a qué hora se va la luz y te lo recuerda un día antes y una hora antes.
+
+• Ver el próximo corte de tus barrios en grande: el día, la hora a la que se va la luz y cuándo vuelve.
+• Seguir barrios de varios municipios: el tuyo, el de tu familia o el de tu trabajo.
+• Mirar los cortes de cualquier municipio sin seguirlo.
 • Buscar tu barrio o vereda dentro de un corte con muchos sectores.
 • Recibir un aviso cuando programan un corte nuevo, cuando cambian el horario o cuando lo cancelan.
 • Consultar la última programación sin conexión.
 
 SIN CUENTAS NI PUBLICIDAD
-No tienes que registrarte. SinLuz no pide tu nombre, tu número ni tu ubicación, y no tiene anuncios. Tus barrios se guardan solo en tu teléfono.
+No tienes que registrarte. SinLuz no pide tu nombre, tu número ni tu ubicación, y no tiene anuncios.
 
-APLICACIÓN INDEPENDIENTE
-SinLuz es gratuita e independiente. No pertenece a la empresa de energía ni habla en su nombre. Los horarios los define la empresa y pueden cambiar; cada corte enlaza a la publicación original.
+Ante cualquier duda sobre un corte, consulta siempre la publicación oficial de la empresa de energía.
 ```
 
 **Imágenes:**
@@ -60,7 +64,7 @@ SinLuz es gratuita e independiente. No pertenece a la empresa de energía ni hab
 |---|---|
 | Ícono de la app (512 × 512) | `icono-512.png` |
 | Gráfico destacado (1024 × 500) | `grafico-destacado-1024x500.png` |
-| Capturas de teléfono (de 2 a 8) | `capturas/1-inicio.png` a `capturas/5-oscuro.png`, en ese orden |
+| Capturas de teléfono (de 2 a 8, 9:16) | `capturas/1-inicio.png` a `capturas/5-oscuro.png` (1080 × 1920), en ese orden |
 
 **Categoría:** Herramientas. **Etiquetas sugeridas:** Servicios públicos, Notificaciones.
 
