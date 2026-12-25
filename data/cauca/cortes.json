@@ -1,162 +1,6 @@
 {
- "revisado": "2026-12-21T07:11:42-05:00",
+ "revisado": "2026-12-25T10:28:56-05:00",
  "cortes": [
-  {
-   "id": "2026-3014_2026-12-21T0800_cajibio",
-   "region": "cauca",
-   "municipio": "Cajibío",
-   "sectores": [
-    "Campoalegre",
-    "La Pedregosa",
-    "La Cohetera"
-   ],
-   "barrios": [],
-   "veredas": [
-    "Campoalegre",
-    "La Pedregosa",
-    "La Cohetera"
-   ],
-   "inicio": "2026-12-21T08:00:00-05:00",
-   "fin": "2026-12-21T10:00:00-05:00",
-   "motivo": "Mantenimiento programado",
-   "estado": "programado",
-   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
-   "consignacion": "2026-3014",
-   "municipioId": "cajibio",
-   "sectorIds": [
-    "cajibio__vereda__campoalegre",
-    "cajibio__vereda__la_pedregosa",
-    "cajibio__vereda__la_cohetera"
-   ]
-  },
-  {
-   "id": "2026-3015_2026-12-21T0800_morales",
-   "region": "cauca",
-   "municipio": "Morales",
-   "sectores": [
-    "El Rosal",
-    "San Rafael"
-   ],
-   "barrios": [],
-   "veredas": [
-    "El Rosal",
-    "San Rafael"
-   ],
-   "inicio": "2026-12-21T08:00:00-05:00",
-   "fin": "2026-12-21T10:00:00-05:00",
-   "motivo": "Mantenimiento programado",
-   "estado": "programado",
-   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
-   "consignacion": "2026-3015",
-   "municipioId": "morales",
-   "sectorIds": [
-    "morales__vereda__el_rosal",
-    "morales__vereda__san_rafael"
-   ]
-  },
-  {
-   "id": "2026-3016_2026-12-21T1130_morales",
-   "region": "cauca",
-   "municipio": "Morales",
-   "sectores": [
-    "La Floresta"
-   ],
-   "barrios": [],
-   "veredas": [
-    "La Floresta"
-   ],
-   "inicio": "2026-12-21T11:30:00-05:00",
-   "fin": "2026-12-21T13:00:00-05:00",
-   "motivo": "Mantenimiento programado",
-   "estado": "programado",
-   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
-   "consignacion": "2026-3016",
-   "municipioId": "morales",
-   "sectorIds": [
-    "morales__vereda__la_floresta"
-   ]
-  },
-  {
-   "id": "2026-3013_2026-12-22T0800_piendamotunia",
-   "region": "cauca",
-   "municipio": "Piendamó - Tunía",
-   "sectores": [
-    "El Arrayan",
-    "El Arrayan Piendamo"
-   ],
-   "barrios": [],
-   "veredas": [
-    "El Arrayan",
-    "El Arrayan Piendamo"
-   ],
-   "inicio": "2026-12-22T08:00:00-05:00",
-   "fin": "2026-12-22T16:00:00-05:00",
-   "motivo": "Mantenimiento programado",
-   "estado": "programado",
-   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
-   "consignacion": "2026-3013",
-   "municipioId": "piendamo_tunia",
-   "sectorIds": [
-    "piendamo_tunia__vereda__el_arrayan",
-    "piendamo_tunia__vereda__el_arrayan_piendamo"
-   ]
-  },
-  {
-   "id": "2026-3017_2026-12-22T0900_miranda",
-   "region": "cauca",
-   "municipio": "Miranda",
-   "sectores": [
-    "La Lindosa",
-    "Timba",
-    "San Andres",
-    "Santa Ana",
-    "El Cañón"
-   ],
-   "barrios": [],
-   "veredas": [
-    "La Lindosa",
-    "Timba",
-    "San Andres",
-    "Santa Ana",
-    "El Canon"
-   ],
-   "inicio": "2026-12-22T09:00:00-05:00",
-   "fin": "2026-12-22T12:00:00-05:00",
-   "motivo": "Mantenimiento programado",
-   "estado": "programado",
-   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
-   "consignacion": "2026-3017",
-   "municipioId": "miranda",
-   "sectorIds": [
-    "miranda__vereda__la_lindosa",
-    "miranda__vereda__timba",
-    "miranda__vereda__san_andres",
-    "miranda__vereda__santa_ana",
-    "miranda__vereda__el_canon"
-   ]
-  },
-  {
-   "id": "2026-3019_2026-12-23T0800_santanderdequilichao",
-   "region": "cauca",
-   "municipio": "Santander de Quilichao",
-   "sectores": [
-    "Belén"
-   ],
-   "barrios": [
-    "Belen"
-   ],
-   "veredas": [],
-   "inicio": "2026-12-23T08:00:00-05:00",
-   "fin": "2026-12-23T12:00:00-05:00",
-   "motivo": "Mantenimiento programado",
-   "estado": "programado",
-   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
-   "consignacion": "2026-3019",
-   "municipioId": "santander_de_quilichao",
-   "sectorIds": [
-    "santander_de_quilichao__barrio__belen"
-   ]
-  },
   {
    "id": "2026-2762_2026-12-27T0600_miranda",
    "region": "cauca",
@@ -903,6 +747,205 @@
     "villa_rica__vereda__la_aurora",
     "villa_rica__vereda__el_pital",
     "villa_rica__vereda__sanjon_rico_hacienda_el_chalo"
+   ]
+  },
+  {
+   "id": "2026-3037_2026-12-28T0800_guachene",
+   "region": "cauca",
+   "municipio": "Guachené",
+   "sectores": [
+    "Milagro"
+   ],
+   "barrios": [],
+   "veredas": [
+    "Milagro"
+   ],
+   "inicio": "2026-12-28T08:00:00-05:00",
+   "fin": "2026-12-28T14:00:00-05:00",
+   "motivo": "Mantenimiento programado",
+   "estado": "programado",
+   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
+   "consignacion": "2026-3037",
+   "municipioId": "guachene",
+   "sectorIds": [
+    "guachene__vereda__milagro"
+   ]
+  },
+  {
+   "id": "2026-2888_2026-12-29T1000_piendamotunia",
+   "region": "cauca",
+   "municipio": "Piendamó - Tunía",
+   "sectores": [
+    "Corrales"
+   ],
+   "barrios": [],
+   "veredas": [
+    "Corrales"
+   ],
+   "inicio": "2026-12-29T10:00:00-05:00",
+   "fin": "2026-12-29T16:00:00-05:00",
+   "motivo": "Mantenimiento programado",
+   "estado": "programado",
+   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
+   "consignacion": "2026-2888",
+   "municipioId": "piendamo_tunia",
+   "sectorIds": [
+    "piendamo_tunia__vereda__corrales"
+   ]
+  },
+  {
+   "id": "2026-3045_2026-12-30T0800_cajibio",
+   "region": "cauca",
+   "municipio": "Cajibío",
+   "sectores": [
+    "El Rosario",
+    "La Capilla",
+    "La Floresta",
+    "Campoalegre",
+    "Fundadores",
+    "Tropical Tumaco",
+    "La Florida",
+    "San Gabriel",
+    "Casas Blancas",
+    "La Pedregosa",
+    "Marañón",
+    "Los Ángeles",
+    "La Meseta",
+    "Betania",
+    "El Arenal",
+    "Crucero de La Estrella"
+   ],
+   "barrios": [],
+   "veredas": [
+    "El Rosario",
+    "La Capilla",
+    "La Floresta",
+    "Campoalegre",
+    "Fundadores",
+    "Tropical Tumaco",
+    "La Florida",
+    "San Gabriel",
+    "Casas Blancas",
+    "La Pedregosa",
+    "Maranon",
+    "Los Ángeles",
+    "La Meseta",
+    "Betania",
+    "El Arenal",
+    "Crucero La Estrella"
+   ],
+   "inicio": "2026-12-30T08:00:00-05:00",
+   "fin": "2026-12-30T17:00:00-05:00",
+   "motivo": "Mantenimiento programado",
+   "estado": "programado",
+   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
+   "consignacion": "2026-3045",
+   "municipioId": "cajibio",
+   "sectorIds": [
+    "cajibio__vereda__el_rosario",
+    "cajibio__vereda__la_capilla",
+    "cajibio__vereda__la_floresta",
+    "cajibio__vereda__campoalegre",
+    "cajibio__vereda__fundadores",
+    null,
+    "cajibio__vereda__la_florida",
+    "cajibio__vereda__san_gabriel",
+    "cajibio__vereda__casas_blancas",
+    "cajibio__vereda__la_pedregosa",
+    "cajibio__vereda__maranon",
+    "cajibio__vereda__los_angeles",
+    "cajibio__vereda__la_meseta",
+    "cajibio__vereda__betania",
+    "cajibio__vereda__el_arenal",
+    "cajibio__vereda__crucero_de_la_estrella"
+   ]
+  },
+  {
+   "id": "2026-3058_2026-12-30T0800_popayan",
+   "region": "cauca",
+   "municipio": "Popayán",
+   "sectores": [
+    "Ciudad Verde"
+   ],
+   "barrios": [],
+   "veredas": [
+    "Ciudad Verde"
+   ],
+   "inicio": "2026-12-30T08:00:00-05:00",
+   "fin": "2026-12-30T17:00:00-05:00",
+   "motivo": "Mantenimiento programado",
+   "estado": "programado",
+   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
+   "consignacion": "2026-3058",
+   "municipioId": "popayan",
+   "sectorIds": [
+    null
+   ]
+  },
+  {
+   "id": "2026-3057_2026-12-30T0800_popayan",
+   "region": "cauca",
+   "municipio": "Popayán",
+   "sectores": [
+    "La Rejoya"
+   ],
+   "barrios": [],
+   "veredas": [
+    "La Rejoya"
+   ],
+   "inicio": "2026-12-30T08:00:00-05:00",
+   "fin": "2026-12-30T17:00:00-05:00",
+   "motivo": "Mantenimiento programado",
+   "estado": "programado",
+   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
+   "consignacion": "2026-3057",
+   "municipioId": "popayan",
+   "sectorIds": [
+    "popayan__vereda__la_rejoya"
+   ]
+  },
+  {
+   "id": "2026-3056_2026-12-30T0800_popayan",
+   "region": "cauca",
+   "municipio": "Popayán",
+   "sectores": [
+    "San Bernardino"
+   ],
+   "barrios": [],
+   "veredas": [
+    "San Bernardino"
+   ],
+   "inicio": "2026-12-30T08:00:00-05:00",
+   "fin": "2026-12-30T17:00:00-05:00",
+   "motivo": "Mantenimiento programado",
+   "estado": "programado",
+   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
+   "consignacion": "2026-3056",
+   "municipioId": "popayan",
+   "sectorIds": [
+    "popayan__vereda__san_bernardino"
+   ]
+  },
+  {
+   "id": "2026-3008_2026-12-30T0800_villarica",
+   "region": "cauca",
+   "municipio": "Villa Rica",
+   "sectores": [
+    "Villa Rica Rural"
+   ],
+   "barrios": [],
+   "veredas": [
+    "Villa Rica Rural"
+   ],
+   "inicio": "2026-12-30T08:00:00-05:00",
+   "fin": "2026-12-30T15:00:00-05:00",
+   "motivo": "Mantenimiento programado",
+   "estado": "programado",
+   "fuenteUrl": "https://www.ceoesp.com.co/mantenimientos-programados",
+   "consignacion": "2026-3008",
+   "municipioId": "villa_rica",
+   "sectorIds": [
+    "villa_rica__vereda__villa_rica_rural"
    ]
   }
  ]
